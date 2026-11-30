@@ -364,6 +364,9 @@
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
     }
+    #editTaskModal {
+      z-index: 1075;
+    }
     .nav-tabs .nav-link {
       font-size: 19px;
       font-weight: bold;
@@ -1007,6 +1010,7 @@
     let allSubmissions = [];
     let selectedTaskId = null;
     let calendar = null;
+    let reopenDetailAfterEditModal = false;
 
     function normalizeDateKey(val) {
       if (!val) return '';
@@ -1214,8 +1218,32 @@
       document.getElementById('editTaskDueDate').value = normalizeDateKey(task.DueDate);
       document.getElementById('editTaskDesc').value = task.Description || '';
 
-      new bootstrap.Modal(document.getElementById('editTaskModal')).show();
+      const detailModalEl = document.getElementById('taskDetailModal');
+      const detailModal = bootstrap.Modal.getInstance(detailModalEl);
+      const editModalEl = document.getElementById('editTaskModal');
+      const editModal = bootstrap.Modal.getOrCreateInstance(editModalEl);
+
+      if (detailModal && detailModalEl.classList.contains('show')) {
+        reopenDetailAfterEditModal = true;
+        detailModalEl.addEventListener('hidden.bs.modal', function onDetailHidden() {
+          detailModalEl.removeEventListener('hidden.bs.modal', onDetailHidden);
+          editModal.show();
+        }, { once: true });
+        detailModal.hide();
+      } else {
+        reopenDetailAfterEditModal = false;
+        editModal.show();
+      }
     }
+
+    document.getElementById('editTaskModal').addEventListener('hidden.bs.modal', () => {
+      if (reopenDetailAfterEditModal && selectedTaskId) {
+        reopenDetailAfterEditModal = false;
+        syncTaskDetailHeader();
+        renderTaskTables();
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('taskDetailModal')).show();
+      }
+    });
 
     document.getElementById('formEditTask').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1235,9 +1263,16 @@
         const result = await postToGas(payload);
         Swal.close();
         if (result.status === 'success') {
+          reopenDetailAfterEditModal = false;
           bootstrap.Modal.getInstance(document.getElementById('editTaskModal')).hide();
           await fetchData(false);
-          Swal.fire('สำเร็จ', 'แก้ไขกำหนดส่งงานเรียบร้อยแล้ว', 'success');
+          Swal.fire('สำเร็จ', 'แก้ไขกำหนดส่งงานเรียบร้อยแล้ว', 'success').then(() => {
+            if (selectedTaskId) {
+              syncTaskDetailHeader();
+              renderTaskTables();
+              bootstrap.Modal.getOrCreateInstance(document.getElementById('taskDetailModal')).show();
+            }
+          });
         } else {
           Swal.fire('ข้อผิดพลาด', result.message || 'แก้ไขไม่สำเร็จ', 'error');
         }
@@ -1381,7 +1416,6 @@
         document.getElementById('indCompletionBadge').innerHTML = `<span class="badge-late fs-6 px-3 py-2"><i class="fa-solid fa-clock me-1"></i>ส่งแล้ว ${subCount}/${totalCount} (ค้าง ${penCount} รายการ)</span>`;
       }
 
-      // ตาราง + การ์ด ส่งแล้ว รายบุคคล
       const tbodySub = document.getElementById('tbodyIndSubmitted');
       const cardsSub = document.getElementById('cardsIndSubmitted');
 
@@ -1416,7 +1450,6 @@
           </div>`).join('');
       }
 
-      // ตาราง + การ์ด ยังไม่ส่ง รายบุคคล
       const tbodyPen = document.getElementById('tbodyIndPending');
       const cardsPen = document.getElementById('cardsIndPending');
 
@@ -1522,7 +1555,7 @@
 
       syncTaskDetailHeader();
       renderTaskTables();
-      new bootstrap.Modal(document.getElementById('taskDetailModal')).show();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('taskDetailModal')).show();
     }
 
     function renderTaskTables() {
