@@ -170,7 +170,7 @@
       color: #ffffff;
     }
 
-    /* ================= HEADER (มุมมองคอมตัวใหญ่ชัด) ================= */
+    /* ================= HEADER ================= */
     .app-header {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
@@ -255,7 +255,7 @@
       color: #ffffff;
     }
 
-    /* ================= DASHBOARD (มุมมองคอมตัวใหญ่ชัด + ตัดคำอธิบายในการ์ด) ================= */
+    /* ================= DASHBOARD ================= */
     .dashboard-panel {
       background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
       border: 1.5px solid #93c5fd;
@@ -371,7 +371,7 @@
       background: linear-gradient(135deg, #eff8ff 0%, #e0f2fe 100%);
       border: 1.5px solid #7dd3fc;
       border-radius: 16px;
-      padding: 14px 20px;
+      padding: 15px 20px;
       margin-top: 16px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
@@ -383,18 +383,23 @@
       white-space: nowrap;
     }
 
-    .progress-count-text {
-      font-size: 20px;
-      color: #334155;
+    .progress-count-pill {
+      background-color: #ffffff;
+      border: 1px solid #93c5fd;
+      color: #0369a1;
+      font-size: 19px;
+      font-weight: bold;
+      padding: 2px 12px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
     .progress-pct-badge {
       background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
       color: #ffffff;
-      font-size: 23px;
+      font-size: 24px;
       font-weight: bold;
-      padding: 2px 16px;
+      padding: 2px 18px;
       border-radius: 999px;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
       white-space: nowrap;
@@ -414,7 +419,7 @@
       transition: width 0.4s ease;
     }
 
-    /* ================= CALENDAR (มุมมองคอมตัวใหญ่ชัด) ================= */
+    /* ================= CALENDAR ================= */
     .calendar-shell {
       background: #ffffff;
       border-radius: 20px;
@@ -552,7 +557,7 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
     }
 
-    /* Modals, SweetAlert & Tables */
+    /* ================= DETAIL MODAL & STYLED TABS ================= */
     .modal-header-sky {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
@@ -563,16 +568,103 @@
     .swal2-container {
       z-index: 2000 !important;
     }
-    .nav-tabs .nav-link {
+
+    .detail-meta-card {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .detail-stat-box {
+      border-radius: 14px;
+      padding: 12px 10px;
+      border: 1.5px solid transparent;
+      background: #ffffff;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.06);
+    }
+    .detail-stat-box.stat-total {
+      border-color: #bae6fd;
+      background: #f8fcff;
+    }
+    .detail-stat-box.stat-sub {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+    .detail-stat-box.stat-pen {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .filter-toolbar-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .segmented-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background-color: #e0f2fe;
+      border: 1px solid #bae6fd;
+      padding: 6px;
+      border-radius: 14px;
+      border-bottom: 1px solid #bae6fd !important;
+    }
+
+    .segmented-tabs .nav-item {
+      width: 100%;
+    }
+
+    .segmented-tabs .nav-link {
+      width: 100%;
+      border: none !important;
+      border-radius: 10px !important;
+      padding: 9px 14px;
       font-size: 21px;
       font-weight: bold;
-      color: #334155;
+      color: #0c4a6e;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
       white-space: nowrap;
     }
-    .nav-tabs .nav-link.active {
-      color: #0284c7;
-      border-bottom: 3px solid #0284c7;
+
+    .segmented-tabs .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.65);
     }
+
+    .segmented-tabs .nav-link.active.tab-submitted {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+    }
+
+    .segmented-tabs .nav-link.active.tab-pending {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+    }
+
+    .tab-count-pill {
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #0f172a;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 1px 10px;
+      border-radius: 999px;
+    }
+
+    .segmented-tabs .nav-link.active .tab-count-pill {
+      background-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
     .table th {
       background-color: #e0f2fe;
       color: #0c4a6e;
@@ -656,7 +748,7 @@
       line-height: 1.25;
     }
 
-    /* ================= MOBILE RESPONSIVE (ไม่ล้นจอ ไม่ตัดบรรทัดใหม่มั่ว) ================= */
+    /* ================= MOBILE RESPONSIVE ================= */
     @media (max-width: 767.98px) {
       body {
         font-size: 17px;
@@ -744,8 +836,9 @@
       .progress-title-text {
         font-size: 16px;
       }
-      .progress-count-text {
+      .progress-count-pill {
         font-size: 14px;
+        padding: 1px 8px;
       }
       .progress-pct-badge {
         font-size: 15px;
@@ -801,11 +894,27 @@
         font-size: 13px !important;
         padding: 2px 4px !important;
       }
-      .nav-tabs {
+
+      .segmented-tabs {
+        gap: 6px;
+        padding: 5px;
+        border-radius: 12px;
+      }
+      .segmented-tabs .nav-link {
+        font-size: 16px;
+        padding: 7px 6px;
+        gap: 4px;
+      }
+      .tab-count-pill {
+        font-size: 15px;
+        padding: 1px 7px;
+      }
+
+      .nav-tabs:not(.segmented-tabs) {
         flex-wrap: nowrap;
         overflow-x: auto;
       }
-      .nav-tabs .nav-link {
+      .nav-tabs:not(.segmented-tabs) .nav-link {
         font-size: 16px;
         padding: 6px 10px;
       }
@@ -935,7 +1044,7 @@
               <span class="progress-title-text">
                 <i class="fa-solid fa-check-to-slot me-1 text-primary"></i>ความคืบหน้าการส่งงานรวม
               </span>
-              <span class="progress-count-text" id="overallSubCountText">(0/0 รายการ)</span>
+              <span class="progress-count-pill" id="overallSubCountText">0/0 รายการ</span>
             </div>
             <span class="progress-pct-badge" id="overallSubPctBadge">0%</span>
           </div>
@@ -1037,7 +1146,7 @@
     </div>
   </div>
 
-  <!-- Modal 3: รายละเอียดงาน + แยกกลุ่มสาระ + 2 แท็บ -->
+  <!-- Modal 3: รายละเอียดงาน + แยกกลุ่มสาระ + แท็บที่สวยงามชัดเจน -->
   <div class="modal fade" id="taskDetailModal" tabindex="-1">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
@@ -1049,13 +1158,13 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 bg-light p-3 rounded-3 mb-3">
-            <div class="text-dark fs-5" id="detailTaskDesc">-</div>
+          <div class="detail-meta-card d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div class="text-dark fs-5 fw-semibold" id="detailTaskDesc">-</div>
             <div class="d-flex flex-wrap gap-2">
-              <button class="btn btn-outline-primary btn-sm fs-5 fw-bold" onclick="openEditTaskModal()">
+              <button class="btn btn-outline-primary btn-sm fs-5 fw-bold bg-white" onclick="openEditTaskModal()">
                 <i class="fa-solid fa-pen me-1"></i> แก้ไข
               </button>
-              <button class="btn btn-outline-danger btn-sm fs-5 fw-bold" onclick="confirmDeleteTask()">
+              <button class="btn btn-outline-danger btn-sm fs-5 fw-bold bg-white" onclick="confirmDeleteTask()">
                 <i class="fa-solid fa-trash me-1"></i> ลบ
               </button>
               <button class="btn btn-sky btn-sm fs-5" onclick="openCheckModal()">
@@ -1066,28 +1175,30 @@
 
           <div class="row g-2 g-md-3 mb-3 text-center">
             <div class="col-4">
-              <div class="p-2 rounded border bg-white">
-                <div class="text-secondary fs-6">ครูทั้งหมด</div>
-                <div class="fw-bold fs-3 text-dark" id="taskStatTotal">0</div>
+              <div class="detail-stat-box stat-total">
+                <div class="text-secondary fs-6 fw-bold">ครูทั้งหมด</div>
+                <div class="fw-bold fs-2 text-primary" id="taskStatTotal">0</div>
               </div>
             </div>
             <div class="col-4">
-              <div class="p-2 rounded border bg-white">
-                <div class="text-secondary fs-6">ส่งงานแล้ว</div>
-                <div class="fw-bold fs-3 text-success" id="taskStatSub">0</div>
+              <div class="detail-stat-box stat-sub">
+                <div class="text-success fs-6 fw-bold">ส่งงานแล้ว</div>
+                <div class="fw-bold fs-2 text-success" id="taskStatSub">0</div>
               </div>
             </div>
             <div class="col-4">
-              <div class="p-2 rounded border bg-white">
-                <div class="text-secondary fs-6">ยังไม่ส่งงาน</div>
-                <div class="fw-bold fs-3 text-danger" id="taskStatPen">0</div>
+              <div class="detail-stat-box stat-pen">
+                <div class="text-danger fs-6 fw-bold">ยังไม่ส่งงาน</div>
+                <div class="fw-bold fs-2 text-danger" id="taskStatPen">0</div>
               </div>
             </div>
           </div>
 
-          <div class="row align-items-center mb-3 g-2">
+          <div class="filter-toolbar-box row align-items-center mb-3 g-2">
             <div class="col-auto">
-              <label class="fw-bold fs-5"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
+              <label class="fw-bold fs-5 mb-0" style="color: #0c4a6e;">
+                <i class="fa-solid fa-filter me-1 text-primary"></i>กลุ่มสาระการเรียนรู้:
+              </label>
             </div>
             <div class="col-12 col-md-5">
               <select class="form-select" id="deptFilter" onchange="renderTaskTables()">
@@ -1096,15 +1207,20 @@
             </div>
           </div>
 
-          <ul class="nav nav-tabs mb-3" role="tablist">
+          <!-- แท็บแบบ Segmented Pill เด่นชัด -->
+          <ul class="nav nav-tabs segmented-tabs mb-3" role="tablist">
             <li class="nav-item" role="presentation">
-              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#submittedPane" type="button">
-                <i class="fa-solid fa-circle-check text-success me-1"></i> ส่งงานแล้ว (<span id="tabCountSub">0</span>)
+              <button class="nav-link tab-submitted active" data-bs-toggle="tab" data-bs-target="#submittedPane" type="button">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>ส่งงานแล้ว</span>
+                <span class="tab-count-pill" id="tabCountSub">0</span>
               </button>
             </li>
             <li class="nav-item" role="presentation">
-              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pendingPane" type="button">
-                <i class="fa-solid fa-circle-xmark text-danger me-1"></i> ยังไม่ส่งงาน (<span id="tabCountPen">0</span>)
+              <button class="nav-link tab-pending" data-bs-toggle="tab" data-bs-target="#pendingPane" type="button">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <span>ยังไม่ส่งงาน</span>
+                <span class="tab-count-pill" id="tabCountPen">0</span>
               </button>
             </li>
           </ul>
@@ -1559,7 +1675,7 @@
       ).length;
 
       const pct = totalPossible > 0 ? Math.round((submittedCount / totalPossible) * 100) : 0;
-      document.getElementById('overallSubCountText').innerText = `(${submittedCount}/${totalPossible} รายการ)`;
+      document.getElementById('overallSubCountText').innerText = `${submittedCount}/${totalPossible} รายการ`;
       document.getElementById('overallSubPctBadge').innerText = `${pct}%`;
       document.getElementById('overallSubProgressBar').style.width = `${pct}%`;
     }
@@ -2035,8 +2151,8 @@
             <td>${escapeHtml(t.Department)}</td>
             <td>
               ${t.fileUrl
-                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
-                : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
+                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                : `<span class="badge-ontime fw-normal">ส่งแล้ว (ไม่มีไฟล์แนบ)</span>`}
             </td>
           </tr>`).join('');
 
@@ -2049,7 +2165,7 @@
             <div class="mobile-card-sub mb-2">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
             <div>
               ${t.fileUrl
-                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
                 : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
             </div>
           </div>`).join('');
@@ -2065,7 +2181,7 @@
         tbodyPen.innerHTML = pendingList.map((t, idx) => `
           <tr>
             <td>${idx + 1}</td>
-            <td class="col-left">${escapeHtml(t.FullName)}</td>
+            <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department)}</td>
           </tr>`).join('');
 
