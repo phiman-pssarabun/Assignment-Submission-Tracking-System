@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบติดตามการส่งงานของครู</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FullCalendar -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    @font-face {
+      font-family: 'THSarabunPSK';
+      src: url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew.woff2') format('woff2');
+      font-weight: normal;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'THSarabunPSK';
+      src: url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew-Bold.woff2') format('woff2');
+      font-weight: bold;
+      font-style: normal;
+    }
+
+    body {
+      font-family: 'THSarabunPSK', sans-serif;
+      font-size: 20px;
+      background-color: #f4f6f9;
+      color: #2c3e50;
+    }
+
+    .navbar-custom {
+      background-color: #1a5276;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .card-custom {
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      background: #ffffff;
+    }
+
+    .stat-card {
+      border-left: 5px solid #1a5276;
+      transition: transform 0.2s;
+    }
+    .stat-card.submitted { border-left-color: #1e8449; }
+    .stat-card.pending { border-left-color: #b03a2e; }
+    .stat-number { font-size: 34px; font-weight: bold; line-height: 1; }
+
+    .btn-navy {
+      background-color: #1a5276;
+      color: white;
+      font-size: 20px;
+    }
+    .btn-navy:hover {
+      background-color: #154360;
+      color: white;
+    }
+
+    /* ปรับแต่งปฏิทิน */
+    #calendar {
+      font-size: 18px;
+    }
+    .fc-toolbar-title {
+      font-size: 24px !important;
+      font-weight: bold;
+      color: #1a5276;
+    }
+    .fc-event {
+      cursor: pointer;
+      background-color: #1a5276;
+      border: none;
+      padding: 2px 5px;
+      font-size: 17px;
+    }
+    .fc-daygrid-day {
+      cursor: pointer;
+    }
+    .fc-daygrid-day:hover {
+      background-color: #ebf5fb;
+    }
+
+    .nav-tabs .nav-link {
+      font-size: 21px;
+      font-weight: bold;
+      color: #566573;
+    }
+    .nav-tabs .nav-link.active {
+      color: #1a5276;
+      border-bottom: 3px solid #1a5276;
+    }
+
+    .table th {
+      background-color: #ebf5fb;
+      color: #1a5276;
+      font-size: 20px;
+    }
+    .form-control, .form-select {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-custom py-2 mb-4">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="navbar-brand text-white fw-bold fs-3 mb-0">
+        <i class="fa-solid fa-calendar-check me-2"></i>ระบบติดตามการส่งงานของครู
+      </span>
+      <button class="btn btn-light text-dark fw-bold" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+        <i class="fa-solid fa-plus-circle text-primary me-1"></i> กำหนดวันส่งงานใหม่
+      </button>
+    </div>
+  </nav>
+
+  <div class="container pb-5">
+    <!-- Dashboard สรุปยอด -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="card card-custom stat-card p-3">
+          <div class="text-muted">จำนวนครูทั้งหมด (ตามตัวกรอง)</div>
+          <div class="stat-number text-dark mt-1" id="statTotal">0 <span class="fs-5 fw-normal">คน</span></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-custom stat-card submitted p-3">
+          <div class="text-muted">ส่งงานเรียบร้อยแล้ว</div>
+          <div class="stat-number text-success mt-1" id="statSubmitted">0 <span class="fs-5 fw-normal">คน</span></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-custom stat-card pending p-3">
+          <div class="text-muted">ยังไม่ส่งงาน</div>
+          <div class="stat-number text-danger mt-1" id="statPending">0 <span class="fs-5 fw-normal">คน</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- ส่วนซ้าย: ปฏิทินกำหนดส่งงาน -->
+      <div class="col-lg-6">
+        <div class="card card-custom p-3 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h4 class="fw-bold mb-0" style="color: #1a5276;"><i class="fa-regular fa-calendar-days me-2"></i>ปฏิทินกำหนดส่งงาน</h4>
+            <small class="text-muted">*คลิกวันที่เพื่อดูรายการ หรือคลิกชื่องานเพื่อติดตามผล</small>
+          </div>
+          <div id="calendar"></div>
+        </div>
+      </div>
+
+      <!-- ส่วนขวา: รายละเอียดงาน & ตารางแยกกลุ่มสาระ -->
+      <div class="col-lg-6">
+        <div class="card card-custom p-3 h-100">
+          <div id="noTaskSelected" class="text-center my-auto py-5 text-muted">
+            <i class="fa-solid fa-hand-pointer fa-3x mb-3" style="color: #aed6f1;"></i>
+            <h4>กรุณาคลิกเลือกชื่องานในปฏิทิน</h4>
+            <p>เพื่อดูรายละเอียดการส่งงานแยกตามกลุ่มสาระ และเช็กชื่อการส่งงาน</p>
+          </div>
+
+          <div id="taskDetailSection" style="display: none;">
+            <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
+              <div>
+                <span class="badge bg-primary mb-1" id="detailDueDate">กำหนดส่ง: -</span>
+                <h3 class="fw-bold mb-1" style="color: #1a5276;" id="detailTitle">-</h3>
+                <p class="text-muted mb-0" id="detailDesc">-</p>
+              </div>
+              <button class="btn btn-navy btn-sm px-3" onclick="openCheckModal()">
+                <i class="fa-solid fa-list-check me-1"></i> เช็กการส่งงาน
+              </button>
+            </div>
+
+            <!-- ตัวกรองกลุ่มสาระ -->
+            <div class="row align-items-center mb-3">
+              <div class="col-auto">
+                <label class="fw-bold"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
+              </div>
+              <div class="col">
+                <select class="form-select form-select-sm" id="deptFilter" onchange="renderTaskTables()">
+                  <option value="ALL">-- แสดงทุกกลุ่มสาระ --</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- แท็บ ส่งงาน / ยังไม่ส่งงาน -->
+            <ul class="nav nav-tabs mb-3" id="statusTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="submitted-tab" data-bs-toggle="tab" data-bs-target="#submittedPane" type="button">
+                  <i class="fa-solid fa-circle-check text-success me-1"></i> ส่งงานแล้ว (<span id="tabCountSub">0</span>)
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pendingPane" type="button">
+                  <i class="fa-solid fa-circle-xmark text-danger me-1"></i> ยังไม่ส่งงาน (<span id="tabCountPen">0</span>)
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <!-- แท็บ 1: ส่งงานแล้ว -->
+              <div class="tab-pane fade show active" id="submittedPane">
+                <div class="table-responsive" style="max-height: 380px;">
+                  <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                      <tr>
+                        <th style="width: 10%;" class="text-center">ลำดับ</th>
+                        <th style="width: 40%;">ชื่อ-สกุล ครู</th>
+                        <th style="width: 25%;">กลุ่มสาระฯ</th>
+                        <th style="width: 25%;" class="text-center">หลักฐาน/ไฟล์ส่งงาน</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodySubmitted"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- แท็บ 2: ยังไม่ส่งงาน -->
+              <div class="tab-pane fade" id="pendingPane">
+                <div class="table-responsive" style="max-height: 380px;">
+                  <table class="table table-bordered table-hover align-middle">
+                    <thead>
+                      <tr>
+                        <th style="width: 12%;" class="text-center">ลำดับ</th>
+                        <th style="width: 53%;">ชื่อ-สกุล ครู</th>
+                        <th style="width: 35%;">กลุ่มสาระฯ</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbodyPending"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: ฟอร์มกำหนดวันส่งงานใหม่ -->
+  <div class="modal fade" id="addTaskModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header text-white" style="background-color: #1a5276;">
+          <h5 class="modal-title fw-bold">กำหนดวันส่งงานใหม่</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formAddTask">
+            <div class="mb-3">
+              <label class="form-label fw-bold">ชื่องาน / เรื่องที่กำหนดส่ง *</label>
+              <input type="text" class="form-control" id="taskTitle" required placeholder="เช่น ส่งแผนการจัดการเรียนรู้ ภาคเรียนที่ 2">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
+              <input type="date" class="form-control" id="taskDueDate" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
+              <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น ส่งเป็นเล่มเอกสารที่ห้องวิชาการ หรือแนบไฟล์ PDF"></textarea>
+            </div>
+            <div class="text-end">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+              <button type="submit" class="btn btn-navy">บันทึกกำหนดส่งงาน</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: แสดงรายการงานเมื่อคลิกวันที่ในปฏิทิน -->
+  <div class="modal fade" id="dayTasksModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header text-white" style="background-color: #1a5276;">
+          <h5 class="modal-title fw-bold" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="dayModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: ฟอร์มติ๊กเช็กการส่งงานของครูทั้งหมด -->
+  <div class="modal fade" id="checkModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header text-white" style="background-color: #1a5276;">
+          <h5 class="modal-title fw-bold"><i class="fa-solid fa-check-double me-2"></i>บันทึก/ติ๊กติดตามการส่งงาน</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <input type="text" class="form-control form-control-sm" id="searchTeacherCheck" placeholder="ค้นหาชื่อครู..." onkeyup="renderCheckList()">
+            </div>
+            <div class="col-md-6">
+              <select class="form-select form-select-sm" id="deptFilterCheck" onchange="renderCheckList()">
+                <option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+              <thead>
+                <tr>
+                  <th style="width: 12%;" class="text-center">ส่งแล้ว</th>
+                  <th style="width: 35%;">ชื่อ-สกุล ครู</th>
+                  <th style="width: 23%;">กลุ่มสาระฯ</th>
+                  <th style="width: 30%;">แนบไฟล์ (ไม่บังคับ)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyCheckList"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <small class="text-muted me-auto">*ระบบจะบันทึกอัตโนมัติทันทีเมื่อติ๊กสถานะหรืออัปโหลดไฟล์</small>
+          <button type="button" class="btn btn-navy" data-bs-dismiss="modal">เสร็จสิ้น</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxGeryxMhGYgfwRuNQNxZsPYLVw6aQlvM2DOv1QFbugVOdlQZuEQsZA2UwijGZkH3pn/exec';
+
+    let allTeachers = [];
+    let allTasks = [];
+    let allSubmissions = [];
+    let selectedTaskId = null;
+    let calendar = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCalendar();
+      fetchData();
+    });
+
+    function initCalendar() {
+      const calendarEl = document.getElementById('calendar');
+      calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'th',
+        headerToolbar: {
+          left: 'prev,next today',
+          center: 'title',
+          right: ''
+        },
+        dateClick: function(info) {
+          showTasksOnDate(info.dateStr);
+        },
+        eventClick: function(info) {
+          selectTask(info.event.id);
+        }
+      });
+      calendar.render();
+    }
+
+    async function fetchData() {
+      Swal.fire({ title: 'กำลังโหลดข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const res = await fetch(`${GAS_URL}?action=getInitialData`);
+        const data = await res.json();
+        if (data.status === 'success') {
+          allTeachers = data.teachers;
+          allTasks = data.tasks;
+          allSubmissions = data.submissions;
+
+          populateDepartments();
+          updateCalendarEvents();
+          
+          // อัปเดตยอดรวมตั้งต้น
+          document.getElementById('statTotal').innerHTML = `${allTeachers.length} <span class="fs-5 fw-normal">คน</span>`;
+          
+          if (selectedTaskId) {
+            renderTaskTables();
+          }
+        }
+        Swal.close();
+      } catch (err) {
+        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้', 'error');
+      }
+    }
+
+    function populateDepartments() {
+      const depts = [...new Set(allTeachers.map(t => t.Department).filter(Boolean))];
+      const mainSelect = document.getElementById('deptFilter');
+      const modalSelect = document.getElementById('deptFilterCheck');
+      
+      mainSelect.innerHTML = '<option value="ALL">-- แสดงทุกกลุ่มสาระ --</option>';
+      modalSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
+      
+      depts.forEach(d => {
+        mainSelect.innerHTML += `<option value="${d}">${d}</option>`;
+        modalSelect.innerHTML += `<option value="${d}">${d}</option>`;
+      });
+    }
+
+    function updateCalendarEvents() {
+      calendar.removeAllEvents();
+      const events = allTasks.map(t => ({
+        id: t.TaskID,
+        title: t.Title,
+        start: t.DueDate
+      }));
+      calendar.addEventSource(events);
+    }
+
+    // คลิกวันที่บนปฏิทิน -> แสดงรายการงานของวันนั้น
+    function showTasksOnDate(dateStr) {
+      const dayTasks = allTasks.filter(t => t.DueDate === dateStr);
+      const modalTitle = document.getElementById('dayModalTitle');
+      const modalBody = document.getElementById('dayModalBody');
+      
+      modalTitle.innerText = `กำหนดส่งงานวันที่ ${formatThaiDate(dateStr)}`;
+      
+      if (dayTasks.length === 0) {
+        modalBody.innerHTML = `
+          <p class="text-muted text-center my-3">ไม่มีรายการกำหนดส่งงานในวันนี้</p>
+          <div class="text-center">
+            <button class="btn btn-navy btn-sm" onclick="openAddTaskWithDate('${dateStr}')">+ เพิ่มกำหนดส่งงานวันนี้</button>
+          </div>`;
+      } else {
+        let html = '<div class="list-group">';
+        dayTasks.forEach(t => {
+          html += `
+            <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" 
+              onclick="selectTaskFromModal('${t.TaskID}')">
+              <div>
+                <div class="fw-bold text-primary fs-5">${t.Title}</div>
+                <small class="text-muted">${t.Description || 'ไม่มีรายละเอียดเพิ่มเติม'}</small>
+              </div>
+              <span class="badge bg-primary rounded-pill">ดูรายละเอียด</span>
+            </button>`;
+        });
+        html += '</div>';
+        modalBody.innerHTML = html;
+      }
+      new bootstrap.Modal(document.getElementById('dayTasksModal')).show();
+    }
+
+    function openAddTaskWithDate(dateStr) {
+      bootstrap.Modal.getInstance(document.getElementById('dayTasksModal')).hide();
+      document.getElementById('taskDueDate').value = dateStr;
+      new bootstrap.Modal(document.getElementById('addTaskModal')).show();
+    }
+
+    function selectTaskFromModal(taskId) {
+      bootstrap.Modal.getInstance(document.getElementById('dayTasksModal')).hide();
+      selectTask(taskId);
+    }
+
+    // คลิกชื่องาน -> แสดงตารางรายละเอียดแยก 2 แท็บ
+    function selectTask(taskId) {
+      selectedTaskId = taskId;
+      const task = allTasks.find(t => t.TaskID === taskId);
+      if (!task) return;
+
+      document.getElementById('noTaskSelected').style.display = 'none';
+      document.getElementById('taskDetailSection').style.display = 'block';
+      
+      document.getElementById('detailDueDate').innerText = `กำหนดส่ง: ${formatThaiDate(task.DueDate)}`;
+      document.getElementById('detailTitle').innerText = task.Title;
+      document.getElementById('detailDesc').innerText = task.Description || '';
+
+      renderTaskTables();
+    }
+
+    function renderTaskTables() {
+      if (!selectedTaskId) return;
+      const dept = document.getElementById('deptFilter').value;
+      
+      const filteredTeachers = dept === 'ALL' 
+        ? allTeachers 
+        : allTeachers.filter(t => t.Department === dept);
+
+      const submittedList = [];
+      const pendingList = [];
+
+      filteredTeachers.forEach(teacher => {
+        const sub = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === teacher.TeacherID);
+        if (sub && sub.Status === 'ส่งแล้ว') {
+          submittedList.push({ ...teacher, fileUrl: sub.FileUrl });
+        } else {
+          pendingList.push(teacher);
+        }
+      });
+
+      // อัปเดตตัวเลขแดชบอร์ด
+      document.getElementById('statTotal').innerHTML = `${filteredTeachers.length} <span class="fs-5 fw-normal">คน</span>`;
+      document.getElementById('statSubmitted').innerHTML = `${submittedList.length} <span class="fs-5 fw-normal">คน</span>`;
+      document.getElementById('statPending').innerHTML = `${pendingList.length} <span class="fs-5 fw-normal">คน</span>`;
+      document.getElementById('tabCountSub').innerText = submittedList.length;
+      document.getElementById('tabCountPen').innerText = pendingList.length;
+
+      // ตารางที่ 1: ส่งงานแล้ว
+      const tbodySub = document.getElementById('tbodySubmitted');
+      tbodySub.innerHTML = submittedList.length === 0 
+        ? '<tr><td colspan="4" class="text-center text-muted">ยังไม่มีข้อมูลการส่งงาน</td></tr>'
+        : submittedList.map((t, idx) => `
+          <tr>
+            <td class="text-center">${idx + 1}</td>
+            <td class="fw-bold">${t.FullName}</td>
+            <td>${t.Department}</td>
+            <td class="text-center">
+              ${t.fileUrl 
+                ? `<a href="${t.fileUrl}" target="_blank" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>` 
+                : `<span class="badge bg-secondary fw-normal">ส่งเอกสาร (ไม่มีไฟล์แนบ)</span>`}
+            </td>
+          </tr>`).join('');
+
+      // ตารางที่ 2: ยังไม่ส่งงาน
+      const tbodyPen = document.getElementById('tbodyPending');
+      tbodyPen.innerHTML = pendingList.length === 0 
+        ? '<tr><td colspan="3" class="text-center text-success fw-bold">ส่งครบทุกคนแล้ว</td></tr>'
+        : pendingList.map((t, idx) => `
+          <tr>
+            <td class="text-center">${idx + 1}</td>
+            <td>${t.FullName}</td>
+            <td>${t.Department}</td>
+          </tr>`).join('');
+    }
+
+    // บันทึกกำหนดส่งงานใหม่
+    document.getElementById('formAddTask').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        action: 'createTask',
+        title: document.getElementById('taskTitle').value,
+        dueDate: document.getElementById('taskDueDate').value,
+        description: document.getElementById('taskDesc').value
+      };
+
+      Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const result = await res.json();
+      
+      if (result.status === 'success') {
+        bootstrap.Modal.getInstance(document.getElementById('addTaskModal')).hide();
+        document.getElementById('formAddTask').reset();
+        await fetchData();
+        Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานลงในปฏิทินเรียบร้อยแล้ว', 'success');
+      }
+    });
+
+    // เปิด Modal เช็กชื่อส่งงาน
+    function openCheckModal() {
+      renderCheckList();
+      new bootstrap.Modal(document.getElementById('checkModal')).show();
+    }
+
+    function renderCheckList() {
+      const keyword = document.getElementById('searchTeacherCheck').value.toLowerCase();
+      const dept = document.getElementById('deptFilterCheck').value;
+
+      const list = allTeachers.filter(t => {
+        const matchName = t.FullName.toLowerCase().includes(keyword);
+        const matchDept = dept === 'ALL' || t.Department === dept;
+        return matchName && matchDept;
+      });
+
+      const tbody = document.getElementById('tbodyCheckList');
+      tbody.innerHTML = list.map(t => {
+        const sub = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === t.TeacherID);
+        const isChecked = sub && sub.Status === 'ส่งแล้ว';
+        const hasFile = sub && sub.FileUrl;
+
+        return `
+          <tr>
+            <td class="text-center">
+              <input class="form-check-input" type="checkbox" style="transform: scale(1.4);" 
+                ${isChecked ? 'checked' : ''} 
+                onchange="toggleSubmission('${t.TeacherID}', this.checked)">
+            </td>
+            <td class="fw-bold">${t.FullName}</td>
+            <td>${t.Department}</td>
+            <td>
+              <input type="file" class="form-control form-control-sm" onchange="uploadTaskFile('${t.TeacherID}', this)">
+              ${hasFile ? `<small><a href="${sub.FileUrl}" target="_blank" class="text-success">มีไฟล์แนบแล้ว (ดูไฟล์)</a></small>` : ''}
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // ติ๊กเช็กสถานะ ส่งแล้ว / ยังไม่ส่ง (ไม่ต้องแนบไฟล์ก็บันทึกได้)
+    async function toggleSubmission(teacherId, isChecked) {
+      const status = isChecked ? 'ส่งแล้ว' : 'ยังไม่ส่ง';
+      const existingSub = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === teacherId);
+      
+      // อัปเดตในหน้าจอทันทีเพื่อความลื่นไหล
+      if (existingSub) {
+        existingSub.Status = status;
+      } else {
+        allSubmissions.push({ TaskID: selectedTaskId, TeacherID: teacherId, Status: status, FileUrl: '' });
+      }
+      renderTaskTables();
+
+      await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'updateSubmission',
+          taskId: selectedTaskId,
+          teacherId: teacherId,
+          status: status,
+          existingFileUrl: existingSub ? existingSub.FileUrl : ''
+        })
+      });
+    }
+
+    // อัปโหลดไฟล์แนบ (หากเลือกไฟล์ ระบบจะติ๊ก "ส่งแล้ว" ให้อัตโนมัติ)
+    function uploadTaskFile(teacherId, inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const base64Data = e.target.result.split(',')[1];
+        Swal.fire({ title: 'กำลังอัปโหลดไฟล์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'updateSubmission',
+            taskId: selectedTaskId,
+            teacherId: teacherId,
+            status: 'ส่งแล้ว',
+            fileBase64: base64Data,
+            fileName: `${selectedTaskId}_${teacherId}_${file.name}`,
+            mimeType: file.type
+          })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+          await fetchData();
+          renderCheckList();
+          Swal.fire({ icon: 'success', title: 'อัปโหลดและบันทึกเรียบร้อย', timer: 1200, showConfirmButton: false });
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function formatThaiDate(dateStr) {
+      if (!dateStr) return '-';
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const [y, m, d] = dateStr.split('-');
+      return `${parseInt(d)} ${months[parseInt(m) - 1]} ${parseInt(y) + 543}`;
+    }
+  </script>
+</body>
+</html>
