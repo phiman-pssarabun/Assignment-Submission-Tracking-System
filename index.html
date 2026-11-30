@@ -308,11 +308,25 @@
       color: #1a5276;
       font-size: 21px;
       font-weight: bold;
+      text-align: center !important;
+      vertical-align: middle !important;
       white-space: nowrap;
     }
     .table td {
       font-size: 20px;
       color: #0f172a;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .table td.col-teacher-name {
+      text-align: left !important;
+    }
+    .late-reason-sub {
+      margin-top: 4px;
+      font-size: 18px;
+      color: #7b241c;
+      line-height: 1.25;
+      text-align: center;
     }
     .form-control, .form-select {
       font-size: 20px;
@@ -326,6 +340,7 @@
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
+      display: inline-block;
     }
     .badge-late {
       background-color: #b03a2e;
@@ -334,6 +349,7 @@
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
+      display: inline-block;
     }
 
     /* Mobile Responsive Optimization */
@@ -475,7 +491,7 @@
           <i class="fa-regular fa-calendar-days me-2"></i>ปฏิทินกำหนดส่งงาน
         </div>
         <div class="text-secondary fs-6 fs-md-5">
-          คลิกวันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
+          คลิกที่วันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
         </div>
       </div>
       <div id="calendar"></div>
@@ -592,17 +608,17 @@
           </ul>
 
           <div class="tab-content">
+            <!-- แท็บ 1: ส่งงานแล้ว -->
             <div class="tab-pane fade show active" id="submittedPane">
               <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th class="text-center">ลำดับ</th>
-                      <th>ชื่อ-สกุล ครู</th>
-                      <th>กลุ่มสาระฯ</th>
-                      <th class="text-center">การส่งตามกำหนด</th>
-                      <th>เหตุผล (กรณีส่งไม่ตรงกำหนด)</th>
-                      <th class="text-center">ไฟล์ส่งงาน</th>
+                      <th style="width: 8%;">ลำดับ</th>
+                      <th style="width: 30%;">ชื่อ - สกุลครู</th>
+                      <th style="width: 22%;">กลุ่มสาระฯ</th>
+                      <th style="width: 24%;">การส่งตามกำหนด</th>
+                      <th style="width: 16%;">ไฟล์ส่งงาน</th>
                     </tr>
                   </thead>
                   <tbody id="tbodySubmitted"></tbody>
@@ -610,14 +626,15 @@
               </div>
             </div>
 
+            <!-- แท็บ 2: ยังไม่ส่งงาน -->
             <div class="tab-pane fade" id="pendingPane">
               <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th class="text-center">ลำดับ</th>
-                      <th>ชื่อ-สกุล ครู</th>
-                      <th>กลุ่มสาระฯ</th>
+                      <th style="width: 12%;">ลำดับ</th>
+                      <th style="width: 50%;">ชื่อ - สกุลครู</th>
+                      <th style="width: 38%;">กลุ่มสาระฯ</th>
                     </tr>
                   </thead>
                   <tbody id="tbodyPending"></tbody>
@@ -653,12 +670,12 @@
             <table class="table table-bordered align-middle">
               <thead>
                 <tr>
-                  <th class="text-center">ส่งงาน</th>
-                  <th>ชื่อ-สกุล ครู</th>
-                  <th>กลุ่มสาระฯ</th>
-                  <th>ตรงตามกำหนดหรือไม่</th>
-                  <th>เหตุผล (ถ้ามี)</th>
-                  <th>แนบไฟล์ (ถ้ามี)</th>
+                  <th style="width: 8%;">ส่งงาน</th>
+                  <th style="width: 24%;">ชื่อ - สกุลครู</th>
+                  <th style="width: 16%;">กลุ่มสาระฯ</th>
+                  <th style="width: 18%;">ตรงตามกำหนดหรือไม่</th>
+                  <th style="width: 18%;">เหตุผล (ถ้ามี)</th>
+                  <th style="width: 16%;">แนบไฟล์ (ถ้ามี)</th>
                 </tr>
               </thead>
               <tbody id="tbodyCheckList"></tbody>
@@ -683,7 +700,6 @@
     let selectedTaskId = null;
     let calendar = null;
 
-    // ฟังก์ชันดึงวันที่ YYYY-MM-DD แบบตรงตัว ไม่ให้โซนเวลาคลาดเคลื่อน
     function normalizeDateKey(val) {
       if (!val) return '';
       const str = String(val).replace(/^'/, '').trim();
@@ -916,24 +932,24 @@
 
       const tbodySub = document.getElementById('tbodySubmitted');
       tbodySub.innerHTML = submittedList.length === 0
-        ? '<tr><td colspan="6" class="text-center text-secondary py-4">ยังไม่มีข้อมูลการส่งงาน</td></tr>'
+        ? '<tr><td colspan="5" class="text-center text-secondary py-4">ยังไม่มีข้อมูลการส่งงาน</td></tr>'
         : submittedList.map((t, idx) => {
           const isLate = t.onTimeStatus === 'ส่งไม่ตรงกำหนด';
-          const badgeHtml = isLate
-            ? '<span class="badge-late"><i class="fa-solid fa-triangle-exclamation me-1"></i>ส่งไม่ตรงกำหนด</span>'
-            : '<span class="badge-ontime"><i class="fa-solid fa-check me-1"></i>ตรงกำหนด</span>';
-          const reasonHtml = isLate
-            ? (t.lateReason ? `<span class="text-dark">${escapeHtml(t.lateReason)}</span>` : '<span class="text-secondary">-</span>')
-            : '<span class="text-secondary">-</span>';
+          const reasonUnderBadge = (isLate && t.lateReason)
+            ? `<div class="late-reason-sub">เหตุผล: ${escapeHtml(t.lateReason)}</div>`
+            : '';
+
+          const punctualityCellHtml = isLate
+            ? `<span class="badge-late"><i class="fa-solid fa-triangle-exclamation me-1"></i>ส่งไม่ตรงกำหนด</span>${reasonUnderBadge}`
+            : `<span class="badge-ontime"><i class="fa-solid fa-check me-1"></i>ตรงกำหนด</span>`;
 
           return `
             <tr>
-              <td class="text-center">${idx + 1}</td>
-              <td class="fw-bold">${escapeHtml(t.FullName)}</td>
+              <td>${idx + 1}</td>
+              <td class="col-teacher-name fw-bold">${escapeHtml(t.FullName)}</td>
               <td>${escapeHtml(t.Department)}</td>
-              <td class="text-center">${badgeHtml}</td>
-              <td>${reasonHtml}</td>
-              <td class="text-center">
+              <td>${punctualityCellHtml}</td>
+              <td>
                 ${t.fileUrl
                   ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
                   : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
@@ -946,8 +962,8 @@
         ? '<tr><td colspan="3" class="text-center text-success fw-bold py-4">ส่งครบทุกคนแล้ว</td></tr>'
         : pendingList.map((t, idx) => `
           <tr>
-            <td class="text-center">${idx + 1}</td>
-            <td>${escapeHtml(t.FullName)}</td>
+            <td>${idx + 1}</td>
+            <td class="col-teacher-name">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department)}</td>
           </tr>`).join('');
     }
@@ -1006,12 +1022,12 @@
 
         return `
           <tr>
-            <td class="text-center">
+            <td>
               <input class="form-check-input" type="checkbox" style="transform: scale(1.4);"
                 ${isChecked ? 'checked' : ''}
                 onchange="onCheckChange('${t.TeacherID}', this.checked)">
             </td>
-            <td class="fw-bold">${escapeHtml(t.FullName)}</td>
+            <td class="col-teacher-name fw-bold">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department)}</td>
             <td>
               <select class="form-select form-select-sm"
@@ -1221,7 +1237,6 @@
       return `${yyyy}-${mm}-${dd}`;
     }
 
-    // แปลง YYYY-MM-DD เป็นภาษาไทยตรงตัวโดยไม่ผ่าน new Date() ที่เลื่อนโซนเวลา
     function formatThaiDate(dateStr) {
       const clean = normalizeDateKey(dateStr);
       if (!clean) return '-';
