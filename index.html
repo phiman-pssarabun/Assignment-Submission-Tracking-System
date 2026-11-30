@@ -56,8 +56,6 @@
     }
 
     :root {
-      --sky-bg: #eef6ff;
-      --sky-surface: #ffffff;
       --sky-primary: #0284c7;
       --sky-primary-dark: #0369a1;
       --sky-deep: #0c4a6e;
@@ -71,7 +69,7 @@
     }
 
     body {
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1.38;
       background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 35%, #eef6ff 100%);
       min-height: 100vh;
@@ -83,7 +81,7 @@
     .app-header {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
       color: #ffffff;
-      padding: 12px 0;
+      padding: 11px 0;
       box-shadow: 0 4px 18px rgba(2, 132, 199, 0.22);
       position: sticky;
       top: 0;
@@ -92,7 +90,7 @@
     }
 
     .app-title {
-      font-size: 30px;
+      font-size: 26px;
       font-weight: bold;
       margin: 0;
       white-space: nowrap;
@@ -102,11 +100,11 @@
     .btn-app-light {
       background-color: #ffffff;
       color: #0369a1;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: bold;
       border: 1px solid #bae6fd;
       border-radius: 10px;
-      padding: 6px 15px;
+      padding: 5px 14px;
       box-shadow: 0 2px 6px rgba(12, 74, 110, 0.12);
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -120,11 +118,11 @@
     .btn-sky {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
       color: #ffffff;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: bold;
       border-radius: 9px;
       border: none;
-      padding: 6px 16px;
+      padding: 6px 15px;
       white-space: nowrap;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
     }
@@ -133,20 +131,20 @@
       color: #ffffff;
     }
 
-    /* Modern Dashboard */
+    /* Dashboard */
     .dashboard-panel {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--sky-border);
-      border-radius: 20px;
-      padding: 18px 20px;
+      border-radius: 18px;
+      padding: 16px 18px;
       box-shadow: 0 6px 20px rgba(2, 132, 199, 0.07);
       width: 100%;
     }
 
     .kpi-card {
       background: linear-gradient(145deg, #ffffff 0%, #f8fcff 100%);
-      border-radius: 16px;
-      padding: 16px 20px;
+      border-radius: 15px;
+      padding: 14px 18px;
       box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
       border: 1px solid #cce7fb;
       position: relative;
@@ -176,19 +174,19 @@
     }
 
     .kpi-label {
-      font-size: 21px;
+      font-size: 19px;
       color: #0c4a6e;
       font-weight: bold;
       line-height: 1.25;
     }
     .kpi-sub {
-      font-size: 17px;
+      font-size: 16px;
       color: #475569;
       margin-top: 2px;
       line-height: 1.25;
     }
     .kpi-value {
-      font-size: 40px;
+      font-size: 34px;
       font-weight: bold;
       line-height: 1.05;
       color: #0284c7;
@@ -197,13 +195,13 @@
     .kpi-card.upcoming .kpi-value { color: #047857; }
 
     .kpi-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 21px;
       background-color: #e0f2fe;
       color: #0284c7;
       flex-shrink: 0;
@@ -220,12 +218,12 @@
     .progress-strip {
       background-color: #f0f9ff;
       border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-top: 14px;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-top: 12px;
     }
     .progress {
-      height: 12px;
+      height: 11px;
       border-radius: 999px;
       background-color: #dbeafe;
     }
@@ -235,11 +233,11 @@
       transition: width 0.35s ease;
     }
 
-    /* Calendar Shell & Sky Toolbar */
+    /* Calendar Shell */
     .calendar-shell {
       background: #ffffff;
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 18px;
+      padding: 18px 20px;
       box-shadow: 0 6px 22px rgba(2, 132, 199, 0.08);
       border: 1px solid var(--sky-border);
       width: 100%;
@@ -247,7 +245,7 @@
     }
 
     .fc {
-      font-size: 21px;
+      font-size: 19px;
       color: #0f172a;
       max-width: 100%;
     }
@@ -258,11 +256,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px !important;
+      margin-bottom: 16px !important;
       background: #f0f9ff;
       border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 8px 12px;
     }
 
     .fc .fc-toolbar-chunk {
@@ -273,14 +271,14 @@
 
     .fc .fc-button-group {
       display: inline-flex;
-      gap: 6px;
+      gap: 4px;
       background: #e0f2fe;
-      padding: 4px;
-      border-radius: 10px;
+      padding: 3px;
+      border-radius: 9px;
     }
 
     .fc .fc-toolbar-title {
-      font-size: 28px !important;
+      font-size: 24px !important;
       font-weight: bold;
       color: #0c4a6e;
       margin: 0 !important;
@@ -291,10 +289,10 @@
       background-color: #ffffff !important;
       color: #0369a1 !important;
       border: 1px solid #bae6fd !important;
-      font-size: 19px !important;
+      font-size: 17px !important;
       font-weight: bold !important;
       border-radius: 8px !important;
-      padding: 5px 14px !important;
+      padding: 4px 12px !important;
       box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08) !important;
       transition: all 0.15s ease !important;
       white-space: nowrap !important;
@@ -305,7 +303,7 @@
       border: none !important;
       box-shadow: none !important;
       color: #0c4a6e !important;
-      padding: 5px 14px !important;
+      padding: 4px 12px !important;
     }
 
     .fc .fc-button-primary:hover {
@@ -323,17 +321,17 @@
     .fc .fc-col-header-cell-cushion {
       color: #0369a1;
       font-weight: bold;
-      font-size: 21px;
-      padding: 8px 2px;
+      font-size: 18px;
+      padding: 6px 2px;
       text-decoration: none;
       white-space: nowrap;
     }
 
     .fc .fc-daygrid-day-number {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: bold;
       color: #1e293b;
-      padding: 6px 8px;
+      padding: 5px 8px;
       text-decoration: none;
     }
 
@@ -351,11 +349,11 @@
       color: #ffffff !important;
       border: none !important;
       border-left: 4px solid #38bdf8 !important;
-      border-radius: 7px !important;
-      padding: 3px 8px !important;
-      font-size: 19px !important;
+      border-radius: 6px !important;
+      padding: 2px 7px !important;
+      font-size: 17px !important;
       font-weight: bold !important;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .fc-event:hover {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
@@ -367,7 +365,7 @@
       color: #ffffff;
     }
     .nav-tabs .nav-link {
-      font-size: 22px;
+      font-size: 19px;
       font-weight: bold;
       color: #334155;
       white-space: nowrap;
@@ -379,14 +377,14 @@
     .table th {
       background-color: #e0f2fe;
       color: #0c4a6e;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: bold;
       text-align: center !important;
       vertical-align: middle !important;
       white-space: nowrap;
     }
     .table td {
-      font-size: 20px;
+      font-size: 18px;
       color: #0f172a;
       text-align: center;
       vertical-align: middle;
@@ -394,15 +392,8 @@
     .table td.col-left {
       text-align: left !important;
     }
-    .late-reason-sub {
-      margin-top: 4px;
-      font-size: 18px;
-      color: #991b1b;
-      line-height: 1.25;
-      text-align: center;
-    }
     .form-control, .form-select {
-      font-size: 20px;
+      font-size: 18px;
       border-radius: 8px;
       color: #0f172a;
       border-color: #bae6fd;
@@ -414,7 +405,7 @@
     .badge-ontime {
       background-color: #15803d;
       color: #ffffff;
-      font-size: 18px;
+      font-size: 16px;
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
@@ -423,7 +414,7 @@
     .badge-late {
       background-color: #b91c1c;
       color: #ffffff;
-      font-size: 18px;
+      font-size: 16px;
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
@@ -432,7 +423,7 @@
     .badge-pending-task {
       background-color: #64748b;
       color: #ffffff;
-      font-size: 18px;
+      font-size: 16px;
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
@@ -442,24 +433,45 @@
       background-color: #f0f9ff;
       border: 1px solid #bae6fd;
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 12px 16px;
+    }
+
+    /* การ์ดสำหรับมุมมองมือถือ */
+    .mobile-item-card {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.06);
+      margin-bottom: 10px;
+    }
+    .mobile-card-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: #0c4a6e;
+      line-height: 1.25;
+    }
+    .mobile-card-sub {
+      font-size: 17px;
+      color: #475569;
+      line-height: 1.25;
     }
 
     /* Mobile Responsive Optimization */
     @media (max-width: 767.98px) {
       body {
-        font-size: 19px;
+        font-size: 18px;
       }
       .app-header {
-        padding: 10px 0;
+        padding: 9px 0;
       }
       .app-header-inner {
         flex-direction: column;
         align-items: stretch !important;
-        gap: 8px !important;
+        gap: 7px !important;
       }
       .app-title {
-        font-size: 24px;
+        font-size: 22px;
       }
       .header-actions {
         display: grid !important;
@@ -469,27 +481,27 @@
       }
       .btn-app-light {
         font-size: 16px;
-        padding: 6px 6px;
+        padding: 5px 6px;
         border-radius: 8px;
         text-align: center;
         justify-content: center;
       }
       .dashboard-panel {
         padding: 12px;
-        border-radius: 16px;
+        border-radius: 14px;
       }
       .kpi-card {
-        padding: 12px 12px;
+        padding: 11px 12px;
         border-radius: 12px;
       }
       .kpi-label {
-        font-size: 18px;
+        font-size: 17px;
       }
       .kpi-sub {
-        font-size: 15px;
+        font-size: 14px;
       }
       .kpi-value {
-        font-size: 30px;
+        font-size: 28px;
       }
       .kpi-icon {
         width: 38px;
@@ -502,29 +514,28 @@
         border-radius: 14px;
       }
       .fc .fc-header-toolbar {
-        padding: 8px;
-        gap: 8px;
+        padding: 7px;
+        gap: 7px;
       }
       .fc .fc-toolbar-chunk {
         width: 100%;
         justify-content: space-between;
       }
       .fc .fc-toolbar-title {
-        font-size: 22px !important;
+        font-size: 20px !important;
       }
       .fc .fc-button-primary {
-        font-size: 16px !important;
-        padding: 4px 10px !important;
+        font-size: 15px !important;
+        padding: 4px 9px !important;
       }
       .fc .fc-button-group .fc-button-primary {
         flex: 1;
-        font-size: 16px !important;
-        padding: 4px 8px !important;
+        font-size: 15px !important;
+        padding: 4px 7px !important;
       }
-      /* แก้หัววัน อาทิตย์ จันทร์ อังคาร พุธ พฤหัส ศุกร์ เสาร์ ไม่ให้เบียดชนกันบนมือถือ */
       .fc .fc-col-header-cell-cushion {
         font-size: 14px;
-        padding: 6px 0;
+        padding: 5px 0;
         letter-spacing: -0.3px;
       }
       .fc .fc-daygrid-day-number {
@@ -540,8 +551,8 @@
         overflow-x: auto;
       }
       .nav-tabs .nav-link {
-        font-size: 18px;
-        padding: 8px 12px;
+        font-size: 17px;
+        padding: 7px 11px;
       }
     }
   </style>
@@ -552,7 +563,7 @@
   <header class="app-header mb-3 mb-md-4">
     <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center gap-2 app-header-inner">
       <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
-        <i class="fa-solid fa-calendar-check fs-3 fs-md-2 flex-shrink-0"></i>
+        <i class="fa-solid fa-calendar-check fs-4 fs-md-3 flex-shrink-0"></i>
         <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
       </div>
       <div class="d-flex align-items-center gap-2 flex-shrink-0 header-actions">
@@ -574,10 +585,10 @@
     <!-- แดชบอร์ดทันสมัย -->
     <section class="dashboard-panel mb-3 mb-md-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div class="fw-bold fs-4" style="color: #0c4a6e;">
+        <div class="fw-bold fs-5 fs-md-4" style="color: #0c4a6e;">
           <i class="fa-solid fa-chart-pie me-2 text-info"></i>สรุปภาพรวมกำหนดส่งงาน
         </div>
-        <span class="badge rounded-pill px-3 py-2 fs-6" style="background-color: #e0f2fe; color: #0369a1;">
+        <span class="badge rounded-pill px-3 py-1 fs-6" style="background-color: #e0f2fe; color: #0369a1;">
           คลิกการ์ดเพื่อดูรายการงาน
         </span>
       </div>
@@ -587,7 +598,7 @@
           <div class="kpi-card d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('ALL')">
             <div class="min-w-0">
               <div class="kpi-label">จำนวนงานทั้งหมด</div>
-              <div class="kpi-value mt-1" id="kpiTotalTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
+              <div class="kpi-value mt-1" id="kpiTotalTasks">0 <span class="fs-6 fw-normal">งาน</span></div>
               <div class="kpi-sub">รายการงานที่กำหนดส่งทั้งหมด</div>
             </div>
             <div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div>
@@ -597,7 +608,7 @@
           <div class="kpi-card due-today d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('DUE')">
             <div class="min-w-0">
               <div class="kpi-label">ถึงกำหนดส่งงาน</div>
-              <div class="kpi-value mt-1" id="kpiDueTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
+              <div class="kpi-value mt-1" id="kpiDueTasks">0 <span class="fs-6 fw-normal">งาน</span></div>
               <div class="kpi-sub">ครบกำหนดหรือเลยกำหนดแล้ว</div>
             </div>
             <div class="kpi-icon"><i class="fa-solid fa-bell"></i></div>
@@ -607,7 +618,7 @@
           <div class="kpi-card upcoming d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('UPCOMING')">
             <div class="min-w-0">
               <div class="kpi-label">ยังไม่ถึงกำหนดส่งงาน</div>
-              <div class="kpi-value mt-1" id="kpiUpcomingTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
+              <div class="kpi-value mt-1" id="kpiUpcomingTasks">0 <span class="fs-6 fw-normal">งาน</span></div>
               <div class="kpi-sub">กำหนดส่งในวันถัดไป</div>
             </div>
             <div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div>
@@ -618,10 +629,10 @@
       <!-- แถบสัดส่วนการส่งงานภาพรวม -->
       <div class="progress-strip">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
-          <span class="fw-bold fs-5" style="color: #0c4a6e;">
+          <span class="fw-bold fs-6 fs-md-5" style="color: #0c4a6e;">
             <i class="fa-solid fa-check-to-slot me-1 text-info"></i>สัดส่วนการส่งงานภาพรวมทั้งหมด
           </span>
-          <span class="fw-bold fs-5" style="color: #0284c7;" id="overallSubRateText">0% (0 รายการ)</span>
+          <span class="fw-bold fs-6 fs-md-5" style="color: #0284c7;" id="overallSubRateText">0% (0 รายการ)</span>
         </div>
         <div class="progress">
           <div class="progress-bar" id="overallSubProgressBar" role="progressbar" style="width: 0%;"></div>
@@ -632,10 +643,10 @@
     <!-- ปฏิทินเต็มหน้า -->
     <div class="calendar-shell">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-1">
-        <div class="fw-bold fs-4" style="color: #0c4a6e;">
+        <div class="fw-bold fs-5 fs-md-4" style="color: #0c4a6e;">
           <i class="fa-regular fa-calendar-days me-2 text-info"></i>ปฏิทินกำหนดส่งงาน
         </div>
-        <div class="text-secondary fs-6 fs-md-5">
+        <div class="text-secondary fs-6">
           คลิกวันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
         </div>
       </div>
@@ -648,7 +659,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
+          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-4">
@@ -666,8 +677,40 @@
               <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น ส่งเอกสารฉบับจริง หรือแนบไฟล์"></textarea>
             </div>
             <div class="text-end mt-4">
-              <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
+              <button type="button" class="btn btn-secondary fs-6" data-bs-dismiss="modal">ยกเลิก</button>
               <button type="submit" class="btn btn-sky">บันทึกกำหนดส่งงาน</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1.5: แก้ไขกำหนดส่งงาน -->
+  <div class="modal fade" id="editTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header modal-header-sky">
+          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขกำหนดส่งงาน</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="formEditTask">
+            <div class="mb-3">
+              <label class="form-label fw-bold">ชื่องาน / เรื่องที่กำหนดส่ง *</label>
+              <input type="text" class="form-control" id="editTaskTitle" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
+              <input type="date" class="form-control" id="editTaskDueDate" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
+              <textarea class="form-control" id="editTaskDesc" rows="2"></textarea>
+            </div>
+            <div class="text-end mt-4">
+              <button type="button" class="btn btn-secondary fs-6" data-bs-dismiss="modal">ยกเลิก</button>
+              <button type="submit" class="btn btn-sky">บันทึกการแก้ไข</button>
             </div>
           </form>
         </div>
@@ -680,10 +723,10 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
+          <h5 class="modal-title fw-bold fs-5" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body p-4" id="dayModalBody"></div>
+        <div class="modal-body p-3 p-md-4" id="dayModalBody"></div>
       </div>
     </div>
   </div>
@@ -695,42 +738,50 @@
         <div class="modal-header modal-header-sky">
           <div>
             <span class="badge bg-light text-dark fs-6 mb-1" id="detailDueDateBadge">กำหนดส่ง: -</span>
-            <h4 class="modal-title fw-bold fs-3 mb-0" id="detailTaskTitle">-</h4>
+            <h4 class="modal-title fw-bold fs-4 mb-0" id="detailTaskTitle">-</h4>
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 bg-light p-3 rounded-3 mb-3">
-            <div class="text-dark fs-5" id="detailTaskDesc">-</div>
-            <button class="btn btn-sky" onclick="openCheckModal()">
-              <i class="fa-solid fa-list-check me-1"></i> เช็กการส่งงาน
-            </button>
+            <div class="text-dark fs-6 fs-md-5" id="detailTaskDesc">-</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-outline-primary btn-sm fs-6 fw-bold" onclick="openEditTaskModal()">
+                <i class="fa-solid fa-pen me-1"></i> แก้ไข
+              </button>
+              <button class="btn btn-outline-danger btn-sm fs-6 fw-bold" onclick="confirmDeleteTask()">
+                <i class="fa-solid fa-trash me-1"></i> ลบ
+              </button>
+              <button class="btn btn-sky btn-sm fs-6" onclick="openCheckModal()">
+                <i class="fa-solid fa-list-check me-1"></i> เช็กการส่งงาน
+              </button>
+            </div>
           </div>
 
           <div class="row g-2 g-md-3 mb-3 text-center">
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
-                <div class="text-secondary">ครูทั้งหมด</div>
-                <div class="fw-bold fs-3 text-dark" id="taskStatTotal">0</div>
+                <div class="text-secondary fs-6">ครูทั้งหมด</div>
+                <div class="fw-bold fs-4 text-dark" id="taskStatTotal">0</div>
               </div>
             </div>
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
-                <div class="text-secondary">ส่งงานแล้ว</div>
-                <div class="fw-bold fs-3 text-success" id="taskStatSub">0</div>
+                <div class="text-secondary fs-6">ส่งงานแล้ว</div>
+                <div class="fw-bold fs-4 text-success" id="taskStatSub">0</div>
               </div>
             </div>
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
-                <div class="text-secondary">ยังไม่ส่งงาน</div>
-                <div class="fw-bold fs-3 text-danger" id="taskStatPen">0</div>
+                <div class="text-secondary fs-6">ยังไม่ส่งงาน</div>
+                <div class="fw-bold fs-4 text-danger" id="taskStatPen">0</div>
               </div>
             </div>
           </div>
 
           <div class="row align-items-center mb-3 g-2">
             <div class="col-auto">
-              <label class="fw-bold fs-5"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
+              <label class="fw-bold fs-6 fs-md-5"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
             </div>
             <div class="col-12 col-md-5">
               <select class="form-select" id="deptFilter" onchange="renderTaskTables()">
@@ -753,25 +804,27 @@
           </ul>
 
           <div class="tab-content">
+            <!-- แท็บส่งงานแล้ว: ตารางบนคอม / การ์ดบนมือถือ -->
             <div class="tab-pane fade show active" id="submittedPane">
-              <div class="table-responsive">
+              <div class="table-responsive d-none d-md-block">
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 8%;">ลำดับ</th>
-                      <th style="width: 30%;">ชื่อ - สกุลครู</th>
-                      <th style="width: 22%;">กลุ่มสาระฯ</th>
-                      <th style="width: 24%;">การส่งตามกำหนด</th>
-                      <th style="width: 16%;">ไฟล์ส่งงาน</th>
+                      <th style="width: 10%;">ลำดับ</th>
+                      <th style="width: 36%;">ชื่อ - สกุลครู</th>
+                      <th style="width: 30%;">กลุ่มสาระฯ</th>
+                      <th style="width: 24%;">ไฟล์ส่งงาน</th>
                     </tr>
                   </thead>
                   <tbody id="tbodySubmitted"></tbody>
                 </table>
               </div>
+              <div class="d-block d-md-none" id="cardsSubmitted"></div>
             </div>
 
+            <!-- แท็บยังไม่ส่งงาน: ตารางบนคอม / การ์ดบนมือถือ -->
             <div class="tab-pane fade" id="pendingPane">
-              <div class="table-responsive">
+              <div class="table-responsive d-none d-md-block">
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
@@ -783,6 +836,7 @@
                   <tbody id="tbodyPending"></tbody>
                 </table>
               </div>
+              <div class="d-block d-md-none" id="cardsPending"></div>
             </div>
           </div>
         </div>
@@ -795,7 +849,7 @@
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงานของครูทั้งหมด</h5>
+          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงานของครูทั้งหมด</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
@@ -809,24 +863,27 @@
               </select>
             </div>
           </div>
-          <div class="table-responsive">
+
+          <!-- มุมมองตารางบนคอมพิวเตอร์ -->
+          <div class="table-responsive d-none d-md-block">
             <table class="table table-bordered align-middle">
               <thead>
                 <tr>
-                  <th style="width: 8%;">ส่งงาน</th>
-                  <th style="width: 24%;">ชื่อ - สกุลครู</th>
-                  <th style="width: 16%;">กลุ่มสาระฯ</th>
-                  <th style="width: 18%;">ตรงตามกำหนดหรือไม่</th>
-                  <th style="width: 18%;">เหตุผล (ถ้ามี)</th>
-                  <th style="width: 16%;">แนบไฟล์ (ถ้ามี)</th>
+                  <th style="width: 10%;">ส่งงาน</th>
+                  <th style="width: 34%;">ชื่อ - สกุลครู</th>
+                  <th style="width: 26%;">กลุ่มสาระฯ</th>
+                  <th style="width: 30%;">แนบไฟล์ (ถ้ามี)</th>
                 </tr>
               </thead>
               <tbody id="tbodyCheckList"></tbody>
             </table>
           </div>
+
+          <!-- มุมมองการ์ดบนมือถือ -->
+          <div class="d-block d-md-none" id="cardsCheckList"></div>
         </div>
         <div class="modal-footer flex-wrap gap-2">
-          <small class="text-secondary me-auto fs-6">*รองรับการบันทึกย้อนหลัง เลือก "ส่งไม่ตรงกำหนด" เพื่อกรอกเหตุผล (ถ้ามี) และแนบไฟล์หรือไม่แนบก็ได้</small>
+          <small class="text-secondary me-auto fs-6">*ติ๊กส่งงานเพื่อบันทึก และแนบไฟล์หรือไม่แนบก็ได้</small>
           <button type="button" class="btn btn-sky" data-bs-dismiss="modal">เสร็จสิ้น</button>
         </div>
       </div>
@@ -838,7 +895,7 @@
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
+          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
@@ -860,8 +917,8 @@
           <div class="teacher-summary-box mb-3" id="indSummaryBox">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
-                <div class="fw-bold fs-3" style="color: #0c4a6e;" id="indTeacherName">-</div>
-                <div class="text-secondary fs-5" id="indTeacherDept">กลุ่มสาระฯ: -</div>
+                <div class="fw-bold fs-4" style="color: #0c4a6e;" id="indTeacherName">-</div>
+                <div class="text-secondary fs-6" id="indTeacherDept">กลุ่มสาระฯ: -</div>
               </div>
               <div id="indCompletionBadge"></div>
             </div>
@@ -869,20 +926,20 @@
             <div class="row g-2 g-md-3 text-center">
               <div class="col-4">
                 <div class="p-2 rounded border bg-white">
-                  <div class="text-secondary">งานทั้งหมด</div>
-                  <div class="fw-bold fs-3 text-dark" id="indStatTotal">0 <span class="fs-5 fw-normal">รายการ</span></div>
+                  <div class="text-secondary fs-6">งานทั้งหมด</div>
+                  <div class="fw-bold fs-4 text-dark" id="indStatTotal">0 <span class="fs-6 fw-normal">รายการ</span></div>
                 </div>
               </div>
               <div class="col-4">
                 <div class="p-2 rounded border bg-white">
-                  <div class="text-secondary">ส่งแล้ว</div>
-                  <div class="fw-bold fs-3 text-success" id="indStatSub">0 <span class="fs-5 fw-normal">รายการ</span></div>
+                  <div class="text-secondary fs-6">ส่งแล้ว</div>
+                  <div class="fw-bold fs-4 text-success" id="indStatSub">0 <span class="fs-6 fw-normal">รายการ</span></div>
                 </div>
               </div>
               <div class="col-4">
                 <div class="p-2 rounded border bg-white">
-                  <div class="text-secondary">ยังไม่ส่ง</div>
-                  <div class="fw-bold fs-3 text-danger" id="indStatPen">0 <span class="fs-5 fw-normal">รายการ</span></div>
+                  <div class="text-secondary fs-6">ยังไม่ส่ง</div>
+                  <div class="fw-bold fs-4 text-danger" id="indStatPen">0 <span class="fs-6 fw-normal">รายการ</span></div>
                 </div>
               </div>
             </div>
@@ -903,36 +960,37 @@
 
           <div class="tab-content">
             <div class="tab-pane fade show active" id="indSubPane">
-              <div class="table-responsive">
+              <div class="table-responsive d-none d-md-block">
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 8%;">ลำดับ</th>
-                      <th style="width: 34%;">ชื่องาน</th>
-                      <th style="width: 18%;">วันกำหนดส่ง</th>
-                      <th style="width: 24%;">การส่งตามกำหนด</th>
-                      <th style="width: 16%;">ไฟล์ส่งงาน</th>
+                      <th style="width: 10%;">ลำดับ</th>
+                      <th style="width: 44%;">ชื่องาน</th>
+                      <th style="width: 24%;">วันกำหนดส่ง</th>
+                      <th style="width: 22%;">ไฟล์ส่งงาน</th>
                     </tr>
                   </thead>
                   <tbody id="tbodyIndSubmitted"></tbody>
                 </table>
               </div>
+              <div class="d-block d-md-none" id="cardsIndSubmitted"></div>
             </div>
 
             <div class="tab-pane fade" id="indPenPane">
-              <div class="table-responsive">
+              <div class="table-responsive d-none d-md-block">
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 8%;">ลำดับ</th>
+                      <th style="width: 10%;">ลำดับ</th>
                       <th style="width: 46%;">ชื่องาน</th>
                       <th style="width: 22%;">วันกำหนดส่ง</th>
-                      <th style="width: 24%;">สถานะ</th>
+                      <th style="width: 22%;">สถานะ</th>
                     </tr>
                   </thead>
                   <tbody id="tbodyIndPending"></tbody>
                 </table>
               </div>
+              <div class="d-block d-md-none" id="cardsIndPending"></div>
             </div>
           </div>
         </div>
@@ -1035,7 +1093,13 @@
           updateCalendarEvents();
 
           if (selectedTaskId) {
-            renderTaskTables();
+            const exists = allTasks.some(t => String(t.TaskID) === String(selectedTaskId));
+            if (exists) {
+              syncTaskDetailHeader();
+              renderTaskTables();
+            } else {
+              selectedTaskId = null;
+            }
           }
           if (document.getElementById('indTeacherSelect').value) {
             renderIndividualReport();
@@ -1056,9 +1120,9 @@
       const dueTasks = allTasks.filter(t => t.DueDate && t.DueDate <= todayStr).length;
       const upcomingTasks = allTasks.filter(t => t.DueDate && t.DueDate > todayStr).length;
 
-      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="fs-5 fw-normal">งาน</span>`;
-      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="fs-5 fw-normal">งาน</span>`;
-      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="fs-5 fw-normal">งาน</span>`;
+      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="fs-6 fw-normal">งาน</span>`;
+      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="fs-6 fw-normal">งาน</span>`;
+      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="fs-6 fw-normal">งาน</span>`;
 
       const validTaskIds = new Set(allTasks.map(t => String(t.TaskID)));
       const validTeacherIds = new Set(allTeachers.map(t => String(t.TeacherID)));
@@ -1092,7 +1156,7 @@
       const modalBody = document.getElementById('dayModalBody');
 
       if (list.length === 0) {
-        modalBody.innerHTML = `<p class="text-secondary text-center my-3 fs-4">ไม่มีรายการงานในหมวดนี้</p>`;
+        modalBody.innerHTML = `<p class="text-secondary text-center my-3 fs-5">ไม่มีรายการงานในหมวดนี้</p>`;
       } else {
         let html = '<div class="list-group">';
         list.forEach(t => {
@@ -1101,7 +1165,7 @@
             <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 gap-2"
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div>
-                <div class="fw-bold fs-4" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
+                <div class="fw-bold fs-5" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
                 <div class="text-secondary fs-6">กำหนดส่ง: ${formatThaiDate(cleanDue)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
               </div>
               <span class="badge fs-6 px-3 py-2 rounded-pill flex-shrink-0" style="background-color: #0284c7;">ดูรายละเอียด</span>
@@ -1138,6 +1202,93 @@
       if (prevMain) mainSelect.value = prevMain;
       if (prevModal) modalSelect.value = prevModal;
       if (prevIndDept) indDeptSelect.value = prevIndDept;
+    }
+
+    // แก้ไขกำหนดส่งงาน
+    function openEditTaskModal() {
+      if (!selectedTaskId) return;
+      const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
+      if (!task) return;
+
+      document.getElementById('editTaskTitle').value = task.Title || '';
+      document.getElementById('editTaskDueDate').value = normalizeDateKey(task.DueDate);
+      document.getElementById('editTaskDesc').value = task.Description || '';
+
+      new bootstrap.Modal(document.getElementById('editTaskModal')).show();
+    }
+
+    document.getElementById('formEditTask').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedTaskId) return;
+
+      const cleanDue = normalizeDateKey(document.getElementById('editTaskDueDate').value);
+      const payload = {
+        action: 'updateTask',
+        taskId: selectedTaskId,
+        title: document.getElementById('editTaskTitle').value,
+        dueDate: cleanDue,
+        description: document.getElementById('editTaskDesc').value
+      };
+
+      Swal.fire({ title: 'กำลังบันทึกการแก้ไข...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const result = await postToGas(payload);
+        Swal.close();
+        if (result.status === 'success') {
+          bootstrap.Modal.getInstance(document.getElementById('editTaskModal')).hide();
+          await fetchData(false);
+          Swal.fire('สำเร็จ', 'แก้ไขกำหนดส่งงานเรียบร้อยแล้ว', 'success');
+        } else {
+          Swal.fire('ข้อผิดพลาด', result.message || 'แก้ไขไม่สำเร็จ', 'error');
+        }
+      } catch (err) {
+        Swal.close();
+        Swal.fire('ข้อผิดพลาด', err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'error');
+      }
+    });
+
+    // ลบกำหนดส่งงาน
+    async function confirmDeleteTask() {
+      if (!selectedTaskId) return;
+      const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
+      const taskName = task ? task.Title : 'รายการนี้';
+
+      const confirmRes = await Swal.fire({
+        title: 'ยืนยันการลบกำหนดส่งงาน?',
+        html: `ต้องการลบงาน <b>"${escapeHtml(taskName)}"</b> และข้อมูลการส่งงานที่เกี่ยวข้องใช่หรือไม่`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#b91c1c',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'ลบรายการ',
+        cancelButtonText: 'ยกเลิก'
+      });
+
+      if (!confirmRes.isConfirmed) return;
+
+      Swal.fire({ title: 'กำลังลบข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const result = await postToGas({
+          action: 'deleteTask',
+          taskId: selectedTaskId
+        });
+        Swal.close();
+
+        if (result.status === 'success') {
+          const detailModalEl = document.getElementById('taskDetailModal');
+          const detailModal = bootstrap.Modal.getInstance(detailModalEl);
+          if (detailModal) detailModal.hide();
+
+          selectedTaskId = null;
+          await fetchData(false);
+          Swal.fire('ลบเรียบร้อยแล้ว', 'ลบกำหนดส่งงานออกจากระบบแล้ว', 'success');
+        } else {
+          Swal.fire('ข้อผิดพลาด', result.message || 'ลบไม่สำเร็จ', 'error');
+        }
+      } catch (err) {
+        Swal.close();
+        Swal.fire('ข้อผิดพลาด', err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'error');
+      }
     }
 
     function openIndividualModal() {
@@ -1180,13 +1331,15 @@
         document.getElementById('indTeacherName').innerText = 'กรุณาเลือกครูผู้สอน';
         document.getElementById('indTeacherDept').innerText = 'กลุ่มสาระฯ: -';
         document.getElementById('indCompletionBadge').innerHTML = '';
-        document.getElementById('indStatTotal').innerHTML = `0 <span class="fs-5 fw-normal">รายการ</span>`;
-        document.getElementById('indStatSub').innerHTML = `0 <span class="fs-5 fw-normal">รายการ</span>`;
-        document.getElementById('indStatPen').innerHTML = `0 <span class="fs-5 fw-normal">รายการ</span>`;
+        document.getElementById('indStatTotal').innerHTML = `0 <span class="fs-6 fw-normal">รายการ</span>`;
+        document.getElementById('indStatSub').innerHTML = `0 <span class="fs-6 fw-normal">รายการ</span>`;
+        document.getElementById('indStatPen').innerHTML = `0 <span class="fs-6 fw-normal">รายการ</span>`;
         document.getElementById('indTabSubCount').innerText = '0';
         document.getElementById('indTabPenCount').innerText = '0';
-        document.getElementById('tbodyIndSubmitted').innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
+        document.getElementById('tbodyIndSubmitted').innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
         document.getElementById('tbodyIndPending').innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
+        document.getElementById('cardsIndSubmitted').innerHTML = '<div class="text-center text-secondary py-3">กรุณาเลือกครูผู้สอน</div>';
+        document.getElementById('cardsIndPending').innerHTML = '<div class="text-center text-secondary py-3">กรุณาเลือกครูผู้สอน</div>';
         return;
       }
 
@@ -1203,8 +1356,6 @@
         if (sub && sub.Status === 'ส่งแล้ว') {
           submittedTasks.push({
             ...task,
-            onTimeStatus: sub.OnTimeStatus || 'ตรงกำหนด',
-            lateReason: sub.LateReason || '',
             fileUrl: sub.FileUrl || ''
           });
         } else {
@@ -1216,9 +1367,9 @@
       const subCount = submittedTasks.length;
       const penCount = pendingTasks.length;
 
-      document.getElementById('indStatTotal').innerHTML = `${totalCount} <span class="fs-5 fw-normal">รายการ</span>`;
-      document.getElementById('indStatSub').innerHTML = `${subCount} <span class="fs-5 fw-normal">รายการ</span>`;
-      document.getElementById('indStatPen').innerHTML = `${penCount} <span class="fs-5 fw-normal">รายการ</span>`;
+      document.getElementById('indStatTotal').innerHTML = `${totalCount} <span class="fs-6 fw-normal">รายการ</span>`;
+      document.getElementById('indStatSub').innerHTML = `${subCount} <span class="fs-6 fw-normal">รายการ</span>`;
+      document.getElementById('indStatPen').innerHTML = `${penCount} <span class="fs-6 fw-normal">รายการ</span>`;
       document.getElementById('indTabSubCount').innerText = subCount;
       document.getElementById('indTabPenCount').innerText = penCount;
 
@@ -1230,42 +1381,66 @@
         document.getElementById('indCompletionBadge').innerHTML = `<span class="badge-late fs-6 px-3 py-2"><i class="fa-solid fa-clock me-1"></i>ส่งแล้ว ${subCount}/${totalCount} (ค้าง ${penCount} รายการ)</span>`;
       }
 
+      // ตาราง + การ์ด ส่งแล้ว รายบุคคล
       const tbodySub = document.getElementById('tbodyIndSubmitted');
-      tbodySub.innerHTML = submittedTasks.length === 0
-        ? '<tr><td colspan="5" class="text-center text-secondary py-4">ยังไม่มีงานที่ส่งแล้ว</td></tr>'
-        : submittedTasks.map((item, idx) => {
-          const isLate = item.onTimeStatus === 'ส่งไม่ตรงกำหนด';
-          const reasonUnderBadge = (isLate && item.lateReason)
-            ? `<div class="late-reason-sub">เหตุผล: ${escapeHtml(item.lateReason)}</div>`
-            : '';
-          const punctualityCellHtml = isLate
-            ? `<span class="badge-late"><i class="fa-solid fa-triangle-exclamation me-1"></i>ส่งไม่ตรงกำหนด</span>${reasonUnderBadge}`
-            : `<span class="badge-ontime"><i class="fa-solid fa-check me-1"></i>ตรงกำหนด</span>`;
+      const cardsSub = document.getElementById('cardsIndSubmitted');
 
-          return `
-            <tr>
-              <td>${idx + 1}</td>
-              <td class="col-left fw-bold">${escapeHtml(item.Title)}</td>
-              <td>${formatThaiDate(item.DueDate)}</td>
-              <td>${punctualityCellHtml}</td>
-              <td>
-                ${item.fileUrl
-                  ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
-                  : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
-              </td>
-            </tr>`;
-        }).join('');
+      if (submittedTasks.length === 0) {
+        tbodySub.innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">ยังไม่มีงานที่ส่งแล้ว</td></tr>';
+        cardsSub.innerHTML = '<div class="text-center text-secondary py-3">ยังไม่มีงานที่ส่งแล้ว</div>';
+      } else {
+        tbodySub.innerHTML = submittedTasks.map((item, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td class="col-left fw-bold">${escapeHtml(item.Title)}</td>
+            <td>${formatThaiDate(item.DueDate)}</td>
+            <td>
+              ${item.fileUrl
+                ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
+            </td>
+          </tr>`).join('');
 
+        cardsSub.innerHTML = submittedTasks.map((item, idx) => `
+          <div class="mobile-item-card">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+              <div class="mobile-card-title">${idx + 1}. ${escapeHtml(item.Title)}</div>
+              <span class="badge-ontime">ส่งแล้ว</span>
+            </div>
+            <div class="mobile-card-sub mb-2">กำหนดส่ง: ${formatThaiDate(item.DueDate)}</div>
+            <div>
+              ${item.fileUrl
+                ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
+            </div>
+          </div>`).join('');
+      }
+
+      // ตาราง + การ์ด ยังไม่ส่ง รายบุคคล
       const tbodyPen = document.getElementById('tbodyIndPending');
-      tbodyPen.innerHTML = pendingTasks.length === 0
-        ? '<tr><td colspan="4" class="text-center text-success fw-bold py-4">ส่งงานครบทุกรายการแล้ว</td></tr>'
-        : pendingTasks.map((item, idx) => `
+      const cardsPen = document.getElementById('cardsIndPending');
+
+      if (pendingTasks.length === 0) {
+        tbodyPen.innerHTML = '<tr><td colspan="4" class="text-center text-success fw-bold py-4">ส่งงานครบทุกรายการแล้ว</td></tr>';
+        cardsPen.innerHTML = '<div class="text-center text-success fw-bold py-3">ส่งงานครบทุกรายการแล้ว</div>';
+      } else {
+        tbodyPen.innerHTML = pendingTasks.map((item, idx) => `
           <tr>
             <td>${idx + 1}</td>
             <td class="col-left fw-bold">${escapeHtml(item.Title)}</td>
             <td>${formatThaiDate(item.DueDate)}</td>
             <td><span class="badge-pending-task"><i class="fa-solid fa-circle-xmark me-1"></i>ยังไม่ส่ง</span></td>
           </tr>`).join('');
+
+        cardsPen.innerHTML = pendingTasks.map((item, idx) => `
+          <div class="mobile-item-card">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+              <div class="mobile-card-title">${idx + 1}. ${escapeHtml(item.Title)}</div>
+              <span class="badge-pending-task">ยังไม่ส่ง</span>
+            </div>
+            <div class="mobile-card-sub">กำหนดส่ง: ${formatThaiDate(item.DueDate)}</div>
+          </div>`).join('');
+      }
     }
 
     function updateCalendarEvents() {
@@ -1289,7 +1464,7 @@
 
       if (dayTasks.length === 0) {
         modalBody.innerHTML = `
-          <p class="text-secondary text-center my-3 fs-4">ไม่มีรายการกำหนดส่งงานในวันนี้</p>
+          <p class="text-secondary text-center my-3 fs-5">ไม่มีรายการกำหนดส่งงานในวันนี้</p>
           <div class="text-center">
             <button class="btn btn-sky" onclick="openAddTaskWithDate('${cleanDate}')">
               <i class="fa-solid fa-plus me-1"></i> เพิ่มกำหนดส่งงานวันนี้
@@ -1302,8 +1477,8 @@
             <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 gap-2"
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div>
-                <div class="fw-bold fs-4" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
-                <div class="text-secondary fs-5">${escapeHtml(t.Description || 'ไม่มีรายละเอียดเพิ่มเติม')}</div>
+                <div class="fw-bold fs-5" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
+                <div class="text-secondary fs-6">${escapeHtml(t.Description || 'ไม่มีรายละเอียดเพิ่มเติม')}</div>
               </div>
               <span class="badge fs-6 px-3 py-2 rounded-pill flex-shrink-0" style="background-color: #0284c7;">ดูรายละเอียด</span>
             </button>`;
@@ -1331,16 +1506,21 @@
       selectTask(taskId);
     }
 
+    function syncTaskDetailHeader() {
+      const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
+      if (!task) return;
+      const cleanDue = normalizeDateKey(task.DueDate);
+      document.getElementById('detailDueDateBadge').innerText = `กำหนดส่ง: ${formatThaiDate(cleanDue)}`;
+      document.getElementById('detailTaskTitle').innerText = task.Title;
+      document.getElementById('detailTaskDesc').innerText = task.Description || 'ไม่มีรายละเอียดเพิ่มเติม';
+    }
+
     function selectTask(taskId) {
       selectedTaskId = taskId;
       const task = allTasks.find(t => String(t.TaskID) === String(taskId));
       if (!task) return;
 
-      const cleanDue = normalizeDateKey(task.DueDate);
-      document.getElementById('detailDueDateBadge').innerText = `กำหนดส่ง: ${formatThaiDate(cleanDue)}`;
-      document.getElementById('detailTaskTitle').innerText = task.Title;
-      document.getElementById('detailTaskDesc').innerText = task.Description || 'ไม่มีรายละเอียดเพิ่มเติม';
-
+      syncTaskDetailHeader();
       renderTaskTables();
       new bootstrap.Modal(document.getElementById('taskDetailModal')).show();
     }
@@ -1361,8 +1541,6 @@
         if (sub && sub.Status === 'ส่งแล้ว') {
           submittedList.push({
             ...teacher,
-            onTimeStatus: sub.OnTimeStatus || 'ตรงกำหนด',
-            lateReason: sub.LateReason || '',
             fileUrl: sub.FileUrl || ''
           });
         } else {
@@ -1377,41 +1555,62 @@
       document.getElementById('tabCountPen').innerText = pendingList.length;
 
       const tbodySub = document.getElementById('tbodySubmitted');
-      tbodySub.innerHTML = submittedList.length === 0
-        ? '<tr><td colspan="5" class="text-center text-secondary py-4">ยังไม่มีข้อมูลการส่งงาน</td></tr>'
-        : submittedList.map((t, idx) => {
-          const isLate = t.onTimeStatus === 'ส่งไม่ตรงกำหนด';
-          const reasonUnderBadge = (isLate && t.lateReason)
-            ? `<div class="late-reason-sub">เหตุผล: ${escapeHtml(t.lateReason)}</div>`
-            : '';
+      const cardsSub = document.getElementById('cardsSubmitted');
 
-          const punctualityCellHtml = isLate
-            ? `<span class="badge-late"><i class="fa-solid fa-triangle-exclamation me-1"></i>ส่งไม่ตรงกำหนด</span>${reasonUnderBadge}`
-            : `<span class="badge-ontime"><i class="fa-solid fa-check me-1"></i>ตรงกำหนด</span>`;
+      if (submittedList.length === 0) {
+        tbodySub.innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">ยังไม่มีข้อมูลการส่งงาน</td></tr>';
+        cardsSub.innerHTML = '<div class="text-center text-secondary py-3">ยังไม่มีข้อมูลการส่งงาน</div>';
+      } else {
+        tbodySub.innerHTML = submittedList.map((t, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
+            <td>${escapeHtml(t.Department)}</td>
+            <td>
+              ${t.fileUrl
+                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
+            </td>
+          </tr>`).join('');
 
-          return `
-            <tr>
-              <td>${idx + 1}</td>
-              <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
-              <td>${escapeHtml(t.Department)}</td>
-              <td>${punctualityCellHtml}</td>
-              <td>
-                ${t.fileUrl
-                  ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
-                  : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
-              </td>
-            </tr>`;
-        }).join('');
+        cardsSub.innerHTML = submittedList.map((t, idx) => `
+          <div class="mobile-item-card">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+              <div class="mobile-card-title">${idx + 1}. ${escapeHtml(t.FullName)}</div>
+              <span class="badge-ontime">ส่งแล้ว</span>
+            </div>
+            <div class="mobile-card-sub mb-2">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
+            <div>
+              ${t.fileUrl
+                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
+            </div>
+          </div>`).join('');
+      }
 
       const tbodyPen = document.getElementById('tbodyPending');
-      tbodyPen.innerHTML = pendingList.length === 0
-        ? '<tr><td colspan="3" class="text-center text-success fw-bold py-4">ส่งครบทุกคนแล้ว</td></tr>'
-        : pendingList.map((t, idx) => `
+      const cardsPen = document.getElementById('cardsPending');
+
+      if (pendingList.length === 0) {
+        tbodyPen.innerHTML = '<tr><td colspan="3" class="text-center text-success fw-bold py-4">ส่งครบทุกคนแล้ว</td></tr>';
+        cardsPen.innerHTML = '<div class="text-center text-success fw-bold py-3">ส่งครบทุกคนแล้ว</div>';
+      } else {
+        tbodyPen.innerHTML = pendingList.map((t, idx) => `
           <tr>
             <td>${idx + 1}</td>
             <td class="col-left">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department)}</td>
           </tr>`).join('');
+
+        cardsPen.innerHTML = pendingList.map((t, idx) => `
+          <div class="mobile-item-card">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+              <div class="mobile-card-title">${idx + 1}. ${escapeHtml(t.FullName)}</div>
+              <span class="badge-pending-task">ยังไม่ส่ง</span>
+            </div>
+            <div class="mobile-card-sub">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
+          </div>`).join('');
+      }
     }
 
     document.getElementById('formAddTask').addEventListener('submit', async (e) => {
@@ -1458,38 +1657,28 @@
       });
 
       const tbody = document.getElementById('tbodyCheckList');
+      const cardsContainer = document.getElementById('cardsCheckList');
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">ไม่พบรายชื่อครู</td></tr>';
+        cardsContainer.innerHTML = '<div class="text-center text-secondary py-3">ไม่พบรายชื่อครู</div>';
+        return;
+      }
+
       tbody.innerHTML = list.map(t => {
         const sub = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(t.TeacherID));
         const isChecked = sub && sub.Status === 'ส่งแล้ว';
-        const onTimeVal = (sub && sub.OnTimeStatus) ? sub.OnTimeStatus : 'ตรงกำหนด';
-        const isLate = isChecked && onTimeVal === 'ส่งไม่ตรงกำหนด';
-        const reasonVal = (sub && sub.LateReason) ? sub.LateReason : '';
         const hasFile = isChecked && sub && sub.FileUrl;
 
         return `
           <tr>
             <td>
-              <input class="form-check-input" type="checkbox" style="transform: scale(1.4);"
+              <input class="form-check-input" type="checkbox" style="transform: scale(1.35);"
                 ${isChecked ? 'checked' : ''}
                 onchange="onCheckChange('${t.TeacherID}', this.checked)">
             </td>
             <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department)}</td>
-            <td>
-              <select class="form-select form-select-sm"
-                ${!isChecked ? 'disabled' : ''}
-                onchange="onOnTimeChange('${t.TeacherID}', this.value)">
-                <option value="ตรงกำหนด" ${onTimeVal === 'ตรงกำหนด' ? 'selected' : ''}>ตรงกำหนด</option>
-                <option value="ส่งไม่ตรงกำหนด" ${onTimeVal === 'ส่งไม่ตรงกำหนด' ? 'selected' : ''}>ส่งไม่ตรงกำหนด</option>
-              </select>
-            </td>
-            <td>
-              <input type="text" class="form-control form-control-sm"
-                placeholder="${isLate ? 'กรอกเหตุผล (ถ้ามี)...' : 'เลือกส่งไม่ตรงกำหนดเพื่อกรอก'}"
-                value="${escapeHtml(reasonVal)}"
-                ${!isLate ? 'disabled' : ''}
-                onchange="onReasonChange('${t.TeacherID}', this.value)">
-            </td>
             <td>
               <input type="file" class="form-control form-control-sm"
                 ${!isChecked ? 'disabled' : ''}
@@ -1497,6 +1686,32 @@
               ${hasFile ? `<small><a href="${escapeHtml(sub.FileUrl)}" target="_blank" class="text-success">มีไฟล์แนบแล้ว (ดูไฟล์)</a></small>` : ''}
             </td>
           </tr>`;
+      }).join('');
+
+      cardsContainer.innerHTML = list.map(t => {
+        const sub = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(t.TeacherID));
+        const isChecked = sub && sub.Status === 'ส่งแล้ว';
+        const hasFile = isChecked && sub && sub.FileUrl;
+
+        return `
+          <div class="mobile-item-card">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+              <div class="mobile-card-title">${escapeHtml(t.FullName)}</div>
+              <div class="form-check m-0">
+                <input class="form-check-input" type="checkbox" style="transform: scale(1.3);"
+                  ${isChecked ? 'checked' : ''}
+                  onchange="onCheckChange('${t.TeacherID}', this.checked)">
+                <label class="form-check-label fw-bold ms-1">${isChecked ? 'ส่งแล้ว' : 'ยังไม่ส่ง'}</label>
+              </div>
+            </div>
+            <div class="mobile-card-sub mb-2">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
+            <div>
+              <input type="file" class="form-control form-control-sm"
+                ${!isChecked ? 'disabled' : ''}
+                onchange="uploadTaskFile('${t.TeacherID}', this)">
+              ${hasFile ? `<small class="d-block mt-1"><a href="${escapeHtml(sub.FileUrl)}" target="_blank" class="text-success">มีไฟล์แนบแล้ว (ดูไฟล์)</a></small>` : ''}
+            </div>
+          </div>`;
       }).join('');
     }
 
@@ -1509,7 +1724,7 @@
           TaskID: selectedTaskId,
           TeacherID: teacherId,
           Status: 'ยังไม่ส่ง',
-          OnTimeStatus: 'ตรงกำหนด',
+          OnTimeStatus: '',
           LateReason: '',
           FileUrl: '',
           ...patch
@@ -1522,14 +1737,10 @@
     async function onCheckChange(teacherId, isChecked) {
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
       const status = isChecked ? 'ส่งแล้ว' : 'ยังไม่ส่ง';
-      const onTimeStatus = isChecked ? (current.OnTimeStatus || 'ตรงกำหนด') : 'ตรงกำหนด';
-      const lateReason = (isChecked && onTimeStatus === 'ส่งไม่ตรงกำหนด') ? (current.LateReason || '') : '';
       const fileUrl = isChecked ? (current.FileUrl || '') : '';
 
       upsertLocalSubmission(teacherId, {
         Status: status,
-        OnTimeStatus: onTimeStatus,
-        LateReason: lateReason,
         FileUrl: fileUrl
       });
 
@@ -1542,56 +1753,7 @@
         taskId: selectedTaskId,
         teacherId: teacherId,
         status: status,
-        onTimeStatus: onTimeStatus,
-        lateReason: lateReason,
         existingFileUrl: fileUrl
-      });
-    }
-
-    async function onOnTimeChange(teacherId, newOnTime) {
-      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
-      const lateReason = newOnTime === 'ส่งไม่ตรงกำหนด' ? (current.LateReason || '') : '';
-
-      upsertLocalSubmission(teacherId, {
-        Status: 'ส่งแล้ว',
-        OnTimeStatus: newOnTime,
-        LateReason: lateReason
-      });
-
-      renderTaskTables();
-      renderCheckList();
-
-      await postToGas({
-        action: 'updateSubmission',
-        taskId: selectedTaskId,
-        teacherId: teacherId,
-        status: 'ส่งแล้ว',
-        onTimeStatus: newOnTime,
-        lateReason: lateReason,
-        existingFileUrl: current.FileUrl || ''
-      });
-    }
-
-    async function onReasonChange(teacherId, reasonText) {
-      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
-      const onTimeStatus = current.OnTimeStatus || 'ส่งไม่ตรงกำหนด';
-
-      upsertLocalSubmission(teacherId, {
-        Status: 'ส่งแล้ว',
-        OnTimeStatus: onTimeStatus,
-        LateReason: reasonText
-      });
-
-      renderTaskTables();
-
-      await postToGas({
-        action: 'updateSubmission',
-        taskId: selectedTaskId,
-        teacherId: teacherId,
-        status: 'ส่งแล้ว',
-        onTimeStatus: onTimeStatus,
-        lateReason: reasonText,
-        existingFileUrl: current.FileUrl || ''
       });
     }
 
@@ -1606,8 +1768,6 @@
       }
 
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
-      const onTimeStatus = current.OnTimeStatus || 'ตรงกำหนด';
-      const lateReason = onTimeStatus === 'ส่งไม่ตรงกำหนด' ? (current.LateReason || '') : '';
 
       Swal.fire({
         title: 'กำลังอัปโหลดไฟล์...',
@@ -1625,8 +1785,6 @@
           taskId: selectedTaskId,
           teacherId: teacherId,
           status: 'ส่งแล้ว',
-          onTimeStatus: onTimeStatus,
-          lateReason: lateReason,
           fileBase64: base64Data,
           fileName: `${selectedTaskId}_${teacherId}_${cleanFileName}`,
           mimeType: file.type || 'application/octet-stream'
@@ -1637,8 +1795,6 @@
         if (result.status === 'success') {
           upsertLocalSubmission(teacherId, {
             Status: 'ส่งแล้ว',
-            OnTimeStatus: onTimeStatus,
-            LateReason: lateReason,
             FileUrl: result.fileUrl || current.FileUrl || ''
           });
           inputEl.value = '';
