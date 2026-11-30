@@ -71,18 +71,112 @@
     body {
       font-size: 20px;
       line-height: 1.38;
-      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 35%, #eef6ff 100%);
+      background: linear-gradient(180deg, #dff1ff 0%, #f0f9ff 38%, #eaf4ff 100%);
       min-height: 100vh;
       color: #0f172a;
       margin: 0;
     }
 
-    /* Header โทนฟ้าอ่อนสดใส */
+    /* ================= หน้าจอ LOGIN ================= */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      background: radial-gradient(circle at top left, #bae6fd 0%, #e0f2fe 45%, #f0f9ff 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      border: 1px solid #bae6fd;
+      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.16);
+      overflow: hidden;
+    }
+
+    .login-banner {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0c4a6e 100%);
+      color: #ffffff;
+      padding: 28px 24px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .login-icon-badge {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 8px 20px rgba(12, 74, 110, 0.25);
+    }
+
+    .login-input-group {
+      position: relative;
+    }
+
+    .login-input-group i.input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #0284c7;
+      font-size: 17px;
+      z-index: 4;
+    }
+
+    .login-input-group .form-control {
+      padding-left: 42px;
+      height: 48px;
+      font-size: 20px;
+      border-radius: 12px;
+      background-color: #f8fcff;
+    }
+
+    .btn-toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #64748b;
+      z-index: 4;
+      padding: 4px;
+    }
+
+    .btn-login-submit {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+      transition: all 0.2s ease;
+    }
+    .btn-login-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.38);
+      color: #ffffff;
+    }
+
+    /* ================= HEADER ================= */
     .app-header {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
       padding: 11px 0;
-      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.22);
+      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.24);
       position: sticky;
       top: 0;
       z-index: 1020;
@@ -90,11 +184,21 @@
     }
 
     .app-title {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: bold;
       margin: 0;
       white-space: nowrap;
       text-shadow: 0 1px 2px rgba(12, 74, 110, 0.25);
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 16px;
+      white-space: nowrap;
     }
 
     .btn-app-light {
@@ -104,7 +208,7 @@
       font-weight: bold;
       border: 1px solid #bae6fd;
       border-radius: 10px;
-      padding: 5px 14px;
+      padding: 5px 13px;
       box-shadow: 0 2px 6px rgba(12, 74, 110, 0.12);
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -113,6 +217,23 @@
       background-color: #f0f9ff;
       color: #0c4a6e;
       transform: translateY(-1px);
+    }
+
+    .btn-logout {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: bold;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 10px;
+      padding: 5px 12px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-logout:hover {
+      background-color: #ef4444;
+      border-color: #ef4444;
+      color: #ffffff;
     }
 
     .btn-sky {
@@ -131,114 +252,142 @@
       color: #ffffff;
     }
 
-    /* Dashboard */
+    /* ================= DASHBOARD โดดเด่น มีมิติ ================= */
     .dashboard-panel {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--sky-border);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.07);
+      background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
       width: 100%;
     }
 
-    .kpi-card {
-      background: linear-gradient(145deg, #ffffff 0%, #f8fcff 100%);
-      border-radius: 15px;
-      padding: 14px 18px;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
-      border: 1px solid #cce7fb;
+    .kpi-hero-card {
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #ffffff;
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
       height: 100%;
       cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
-    .kpi-card::before {
+
+    .kpi-hero-card::after {
       content: '';
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-    }
-    .kpi-card.due-today::before {
-      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
-    }
-    .kpi-card.upcoming::before {
-      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
-    }
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.14);
+      right: -22px;
+      bottom: -26px;
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.13);
+      pointer-events: none;
     }
 
-    .kpi-label {
-      font-size: 19px;
-      color: #0c4a6e;
-      font-weight: bold;
-      line-height: 1.25;
+    .kpi-hero-card:hover {
+      transform: translateY(-4px);
     }
-    .kpi-sub {
+
+    /* การ์ด 1: งานทั้งหมด (น้ำเงิน-ฟ้าเข้ม) */
+    .kpi-hero-card.card-total {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 55%, #0c4a6e 100%);
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28);
+    }
+
+    /* การ์ด 2: ถึงกำหนดส่งงาน (ส้ม-อำพันโดดเด่น) */
+    .kpi-hero-card.card-due {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
+      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.28);
+    }
+
+    /* การ์ด 3: ยังไม่ถึงกำหนดส่งงาน (เขียวมรกตสดใส) */
+    .kpi-hero-card.card-upcoming {
+      background: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+    }
+
+    .kpi-hero-label {
+      font-size: 20px;
+      font-weight: bold;
+      color: rgba(255, 255, 255, 0.96);
+      line-height: 1.2;
+    }
+
+    .kpi-hero-value {
+      font-size: 42px;
+      font-weight: bold;
+      line-height: 1.02;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+      margin: 4px 0;
+    }
+
+    .kpi-hero-sub {
       font-size: 16px;
-      color: #475569;
-      margin-top: 2px;
-      line-height: 1.25;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.2;
     }
-    .kpi-value {
-      font-size: 34px;
-      font-weight: bold;
-      line-height: 1.05;
-      color: #0284c7;
-    }
-    .kpi-card.due-today .kpi-value { color: #b45309; }
-    .kpi-card.upcoming .kpi-value { color: #047857; }
 
-    .kpi-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+    .kpi-hero-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
-      background-color: #e0f2fe;
-      color: #0284c7;
+      font-size: 25px;
+      color: #ffffff;
       flex-shrink: 0;
-    }
-    .kpi-card.due-today .kpi-icon {
-      background-color: #fef3c7;
-      color: #b45309;
-    }
-    .kpi-card.upcoming .kpi-icon {
-      background-color: #d1fae5;
-      color: #047857;
+      z-index: 1;
     }
 
-    .progress-strip {
-      background-color: #f0f9ff;
-      border: 1px solid #bae6fd;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin-top: 12px;
+    /* กล่องสัดส่วนการส่งงานภาพรวม */
+    .progress-hero-box {
+      background: linear-gradient(135deg, #eff8ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
+
+    .progress-pct-badge {
+      background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: bold;
+      padding: 2px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
     .progress {
-      height: 11px;
+      height: 15px;
       border-radius: 999px;
-      background-color: #dbeafe;
-    }
-    .progress-bar {
-      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
-      border-radius: 999px;
-      transition: width 0.35s ease;
+      background-color: #cbd5e1;
+      padding: 2px;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.15);
     }
 
-    /* Calendar Shell */
+    .progress-bar {
+      background: linear-gradient(90deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* ================= CALENDAR ================= */
     .calendar-shell {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px 20px;
-      box-shadow: 0 6px 22px rgba(2, 132, 199, 0.08);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.09);
       border: 1px solid var(--sky-border);
       width: 100%;
       overflow: hidden;
@@ -477,43 +626,47 @@
         gap: 7px !important;
       }
       .app-title {
-        font-size: 22px;
+        font-size: 21px;
       }
       .header-actions {
         display: grid !important;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 6px !important;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px !important;
         width: 100%;
       }
-      .btn-app-light {
-        font-size: 16px;
-        padding: 5px 6px;
+      .btn-app-light, .btn-logout {
+        font-size: 15px;
+        padding: 5px 4px;
         border-radius: 8px;
         text-align: center;
         justify-content: center;
       }
       .dashboard-panel {
-        padding: 12px;
+        padding: 13px;
+        border-radius: 16px;
+      }
+      .kpi-hero-card {
+        padding: 12px 13px;
         border-radius: 14px;
       }
-      .kpi-card {
-        padding: 11px 12px;
-        border-radius: 12px;
-      }
-      .kpi-label {
+      .kpi-hero-label {
         font-size: 17px;
       }
-      .kpi-sub {
+      .kpi-hero-sub {
         font-size: 14px;
       }
-      .kpi-value {
-        font-size: 28px;
+      .kpi-hero-value {
+        font-size: 30px;
       }
-      .kpi-icon {
-        width: 38px;
-        height: 38px;
-        font-size: 16px;
-        border-radius: 10px;
+      .kpi-hero-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+        border-radius: 11px;
+      }
+      .progress-pct-badge {
+        font-size: 17px;
+        padding: 1px 10px;
       }
       .calendar-shell {
         padding: 10px;
@@ -565,100 +718,154 @@
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="app-header mb-3 mb-md-4">
-    <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center gap-2 app-header-inner">
-      <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
-        <i class="fa-solid fa-calendar-check fs-4 fs-md-3 flex-shrink-0"></i>
-        <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
+  <!-- ================= หน้าต่างเข้าสู่ระบบ (LOGIN SCREEN) ================= -->
+  <section id="loginScreen">
+    <div class="login-card">
+      <div class="login-banner">
+        <div class="login-icon-badge">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <h2 class="fw-bold fs-3 mb-1">ระบบติดตามการส่งงานของครู</h2>
+        <p class="mb-0 fs-6 opacity-75">กรุณาเข้าสู่ระบบเพื่อจัดการและตรวจสอบกำหนดส่งงาน</p>
       </div>
-      <div class="d-flex align-items-center gap-2 flex-shrink-0 header-actions">
-        <button class="btn btn-app-light d-inline-flex align-items-center" onclick="openIndividualModal()">
-          <i class="fa-solid fa-user-check me-1"></i><span>รายบุคคล</span>
-        </button>
-        <button class="btn btn-app-light d-inline-flex align-items-center" onclick="fetchData()">
-          <i class="fa-solid fa-rotate me-1"></i><span>รีเฟรช</span>
-        </button>
-        <button class="btn btn-app-light d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addTaskModal">
-          <i class="fa-solid fa-plus-circle me-1"></i><span>กำหนดวันส่งงาน</span>
-        </button>
+      <div class="p-4">
+        <form id="formLogin">
+          <div class="mb-3">
+            <label class="form-label fw-bold text-dark">ชื่อผู้ใช้งาน</label>
+            <div class="login-input-group">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" class="form-control" id="loginUsername" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน">
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-bold text-dark">รหัสผ่าน</label>
+            <div class="login-input-group">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" class="form-control pe-5" id="loginPassword" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()" tabindex="-1">
+                <i class="fa-regular fa-eye" id="togglePassIcon"></i>
+              </button>
+            </div>
+          </div>
+          <button type="submit" class="btn-login-submit">
+            <i class="fa-solid fa-right-to-bracket me-2"></i>เข้าสู่ระบบ
+          </button>
+        </form>
       </div>
     </div>
-  </header>
+  </section>
 
-  <!-- Main Workspace -->
-  <main class="container-fluid px-3 px-lg-5 pb-5">
-    <!-- แดชบอร์ดทันสมัย -->
-    <section class="dashboard-panel mb-3 mb-md-4">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-        <div class="fw-bold fs-5 fs-md-4" style="color: #0c4a6e;">
-          <i class="fa-solid fa-chart-pie me-2 text-info"></i>สรุปภาพรวมกำหนดส่งงาน
-        </div>
-        <span class="badge rounded-pill px-3 py-1 fs-6" style="background-color: #e0f2fe; color: #0369a1;">
-          คลิกการ์ดเพื่อดูรายการงาน
-        </span>
-      </div>
-
-      <div class="row g-2 g-md-3">
-        <div class="col-12 col-md-4">
-          <div class="kpi-card d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('ALL')">
-            <div class="min-w-0">
-              <div class="kpi-label">จำนวนงานทั้งหมด</div>
-              <div class="kpi-value mt-1" id="kpiTotalTasks">0 <span class="fs-6 fw-normal">งาน</span></div>
-              <div class="kpi-sub">รายการงานที่กำหนดส่งทั้งหมด</div>
-            </div>
-            <div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div>
+  <!-- ================= หน้าหลักระบบ (APP SCREEN) ================= -->
+  <div id="mainAppContainer" class="d-none">
+    <!-- Header -->
+    <header class="app-header mb-3 mb-md-4">
+      <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center gap-2 app-header-inner">
+        <div class="d-flex align-items-center justify-content-between gap-2 min-w-0">
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <i class="fa-solid fa-calendar-check fs-4 flex-shrink-0"></i>
+            <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
           </div>
-        </div>
-        <div class="col-6 col-md-4">
-          <div class="kpi-card due-today d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('DUE')">
-            <div class="min-w-0">
-              <div class="kpi-label">ถึงกำหนดส่งงาน</div>
-              <div class="kpi-value mt-1" id="kpiDueTasks">0 <span class="fs-6 fw-normal">งาน</span></div>
-              <div class="kpi-sub">ครบกำหนดหรือเลยกำหนดแล้ว</div>
-            </div>
-            <div class="kpi-icon"><i class="fa-solid fa-bell"></i></div>
-          </div>
-        </div>
-        <div class="col-6 col-md-4">
-          <div class="kpi-card upcoming d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('UPCOMING')">
-            <div class="min-w-0">
-              <div class="kpi-label">ยังไม่ถึงกำหนดส่งงาน</div>
-              <div class="kpi-value mt-1" id="kpiUpcomingTasks">0 <span class="fs-6 fw-normal">งาน</span></div>
-              <div class="kpi-sub">กำหนดส่งในวันถัดไป</div>
-            </div>
-            <div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- แถบสัดส่วนการส่งงานภาพรวม -->
-      <div class="progress-strip">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
-          <span class="fw-bold fs-6 fs-md-5" style="color: #0c4a6e;">
-            <i class="fa-solid fa-check-to-slot me-1 text-info"></i>สัดส่วนการส่งงานภาพรวมทั้งหมด
+          <span class="user-pill d-inline-flex align-items-center gap-1" id="currentUserBadge">
+            <i class="fa-solid fa-circle-user"></i><span id="currentUserNameText">-</span>
           </span>
-          <span class="fw-bold fs-6 fs-md-5" style="color: #0284c7;" id="overallSubRateText">0% (0 รายการ)</span>
         </div>
-        <div class="progress">
-          <div class="progress-bar" id="overallSubProgressBar" role="progressbar" style="width: 0%;"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ปฏิทินเต็มหน้า -->
-    <div class="calendar-shell">
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-1">
-        <div class="fw-bold fs-5 fs-md-4" style="color: #0c4a6e;">
-          <i class="fa-regular fa-calendar-days me-2 text-info"></i>ปฏิทินกำหนดส่งงาน
-        </div>
-        <div class="text-secondary fs-6">
-          คลิกวันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
+        <div class="d-flex align-items-center gap-2 flex-shrink-0 header-actions">
+          <button class="btn btn-app-light d-inline-flex align-items-center" onclick="openIndividualModal()">
+            <i class="fa-solid fa-user-check me-1"></i><span>รายบุคคล</span>
+          </button>
+          <button class="btn btn-app-light d-inline-flex align-items-center" onclick="fetchData()">
+            <i class="fa-solid fa-rotate me-1"></i><span>รีเฟรช</span>
+          </button>
+          <button class="btn btn-app-light d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+            <i class="fa-solid fa-plus-circle me-1"></i><span>กำหนดวันส่ง</span>
+          </button>
+          <button class="btn btn-logout d-inline-flex align-items-center" onclick="logoutUser()">
+            <i class="fa-solid fa-right-from-bracket me-1"></i><span>ออกระบบ</span>
+          </button>
         </div>
       </div>
-      <div id="calendar"></div>
-    </div>
-  </main>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="container-fluid px-3 px-lg-5 pb-5">
+      <!-- แดชบอร์ดโดดเด่น -->
+      <section class="dashboard-panel mb-3 mb-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="fw-bold fs-4" style="color: #0c4a6e;">
+            <i class="fa-solid fa-chart-pie me-2 text-primary"></i>แดชบอร์ดสรุปภาพรวมกำหนดส่งงาน
+          </div>
+          <span class="badge rounded-pill px-3 py-2 fs-6" style="background-color: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;">
+            <i class="fa-solid fa-hand-pointer me-1"></i>คลิกการ์ดเพื่อดูรายการงาน
+          </span>
+        </div>
+
+        <div class="row g-2 g-md-3">
+          <div class="col-12 col-md-4">
+            <div class="kpi-hero-card card-total" onclick="openTaskListFilterModal('ALL')">
+              <div class="min-w-0">
+                <div class="kpi-hero-label">จำนวนงานทั้งหมด</div>
+                <div class="kpi-hero-value" id="kpiTotalTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
+                <div class="kpi-hero-sub">รายการงานที่กำหนดส่งทั้งหมด</div>
+              </div>
+              <div class="kpi-hero-icon"><i class="fa-solid fa-layer-group"></i></div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="kpi-hero-card card-due" onclick="openTaskListFilterModal('DUE')">
+              <div class="min-w-0">
+                <div class="kpi-hero-label">ถึงกำหนดส่งงาน</div>
+                <div class="kpi-hero-value" id="kpiDueTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
+                <div class="kpi-hero-sub">ครบกำหนดหรือเลยกำหนดแล้ว</div>
+              </div>
+              <div class="kpi-hero-icon"><i class="fa-solid fa-bell"></i></div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div class="kpi-hero-card card-upcoming" onclick="openTaskListFilterModal('UPCOMING')">
+              <div class="min-w-0">
+                <div class="kpi-hero-label">ยังไม่ถึงกำหนดส่ง</div>
+                <div class="kpi-hero-value" id="kpiUpcomingTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
+                <div class="kpi-hero-sub">กำหนดส่งในวันถัดไป</div>
+              </div>
+              <div class="kpi-hero-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- แถบสัดส่วนการส่งงานภาพรวม -->
+        <div class="progress-hero-box">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+              <span class="fw-bold fs-5" style="color: #0c4a6e;">
+                <i class="fa-solid fa-check-to-slot me-1 text-primary"></i>ความคืบหน้าการส่งงานภาพรวมทั้งหมด
+              </span>
+              <span class="text-secondary fs-6 ms-2" id="overallSubCountText">(0/0 รายการ)</span>
+            </div>
+            <span class="progress-pct-badge" id="overallSubPctBadge">0%</span>
+          </div>
+          <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" id="overallSubProgressBar" role="progressbar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ปฏิทินเต็มหน้า -->
+      <div class="calendar-shell">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-1">
+          <div class="fw-bold fs-4" style="color: #0c4a6e;">
+            <i class="fa-regular fa-calendar-days me-2 text-info"></i>ปฏิทินกำหนดส่งงาน
+          </div>
+          <div class="text-secondary fs-6">
+            คลิกวันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
+          </div>
+        </div>
+        <div id="calendar"></div>
+      </div>
+    </main>
+  </div>
 
   <!-- Modal 1: กำหนดวันส่งงานใหม่ -->
   <div class="modal fade" id="addTaskModal" tabindex="-1">
@@ -810,7 +1017,6 @@
           </ul>
 
           <div class="tab-content">
-            <!-- แท็บส่งงานแล้ว: ตารางบนคอม / การ์ดบนมือถือ -->
             <div class="tab-pane fade show active" id="submittedPane">
               <div class="table-responsive d-none d-md-block">
                 <table class="table table-bordered table-hover align-middle">
@@ -828,7 +1034,6 @@
               <div class="d-block d-md-none" id="cardsSubmitted"></div>
             </div>
 
-            <!-- แท็บยังไม่ส่งงาน: ตารางบนคอม / การ์ดบนมือถือ -->
             <div class="tab-pane fade" id="pendingPane">
               <div class="table-responsive d-none d-md-block">
                 <table class="table table-bordered table-hover align-middle">
@@ -870,7 +1075,6 @@
             </div>
           </div>
 
-          <!-- มุมมองตารางบนคอมพิวเตอร์ -->
           <div class="table-responsive d-none d-md-block">
             <table class="table table-bordered align-middle">
               <thead>
@@ -885,7 +1089,6 @@
             </table>
           </div>
 
-          <!-- มุมมองการ์ดบนมือถือ -->
           <div class="d-block d-md-none" id="cardsCheckList"></div>
         </div>
         <div class="modal-footer flex-wrap gap-2">
@@ -1007,7 +1210,11 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbxGeryxMhGYgfwRuNQNxZsPYLVw6aQlvM2DOv1QFbugVOdlQZuEQsZA2UwijGZkH3pn/exec';
+    const AUTH_STORAGE_KEY = 'ps_teacher_task_auth_user';
+    const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000; // 15 นาที
 
+    let currentUser = null;
+    let inactivityTimer = null;
     let allTeachers = [];
     let allTasks = [];
     let allSubmissions = [];
@@ -1029,10 +1236,132 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      initCalendar();
-      fetchData();
+      checkExistingAuth();
+      setupInactivityWatchers();
     });
 
+    /* ================= ระบบ AUTH & SESSION ================= */
+    function checkExistingAuth() {
+      try {
+        const saved = sessionStorage.getItem(AUTH_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.username) {
+            enterApp(parsed);
+            return;
+          }
+        }
+      } catch (e) {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      }
+      showLoginScreen();
+    }
+
+    function showLoginScreen() {
+      currentUser = null;
+      document.getElementById('loginScreen').classList.remove('d-none');
+      document.getElementById('mainAppContainer').classList.add('d-none');
+      clearTimeout(inactivityTimer);
+    }
+
+    function enterApp(userObj) {
+      currentUser = userObj;
+      sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userObj));
+      document.getElementById('currentUserNameText').innerText = userObj.fullName || userObj.username;
+
+      document.getElementById('loginScreen').classList.add('d-none');
+      document.getElementById('mainAppContainer').classList.remove('d-none');
+
+      if (!calendar) {
+        initCalendar();
+      } else {
+        setTimeout(() => calendar.updateSize(), 50);
+      }
+      fetchData();
+      resetInactivityTimer();
+    }
+
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById('loginPassword');
+      const icon = document.getElementById('togglePassIcon');
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        passInput.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    document.getElementById('formLogin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+
+      Swal.fire({
+        title: 'กำลังตรวจสอบข้อมูลเข้าสู่ระบบ...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        const result = await postToGas({
+          action: 'login',
+          username: username,
+          password: password
+        });
+        Swal.close();
+
+        if (result.status === 'success' && result.user) {
+          document.getElementById('formLogin').reset();
+          enterApp(result.user);
+        } else {
+          Swal.fire('เข้าสู่ระบบไม่สำเร็จ', result.message || 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง', 'error');
+        }
+      } catch (err) {
+        Swal.close();
+        Swal.fire('ข้อผิดพลาด', err.message || 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้', 'error');
+      }
+    });
+
+    async function logoutUser() {
+      const res = await Swal.fire({
+        title: 'ออกจากระบบ?',
+        text: 'ต้องการออกจากระบบติดตามการส่งงานใช่หรือไม่',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#0284c7',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'ออกจากระบบ',
+        cancelButtonText: 'ยกเลิก'
+      });
+
+      if (!res.isConfirmed) return;
+      sessionStorage.removeItem(AUTH_STORAGE_KEY);
+      selectedTaskId = null;
+      showLoginScreen();
+    }
+
+    function setupInactivityWatchers() {
+      ['click', 'mousemove', 'keypress', 'scroll', 'touchstart'].forEach(evt => {
+        document.addEventListener(evt, resetInactivityTimer, { passive: true });
+      });
+    }
+
+    function resetInactivityTimer() {
+      if (!currentUser) return;
+      clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(() => {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        selectedTaskId = null;
+        showLoginScreen();
+        Swal.fire('หมดเวลาการใช้งาน', 'ระบบออกจากระบบอัตโนมัติเนื่องจากไม่มีการใช้งานเกิน 15 นาที', 'info');
+      }, INACTIVITY_TIMEOUT_MS);
+    }
+
+    /* ================= CALENDAR & DATA ================= */
     function initCalendar() {
       const calendarEl = document.getElementById('calendar');
       calendar = new FullCalendar.Calendar(calendarEl, {
@@ -1127,9 +1456,9 @@
       const dueTasks = allTasks.filter(t => t.DueDate && t.DueDate <= todayStr).length;
       const upcomingTasks = allTasks.filter(t => t.DueDate && t.DueDate > todayStr).length;
 
-      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="fs-6 fw-normal">งาน</span>`;
-      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="fs-6 fw-normal">งาน</span>`;
-      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="fs-6 fw-normal">งาน</span>`;
+      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="fs-5 fw-normal">งาน</span>`;
+      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="fs-5 fw-normal">งาน</span>`;
+      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="fs-5 fw-normal">งาน</span>`;
 
       const validTaskIds = new Set(allTasks.map(t => String(t.TaskID)));
       const validTeacherIds = new Set(allTeachers.map(t => String(t.TeacherID)));
@@ -1139,7 +1468,8 @@
       ).length;
 
       const pct = totalPossible > 0 ? Math.round((submittedCount / totalPossible) * 100) : 0;
-      document.getElementById('overallSubRateText').innerText = `${pct}% (${submittedCount}/${totalPossible} รายการ)`;
+      document.getElementById('overallSubCountText').innerText = `(${submittedCount}/${totalPossible} รายการ)`;
+      document.getElementById('overallSubPctBadge').innerText = `${pct}%`;
       document.getElementById('overallSubProgressBar').style.width = `${pct}%`;
     }
 
@@ -1491,6 +1821,7 @@
     }
 
     function updateCalendarEvents() {
+      if (!calendar) return;
       calendar.removeAllEvents();
       const events = allTasks.map(t => ({
         id: t.TaskID,
