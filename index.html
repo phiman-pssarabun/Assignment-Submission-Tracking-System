@@ -318,7 +318,7 @@
       text-align: center;
       vertical-align: middle;
     }
-    .table td.col-teacher-name {
+    .table td.col-left {
       text-align: left !important;
     }
     .late-reason-sub {
@@ -351,6 +351,21 @@
       white-space: nowrap;
       display: inline-block;
     }
+    .badge-pending-task {
+      background-color: #7f8c8d;
+      color: #ffffff;
+      font-size: 18px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .teacher-summary-box {
+      background-color: #f8fafc;
+      border: 1px solid #dbe4ee;
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
 
     /* Mobile Responsive Optimization */
     @media (max-width: 767.98px) {
@@ -361,11 +376,11 @@
         padding: 10px 0;
       }
       .app-title {
-        font-size: 23px;
+        font-size: 22px;
       }
       .btn-app-light {
-        font-size: 17px;
-        padding: 5px 10px;
+        font-size: 16px;
+        padding: 5px 9px;
         border-radius: 8px;
       }
       .kpi-card {
@@ -441,6 +456,9 @@
         <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
       </div>
       <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <button class="btn btn-app-light" onclick="openIndividualModal()">
+          <i class="fa-solid fa-user-check me-1"></i><span>รายบุคคล</span>
+        </button>
         <button class="btn btn-app-light" onclick="fetchData()">
           <i class="fa-solid fa-rotate me-1"></i><span>รีเฟรช</span>
         </button>
@@ -491,7 +509,7 @@
           <i class="fa-regular fa-calendar-days me-2"></i>ปฏิทินกำหนดส่งงาน
         </div>
         <div class="text-secondary fs-6 fs-md-5">
-          คลิกที่วันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
+          คลิกวันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
         </div>
       </div>
       <div id="calendar"></div>
@@ -608,7 +626,6 @@
           </ul>
 
           <div class="tab-content">
-            <!-- แท็บ 1: ส่งงานแล้ว -->
             <div class="tab-pane fade show active" id="submittedPane">
               <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle">
@@ -626,7 +643,6 @@
               </div>
             </div>
 
-            <!-- แท็บ 2: ยังไม่ส่งงาน -->
             <div class="tab-pane fade" id="pendingPane">
               <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle">
@@ -685,6 +701,116 @@
         <div class="modal-footer flex-wrap gap-2">
           <small class="text-secondary me-auto fs-6">*รองรับการบันทึกย้อนหลัง เลือก "ส่งไม่ตรงกำหนด" เพื่อกรอกเหตุผล (ถ้ามี) และแนบไฟล์หรือไม่แนบก็ได้</small>
           <button type="button" class="btn btn-navy" data-bs-dismiss="modal">เสร็จสิ้น</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: ติดตามการส่งงานรายบุคคล -->
+  <div class="modal fade" id="individualModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header modal-header-navy">
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-3 p-md-4">
+          <!-- เลือกกลุ่มสาระและเลือกชื่อครู -->
+          <div class="row g-2 g-md-3 mb-3">
+            <div class="col-12 col-md-5">
+              <label class="form-label fw-bold mb-1">กรองกลุ่มสาระการเรียนรู้</label>
+              <select class="form-select" id="indDeptSelect" onchange="onIndDeptChange()">
+                <option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>
+              </select>
+            </div>
+            <div class="col-12 col-md-7">
+              <label class="form-label fw-bold mb-1">เลือกชื่อครู</label>
+              <select class="form-select" id="indTeacherSelect" onchange="renderIndividualReport()">
+                <option value="">-- เลือกครูผู้สอน --</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- สรุปภาพรวมของครูที่เลือก -->
+          <div class="teacher-summary-box mb-3" id="indSummaryBox">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <div class="fw-bold fs-3" style="color: #1a5276;" id="indTeacherName">-</div>
+                <div class="text-secondary fs-5" id="indTeacherDept">กลุ่มสาระฯ: -</div>
+              </div>
+              <div id="indCompletionBadge"></div>
+            </div>
+
+            <div class="row g-2 g-md-3 text-center">
+              <div class="col-4">
+                <div class="p-2 rounded border bg-white">
+                  <div class="text-secondary">งานทั้งหมด</div>
+                  <div class="fw-bold fs-3 text-dark" id="indStatTotal">0 <span class="fs-5 fw-normal">รายการ</span></div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-2 rounded border bg-white">
+                  <div class="text-secondary">ส่งแล้ว</div>
+                  <div class="fw-bold fs-3 text-success" id="indStatSub">0 <span class="fs-5 fw-normal">รายการ</span></div>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-2 rounded border bg-white">
+                  <div class="text-secondary">ยังไม่ส่ง</div>
+                  <div class="fw-bold fs-3 text-danger" id="indStatPen">0 <span class="fs-5 fw-normal">รายการ</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- แท็บแยกงานที่ส่งแล้ว / งานที่ยังไม่ส่งของครูคนนั้น -->
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#indSubPane" type="button">
+                <i class="fa-solid fa-circle-check text-success me-1"></i> ส่งแล้ว (<span id="indTabSubCount">0</span>)
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#indPenPane" type="button">
+                <i class="fa-solid fa-circle-xmark text-danger me-1"></i> ยังไม่ส่ง (<span id="indTabPenCount">0</span>)
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="indSubPane">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th style="width: 8%;">ลำดับ</th>
+                      <th style="width: 34%;">ชื่องาน</th>
+                      <th style="width: 18%;">วันกำหนดส่ง</th>
+                      <th style="width: 24%;">การส่งตามกำหนด</th>
+                      <th style="width: 16%;">ไฟล์ส่งงาน</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyIndSubmitted"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="indPenPane">
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th style="width: 8%;">ลำดับ</th>
+                      <th style="width: 46%;">ชื่องาน</th>
+                      <th style="width: 22%;">วันกำหนดส่ง</th>
+                      <th style="width: 24%;">สถานะ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyIndPending"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -787,6 +913,9 @@
           if (selectedTaskId) {
             renderTaskTables();
           }
+          if (document.getElementById('indTeacherSelect').value) {
+            renderIndividualReport();
+          }
         } else {
           throw new Error(data.message || 'ไม่สามารถโหลดข้อมูลได้');
         }
@@ -812,14 +941,158 @@
       const depts = [...new Set(allTeachers.map(t => t.Department).filter(Boolean))];
       const mainSelect = document.getElementById('deptFilter');
       const modalSelect = document.getElementById('deptFilterCheck');
+      const indDeptSelect = document.getElementById('indDeptSelect');
+
+      const prevMain = mainSelect.value;
+      const prevModal = modalSelect.value;
+      const prevIndDept = indDeptSelect.value;
 
       mainSelect.innerHTML = '<option value="ALL">-- แสดงทุกกลุ่มสาระ --</option>';
       modalSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
+      indDeptSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
 
       depts.forEach(d => {
-        mainSelect.innerHTML += `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
-        modalSelect.innerHTML += `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
+        const opt = `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
+        mainSelect.innerHTML += opt;
+        modalSelect.innerHTML += opt;
+        indDeptSelect.innerHTML += opt;
       });
+
+      if (prevMain) mainSelect.value = prevMain;
+      if (prevModal) modalSelect.value = prevModal;
+      if (prevIndDept) indDeptSelect.value = prevIndDept;
+    }
+
+    // เปิดหน้าต่างตรวจสอบรายบุคคล
+    function openIndividualModal() {
+      const prevTeacherId = document.getElementById('indTeacherSelect').value;
+      populateIndividualTeachers(prevTeacherId);
+      renderIndividualReport();
+      new bootstrap.Modal(document.getElementById('individualModal')).show();
+    }
+
+    function onIndDeptChange() {
+      populateIndividualTeachers('');
+      renderIndividualReport();
+    }
+
+    function populateIndividualTeachers(selectedId = '') {
+      const dept = document.getElementById('indDeptSelect').value;
+      const teacherSelect = document.getElementById('indTeacherSelect');
+
+      const list = dept === 'ALL'
+        ? allTeachers
+        : allTeachers.filter(t => t.Department === dept);
+
+      teacherSelect.innerHTML = '<option value="">-- เลือกครูผู้สอน --</option>';
+      list.forEach(t => {
+        teacherSelect.innerHTML += `<option value="${escapeHtml(t.TeacherID)}">${escapeHtml(t.FullName)} (${escapeHtml(t.Department || '-')})</option>`;
+      });
+
+      if (selectedId && list.some(t => String(t.TeacherID) === String(selectedId))) {
+        teacherSelect.value = selectedId;
+      } else if (list.length > 0 && !selectedId) {
+        teacherSelect.value = list[0].TeacherID;
+      }
+    }
+
+    function renderIndividualReport() {
+      const teacherId = document.getElementById('indTeacherSelect').value;
+      const teacher = allTeachers.find(t => String(t.TeacherID) === String(teacherId));
+
+      if (!teacher) {
+        document.getElementById('indTeacherName').innerText = 'กรุณาเลือกครูผู้สอน';
+        document.getElementById('indTeacherDept').innerText = 'กลุ่มสาระฯ: -';
+        document.getElementById('indCompletionBadge').innerHTML = '';
+        document.getElementById('indStatTotal').innerHTML = `0 <span class="fs-5 fw-normal">รายการ</span>`;
+        document.getElementById('indStatSub').innerHTML = `0 <span class="fs-5 fw-normal">รายการ</span>`;
+        document.getElementById('indStatPen').innerHTML = `0 <span class="fs-5 fw-normal">รายการ</span>`;
+        document.getElementById('indTabSubCount').innerText = '0';
+        document.getElementById('indTabPenCount').innerText = '0';
+        document.getElementById('tbodyIndSubmitted').innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
+        document.getElementById('tbodyIndPending').innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
+        return;
+      }
+
+      document.getElementById('indTeacherName').innerText = teacher.FullName;
+      document.getElementById('indTeacherDept').innerText = `กลุ่มสาระฯ: ${teacher.Department || '-'}`;
+
+      const submittedTasks = [];
+      const pendingTasks = [];
+
+      allTasks.forEach(task => {
+        const sub = allSubmissions.find(
+          s => String(s.TaskID) === String(task.TaskID) && String(s.TeacherID) === String(teacher.TeacherID)
+        );
+        if (sub && sub.Status === 'ส่งแล้ว') {
+          submittedTasks.push({
+            ...task,
+            onTimeStatus: sub.OnTimeStatus || 'ตรงกำหนด',
+            lateReason: sub.LateReason || '',
+            fileUrl: sub.FileUrl || ''
+          });
+        } else {
+          pendingTasks.push(task);
+        }
+      });
+
+      const totalCount = allTasks.length;
+      const subCount = submittedTasks.length;
+      const penCount = pendingTasks.length;
+
+      document.getElementById('indStatTotal').innerHTML = `${totalCount} <span class="fs-5 fw-normal">รายการ</span>`;
+      document.getElementById('indStatSub').innerHTML = `${subCount} <span class="fs-5 fw-normal">รายการ</span>`;
+      document.getElementById('indStatPen').innerHTML = `${penCount} <span class="fs-5 fw-normal">รายการ</span>`;
+      document.getElementById('indTabSubCount').innerText = subCount;
+      document.getElementById('indTabPenCount').innerText = penCount;
+
+      // ป้ายสรุปว่าส่งครบหรือยัง
+      if (totalCount === 0) {
+        document.getElementById('indCompletionBadge').innerHTML = '<span class="badge bg-secondary fs-6 px-3 py-2">ยังไม่มีรายการงาน</span>';
+      } else if (penCount === 0) {
+        document.getElementById('indCompletionBadge').innerHTML = `<span class="badge-ontime fs-6 px-3 py-2"><i class="fa-solid fa-circle-check me-1"></i>ส่งครบแล้ว (${subCount}/${totalCount} รายการ)</span>`;
+      } else {
+        document.getElementById('indCompletionBadge').innerHTML = `<span class="badge-late fs-6 px-3 py-2"><i class="fa-solid fa-clock me-1"></i>ส่งแล้ว ${subCount}/${totalCount} (ค้าง ${penCount} รายการ)</span>`;
+      }
+
+      // ตารางงานที่ส่งแล้ว
+      const tbodySub = document.getElementById('tbodyIndSubmitted');
+      tbodySub.innerHTML = submittedTasks.length === 0
+        ? '<tr><td colspan="5" class="text-center text-secondary py-4">ยังไม่มีงานที่ส่งแล้ว</td></tr>'
+        : submittedTasks.map((item, idx) => {
+          const isLate = item.onTimeStatus === 'ส่งไม่ตรงกำหนด';
+          const reasonUnderBadge = (isLate && item.lateReason)
+            ? `<div class="late-reason-sub">เหตุผล: ${escapeHtml(item.lateReason)}</div>`
+            : '';
+          const punctualityCellHtml = isLate
+            ? `<span class="badge-late"><i class="fa-solid fa-triangle-exclamation me-1"></i>ส่งไม่ตรงกำหนด</span>${reasonUnderBadge}`
+            : `<span class="badge-ontime"><i class="fa-solid fa-check me-1"></i>ตรงกำหนด</span>`;
+
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td class="col-left fw-bold">${escapeHtml(item.Title)}</td>
+              <td>${formatThaiDate(item.DueDate)}</td>
+              <td>${punctualityCellHtml}</td>
+              <td>
+                ${item.fileUrl
+                  ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                  : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
+              </td>
+            </tr>`;
+        }).join('');
+
+      // ตารางงานที่ยังไม่ส่ง
+      const tbodyPen = document.getElementById('tbodyIndPending');
+      tbodyPen.innerHTML = pendingTasks.length === 0
+        ? '<tr><td colspan="4" class="text-center text-success fw-bold py-4">ส่งงานครบทุกรายการแล้ว</td></tr>'
+        : pendingTasks.map((item, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td class="col-left fw-bold">${escapeHtml(item.Title)}</td>
+            <td>${formatThaiDate(item.DueDate)}</td>
+            <td><span class="badge-pending-task"><i class="fa-solid fa-circle-xmark me-1"></i>ยังไม่ส่ง</span></td>
+          </tr>`).join('');
     }
 
     function updateCalendarEvents() {
@@ -946,7 +1219,7 @@
           return `
             <tr>
               <td>${idx + 1}</td>
-              <td class="col-teacher-name fw-bold">${escapeHtml(t.FullName)}</td>
+              <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
               <td>${escapeHtml(t.Department)}</td>
               <td>${punctualityCellHtml}</td>
               <td>
@@ -963,7 +1236,7 @@
         : pendingList.map((t, idx) => `
           <tr>
             <td>${idx + 1}</td>
-            <td class="col-teacher-name">${escapeHtml(t.FullName)}</td>
+            <td class="col-left">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department)}</td>
           </tr>`).join('');
     }
@@ -1027,7 +1300,7 @@
                 ${isChecked ? 'checked' : ''}
                 onchange="onCheckChange('${t.TeacherID}', this.checked)">
             </td>
-            <td class="col-teacher-name fw-bold">${escapeHtml(t.FullName)}</td>
+            <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department)}</td>
             <td>
               <select class="form-select form-select-sm"
