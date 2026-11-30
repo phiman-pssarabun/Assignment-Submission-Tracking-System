@@ -37,7 +37,6 @@
       font-style: normal;
     }
 
-    /* บังคับใช้ฟอนต์สารบรรณทุกองค์ประกอบ ยกเว้นไอคอน Font Awesome */
     body,
     h1, h2, h3, h4, h5, h6,
     p, div, span, label, small, a,
@@ -45,11 +44,10 @@
     table, thead, tbody, tr, th, td,
     .modal, .modal-content, .modal-header, .modal-body, .modal-footer,
     .dropdown-menu, .list-group-item, .badge, .btn, .form-control, .form-select,
-    .fc, .fc * , .swal2-popup, .swal2-popup * {
+    .fc, .fc *, .swal2-popup, .swal2-popup * {
       font-family: 'TH SarabunPSK', 'THSarabunPSK', 'Sarabun', 'TH Sarabun New', sans-serif !important;
     }
 
-    /* คืนค่าฟอนต์ไอคอน Font Awesome */
     .fa, .fas, .far, .fal, .fad, .fab, [class^="fa-"], [class*=" fa-"] {
       font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
     }
@@ -382,7 +380,6 @@
             </button>
           </div>
 
-          <!-- สรุปยอดครูเฉพาะงานนี้ -->
           <div class="row g-3 mb-3 text-center">
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
@@ -404,7 +401,6 @@
             </div>
           </div>
 
-          <!-- ตัวกรองกลุ่มสาระ -->
           <div class="row align-items-center mb-3">
             <div class="col-auto">
               <label class="fw-bold fs-5"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
@@ -416,7 +412,6 @@
             </div>
           </div>
 
-          <!-- 2 แท็บ -->
           <ul class="nav nav-tabs mb-3" role="tablist">
             <li class="nav-item" role="presentation">
               <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#submittedPane" type="button">
@@ -431,7 +426,6 @@
           </ul>
 
           <div class="tab-content">
-            <!-- แท็บ 1: ส่งงานแล้ว -->
             <div class="tab-pane fade show active" id="submittedPane">
               <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle">
@@ -450,7 +444,6 @@
               </div>
             </div>
 
-            <!-- แท็บ 2: ยังไม่ส่งงาน -->
             <div class="tab-pane fade" id="pendingPane">
               <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle">
@@ -471,7 +464,7 @@
     </div>
   </div>
 
-  <!-- Modal 4: ฟอร์มติ๊กเช็กการส่งงาน + เลือกตรงกำหนด/ไม่ตรงกำหนด + เหตุผล(ถ้ามี) + แนบไฟล์ -->
+  <!-- Modal 4: ฟอร์มติ๊กเช็กการส่งงาน -->
   <div class="modal fade" id="checkModal" tabindex="-1">
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
@@ -555,14 +548,31 @@
       calendar.render();
     }
 
-    async function fetchData() {
-      Swal.fire({
-        title: 'กำลังโหลดข้อมูล...',
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
+    async function postToGas(payload) {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
       });
+      const text = await res.text();
       try {
-        const res = await fetch(`${GAS_URL}?action=getInitialData`);
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('การตอบกลับจากเซิร์ฟเวอร์ไม่ถูกต้อง: ' + text.slice(0, 120));
+      }
+    }
+
+    async function fetchData(showLoadingModal = true) {
+      if (showLoadingModal) {
+        Swal.fire({
+          title: 'กำลังโหลดข้อมูล...',
+          allowOutsideClick: false,
+          didOpen: () => Swal.showLoading()
+        });
+      }
+      try {
+        const res = await fetch(`${GAS_URL}?action=getInitialData`, { redirect: 'follow' });
         const data = await res.json();
         if (data.status === 'success') {
           allTeachers = data.teachers || [];
@@ -576,10 +586,13 @@
           if (selectedTaskId) {
             renderTaskTables();
           }
+        } else {
+          throw new Error(data.message || 'ไม่สามารถโหลดข้อมูลได้');
         }
-        Swal.close();
+        if (showLoadingModal) Swal.close();
       } catch (err) {
-        Swal.fire('ข้อผิดพลาด', 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้', 'error');
+        if (showLoadingModal) Swal.close();
+        Swal.fire('ข้อผิดพลาด', err.message || 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้', 'error');
       }
     }
 
@@ -640,8 +653,8 @@
             <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3"
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div>
-                <div class="fw-bold fs-4" style="color: #1a5276;">${t.Title}</div>
-                <div class="text-muted fs-5">${t.Description || 'ไม่มีรายละเอียดเพิ่มเติม'}</div>
+                <div class="fw-bold fs-4" style="color: #1a5276;">${escapeHtml(t.Title)}</div>
+                <div class="text-muted fs-5">${escapeHtml(t.Description || 'ไม่มีรายละเอียดเพิ่มเติม')}</div>
               </div>
               <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">ดูรายละเอียด</span>
             </button>`;
@@ -694,7 +707,7 @@
       const pendingList = [];
 
       filteredTeachers.forEach(teacher => {
-        const sub = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === teacher.TeacherID);
+        const sub = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacher.TeacherID));
         if (sub && sub.Status === 'ส่งแล้ว') {
           submittedList.push({
             ...teacher,
@@ -734,7 +747,7 @@
               <td>${reasonHtml}</td>
               <td class="text-center">
                 ${t.fileUrl
-                  ? `<a href="${t.fileUrl}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                  ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
                   : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
               </td>
             </tr>`;
@@ -761,14 +774,20 @@
       };
 
       Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-      const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
-      const result = await res.json();
-
-      if (result.status === 'success') {
-        bootstrap.Modal.getInstance(document.getElementById('addTaskModal')).hide();
-        document.getElementById('formAddTask').reset();
-        await fetchData();
-        Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานลงในปฏิทินเรียบร้อยแล้ว', 'success');
+      try {
+        const result = await postToGas(payload);
+        Swal.close();
+        if (result.status === 'success') {
+          bootstrap.Modal.getInstance(document.getElementById('addTaskModal')).hide();
+          document.getElementById('formAddTask').reset();
+          await fetchData(false);
+          Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานลงในปฏิทินเรียบร้อยแล้ว', 'success');
+        } else {
+          Swal.fire('ข้อผิดพลาด', result.message || 'บันทึกไม่สำเร็จ', 'error');
+        }
+      } catch (err) {
+        Swal.close();
+        Swal.fire('ข้อผิดพลาด', err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'error');
       }
     });
 
@@ -782,14 +801,14 @@
       const dept = document.getElementById('deptFilterCheck').value;
 
       const list = allTeachers.filter(t => {
-        const matchName = t.FullName.toLowerCase().includes(keyword);
+        const matchName = String(t.FullName || '').toLowerCase().includes(keyword);
         const matchDept = dept === 'ALL' || t.Department === dept;
         return matchName && matchDept;
       });
 
       const tbody = document.getElementById('tbodyCheckList');
       tbody.innerHTML = list.map(t => {
-        const sub = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === t.TeacherID);
+        const sub = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(t.TeacherID));
         const isChecked = sub && sub.Status === 'ส่งแล้ว';
         const onTimeVal = (sub && sub.OnTimeStatus) ? sub.OnTimeStatus : 'ตรงกำหนด';
         const isLate = isChecked && onTimeVal === 'ส่งไม่ตรงกำหนด';
@@ -824,14 +843,14 @@
               <input type="file" class="form-control form-control-sm"
                 ${!isChecked ? 'disabled' : ''}
                 onchange="uploadTaskFile('${t.TeacherID}', this)">
-              ${hasFile ? `<small><a href="${sub.FileUrl}" target="_blank" class="text-success">มีไฟล์แนบแล้ว (ดูไฟล์)</a></small>` : ''}
+              ${hasFile ? `<small><a href="${escapeHtml(sub.FileUrl)}" target="_blank" class="text-success">มีไฟล์แนบแล้ว (ดูไฟล์)</a></small>` : ''}
             </td>
           </tr>`;
       }).join('');
     }
 
     function upsertLocalSubmission(teacherId, patch) {
-      let idx = allSubmissions.findIndex(s => s.TaskID === selectedTaskId && s.TeacherID === teacherId);
+      let idx = allSubmissions.findIndex(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId));
       if (idx > -1) {
         allSubmissions[idx] = { ...allSubmissions[idx], ...patch };
       } else {
@@ -850,7 +869,7 @@
     }
 
     async function onCheckChange(teacherId, isChecked) {
-      const current = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === teacherId) || {};
+      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
       const status = isChecked ? 'ส่งแล้ว' : 'ยังไม่ส่ง';
       const onTimeStatus = isChecked ? (current.OnTimeStatus || 'ตรงกำหนด') : 'ตรงกำหนด';
       const lateReason = (isChecked && onTimeStatus === 'ส่งไม่ตรงกำหนด') ? (current.LateReason || '') : '';
@@ -866,22 +885,19 @@
       renderTaskTables();
       renderCheckList();
 
-      await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'updateSubmission',
-          taskId: selectedTaskId,
-          teacherId: teacherId,
-          status: status,
-          onTimeStatus: onTimeStatus,
-          lateReason: lateReason,
-          existingFileUrl: fileUrl
-        })
+      await postToGas({
+        action: 'updateSubmission',
+        taskId: selectedTaskId,
+        teacherId: teacherId,
+        status: status,
+        onTimeStatus: onTimeStatus,
+        lateReason: lateReason,
+        existingFileUrl: fileUrl
       });
     }
 
     async function onOnTimeChange(teacherId, newOnTime) {
-      const current = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === teacherId) || {};
+      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
       const lateReason = newOnTime === 'ส่งไม่ตรงกำหนด' ? (current.LateReason || '') : '';
 
       upsertLocalSubmission(teacherId, {
@@ -893,22 +909,19 @@
       renderTaskTables();
       renderCheckList();
 
-      await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({
-          action: 'updateSubmission',
-          taskId: selectedTaskId,
-          teacherId: teacherId,
-          status: 'ส่งแล้ว',
-          onTimeStatus: newOnTime,
-          lateReason: lateReason,
-          existingFileUrl: current.FileUrl || ''
-        })
+      await postToGas({
+        action: 'updateSubmission',
+        taskId: selectedTaskId,
+        teacherId: teacherId,
+        status: 'ส่งแล้ว',
+        onTimeStatus: newOnTime,
+        lateReason: lateReason,
+        existingFileUrl: current.FileUrl || ''
       });
     }
 
     async function onReasonChange(teacherId, reasonText) {
-      const current = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === teacherId) || {};
+      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
       const onTimeStatus = current.OnTimeStatus || 'ส่งไม่ตรงกำหนด';
 
       upsertLocalSubmission(teacherId, {
@@ -919,55 +932,97 @@
 
       renderTaskTables();
 
-      await fetch(GAS_URL, {
-        method: 'POST',
-        body: JSON.stringify({
+      await postToGas({
+        action: 'updateSubmission',
+        taskId: selectedTaskId,
+        teacherId: teacherId,
+        status: 'ส่งแล้ว',
+        onTimeStatus: onTimeStatus,
+        lateReason: reasonText,
+        existingFileUrl: current.FileUrl || ''
+      });
+    }
+
+    async function uploadTaskFile(teacherId, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      // จำกัดขนาดไฟล์เบื้องต้นเพื่อป้องกัน GAS หมดเวลา (แนะนำไม่เกิน ~15 MB)
+      if (file.size > 15 * 1024 * 1024) {
+        inputEl.value = '';
+        Swal.fire('ไฟล์ใหญ่เกินไป', 'กรุณาเลือกไฟล์ขนาดไม่เกิน 15 MB', 'warning');
+        return;
+      }
+
+      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
+      const onTimeStatus = current.OnTimeStatus || 'ตรงกำหนด';
+      const lateReason = onTimeStatus === 'ส่งไม่ตรงกำหนด' ? (current.LateReason || '') : '';
+
+      Swal.fire({
+        title: 'กำลังอัปโหลดไฟล์...',
+        text: 'กรุณารอสักครู่',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        const base64Data = await readFileAsBase64(file);
+        const cleanFileName = file.name.replace(/[^\w.\-\u0E00-\u0E7F]/g, '_');
+
+        const result = await postToGas({
           action: 'updateSubmission',
           taskId: selectedTaskId,
           teacherId: teacherId,
           status: 'ส่งแล้ว',
           onTimeStatus: onTimeStatus,
-          lateReason: reasonText,
-          existingFileUrl: current.FileUrl || ''
-        })
-      });
+          lateReason: lateReason,
+          fileBase64: base64Data,
+          fileName: `${selectedTaskId}_${teacherId}_${cleanFileName}`,
+          mimeType: file.type || 'application/octet-stream'
+        });
+
+        Swal.close();
+
+        if (result.status === 'success') {
+          upsertLocalSubmission(teacherId, {
+            Status: 'ส่งแล้ว',
+            OnTimeStatus: onTimeStatus,
+            LateReason: lateReason,
+            FileUrl: result.fileUrl || current.FileUrl || ''
+          });
+          inputEl.value = '';
+          renderTaskTables();
+          renderCheckList();
+          Swal.fire({
+            icon: 'success',
+            title: 'อัปโหลดไฟล์เรียบร้อยแล้ว',
+            timer: 1300,
+            showConfirmButton: false
+          });
+        } else {
+          Swal.fire('อัปโหลดไม่สำเร็จ', result.message || 'เกิดข้อผิดพลาดในระบบหลังบ้าน', 'error');
+        }
+      } catch (err) {
+        Swal.close();
+        Swal.fire('เกิดข้อผิดพลาด', err.message || 'ไม่สามารถอัปโหลดไฟล์ได้', 'error');
+      }
     }
 
-    function uploadTaskFile(teacherId, inputEl) {
-      const file = inputEl.files[0];
-      if (!file) return;
-
-      const current = allSubmissions.find(s => s.TaskID === selectedTaskId && s.TeacherID === teacherId) || {};
-      const onTimeStatus = current.OnTimeStatus || 'ตรงกำหนด';
-      const lateReason = onTimeStatus === 'ส่งไม่ตรงกำหนด' ? (current.LateReason || '') : '';
-
-      const reader = new FileReader();
-      reader.onload = async function(e) {
-        const base64Data = e.target.result.split(',')[1];
-        Swal.fire({ title: 'กำลังอัปโหลดไฟล์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'updateSubmission',
-            taskId: selectedTaskId,
-            teacherId: teacherId,
-            status: 'ส่งแล้ว',
-            onTimeStatus: onTimeStatus,
-            lateReason: lateReason,
-            fileBase64: base64Data,
-            fileName: `${selectedTaskId}_${teacherId}_${file.name}`,
-            mimeType: file.type
-          })
-        });
-        const result = await res.json();
-        if (result.status === 'success') {
-          await fetchData();
-          renderCheckList();
-          Swal.fire({ icon: 'success', title: 'อัปโหลดและบันทึกเรียบร้อย', timer: 1200, showConfirmButton: false });
-        }
-      };
-      reader.readAsDataURL(file);
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const resStr = String(reader.result || '');
+          const parts = resStr.split(',');
+          if (parts.length < 2) {
+            reject(new Error('ไม่สามารถอ่านข้อมูลไฟล์ได้'));
+            return;
+          }
+          resolve(parts[1]);
+        };
+        reader.onerror = () => reject(new Error('เกิดข้อผิดพลาดในการอ่านไฟล์'));
+        reader.readAsDataURL(file);
+      });
     }
 
     function getLocalTodayStr() {
