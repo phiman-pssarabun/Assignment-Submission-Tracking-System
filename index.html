@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ระบบติดตามการส่งงานของครู</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -12,23 +15,47 @@
   <style>
     @font-face {
       font-family: 'THSarabunPSK';
-      src: url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew.woff2') format('woff2');
+      src: local('TH SarabunPSK'),
+           local('THSarabunPSK'),
+           local('TH Sarabun New'),
+           local('THSarabunNew'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
     }
+
     @font-face {
       font-family: 'THSarabunPSK';
-      src: url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew-Bold.woff2') format('woff2');
+      src: local('TH SarabunPSK Bold'),
+           local('THSarabunPSK Bold'),
+           local('TH Sarabun New Bold'),
+           local('THSarabunNew-Bold'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew-Bold.ttf') format('truetype');
       font-weight: bold;
       font-style: normal;
     }
 
-    *, *::before, *::after, button, input, select, textarea, .swal2-popup, .modal {
-      font-family: 'THSarabunPSK', sans-serif !important;
+    /* บังคับใช้ฟอนต์สารบรรณทุกองค์ประกอบ ยกเว้นไอคอน Font Awesome */
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, div, span, label, small, a,
+    button, input, select, textarea,
+    table, thead, tbody, tr, th, td,
+    .modal, .modal-content, .modal-header, .modal-body, .modal-footer,
+    .dropdown-menu, .list-group-item, .badge, .btn, .form-control, .form-select,
+    .fc, .fc * , .swal2-popup, .swal2-popup * {
+      font-family: 'TH SarabunPSK', 'THSarabunPSK', 'Sarabun', 'TH Sarabun New', sans-serif !important;
+    }
+
+    /* คืนค่าฟอนต์ไอคอน Font Awesome */
+    .fa, .fas, .far, .fal, .fad, .fab, [class^="fa-"], [class*=" fa-"] {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
     }
 
     body {
-      font-size: 21px;
+      font-size: 22px;
       background-color: #eef2f6;
       color: #1e293b;
       margin: 0;
@@ -45,7 +72,7 @@
     }
 
     .app-title {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: bold;
       margin: 0;
     }
@@ -53,7 +80,7 @@
     .btn-app-light {
       background-color: #ffffff;
       color: #1a5276;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: bold;
       border: none;
       border-radius: 10px;
@@ -70,7 +97,7 @@
     .btn-navy {
       background-color: #1a5276;
       color: #ffffff;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: bold;
       border-radius: 9px;
       border: none;
@@ -99,12 +126,12 @@
     .kpi-card.upcoming { border-top-color: #1e8449; }
 
     .kpi-label {
-      font-size: 21px;
+      font-size: 22px;
       color: #475569;
       font-weight: bold;
     }
     .kpi-value {
-      font-size: 40px;
+      font-size: 42px;
       font-weight: bold;
       line-height: 1.05;
       color: #1a5276;
@@ -140,16 +167,16 @@
       border: 1px solid #e2e8f0;
     }
 
-    .fc { font-size: 20px; }
+    .fc { font-size: 21px; }
     .fc .fc-toolbar-title {
-      font-size: 28px !important;
+      font-size: 30px !important;
       font-weight: bold;
       color: #1a5276;
     }
     .fc .fc-button-primary {
       background-color: #1a5276 !important;
       border-color: #1a5276 !important;
-      font-size: 19px !important;
+      font-size: 20px !important;
       font-weight: bold;
       border-radius: 8px !important;
       padding: 4px 14px !important;
@@ -158,12 +185,12 @@
     .fc .fc-col-header-cell-cushion {
       color: #1a5276;
       font-weight: bold;
-      font-size: 21px;
+      font-size: 22px;
       padding: 8px 4px;
       text-decoration: none;
     }
     .fc .fc-daygrid-day-number {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: bold;
       color: #334155;
       padding: 6px 10px;
@@ -178,7 +205,7 @@
       border-left: 4px solid #d4ac0d !important;
       border-radius: 6px !important;
       padding: 3px 8px !important;
-      font-size: 19px !important;
+      font-size: 20px !important;
       font-weight: bold;
       margin-bottom: 2px;
     }
@@ -189,7 +216,7 @@
       color: #ffffff;
     }
     .nav-tabs .nav-link {
-      font-size: 22px;
+      font-size: 23px;
       font-weight: bold;
       color: #475569;
     }
@@ -200,25 +227,25 @@
     .table th {
       background-color: #ebf5fb;
       color: #1a5276;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: bold;
     }
-    .table td { font-size: 20px; }
+    .table td { font-size: 21px; }
     .form-control, .form-select {
-      font-size: 20px;
+      font-size: 21px;
       border-radius: 8px;
     }
     .badge-ontime {
       background-color: #1e8449;
       color: #ffffff;
-      font-size: 17px;
+      font-size: 18px;
       padding: 3px 10px;
       border-radius: 6px;
     }
     .badge-late {
       background-color: #b03a2e;
       color: #ffffff;
-      font-size: 17px;
+      font-size: 18px;
       padding: 3px 10px;
       border-radius: 6px;
     }
