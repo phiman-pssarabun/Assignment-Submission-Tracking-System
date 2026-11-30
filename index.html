@@ -48,6 +48,7 @@
       font-family: 'TH SarabunPSK', 'THSarabunPSK', 'Sarabun', 'TH Sarabun New', sans-serif !important;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      box-sizing: border-box;
     }
 
     .fa, .fas, .far, .fal, .fad, .fab, [class^="fa-"], [class*=" fa-"] {
@@ -64,9 +65,14 @@
       --sky-border: #bae6fd;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-size: 22px;
-      line-height: 1.4;
+      line-height: 1.38;
       background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 35%, #eef6ff 100%);
       min-height: 100vh;
       color: #0f172a;
@@ -82,6 +88,7 @@
       position: sticky;
       top: 0;
       z-index: 1020;
+      width: 100%;
     }
 
     .app-title {
@@ -128,12 +135,12 @@
 
     /* Modern Dashboard */
     .dashboard-panel {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--sky-border);
       border-radius: 20px;
       padding: 18px 20px;
       box-shadow: 0 6px 20px rgba(2, 132, 199, 0.07);
+      width: 100%;
     }
 
     .kpi-card {
@@ -164,7 +171,7 @@
       background: linear-gradient(180deg, #34d399 0%, #059669 100%);
     }
     .kpi-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(2, 132, 199, 0.14);
     }
 
@@ -172,11 +179,13 @@
       font-size: 21px;
       color: #0c4a6e;
       font-weight: bold;
+      line-height: 1.25;
     }
     .kpi-sub {
       font-size: 17px;
       color: #475569;
       margin-top: 2px;
+      line-height: 1.25;
     }
     .kpi-value {
       font-size: 40px;
@@ -233,11 +242,14 @@
       padding: 22px;
       box-shadow: 0 6px 22px rgba(2, 132, 199, 0.08);
       border: 1px solid var(--sky-border);
+      width: 100%;
+      overflow: hidden;
     }
 
     .fc {
       font-size: 21px;
       color: #0f172a;
+      max-width: 100%;
     }
 
     .fc .fc-header-toolbar {
@@ -312,15 +324,16 @@
       color: #0369a1;
       font-weight: bold;
       font-size: 21px;
-      padding: 8px 4px;
+      padding: 8px 2px;
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .fc .fc-daygrid-day-number {
       font-size: 20px;
       font-weight: bold;
       color: #1e293b;
-      padding: 6px 10px;
+      padding: 6px 8px;
       text-decoration: none;
     }
 
@@ -435,25 +448,38 @@
     /* Mobile Responsive Optimization */
     @media (max-width: 767.98px) {
       body {
-        font-size: 20px;
+        font-size: 19px;
       }
       .app-header {
         padding: 10px 0;
       }
+      .app-header-inner {
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 8px !important;
+      }
       .app-title {
-        font-size: 22px;
+        font-size: 24px;
+      }
+      .header-actions {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px !important;
+        width: 100%;
       }
       .btn-app-light {
         font-size: 16px;
-        padding: 5px 9px;
+        padding: 6px 6px;
         border-radius: 8px;
+        text-align: center;
+        justify-content: center;
       }
       .dashboard-panel {
         padding: 12px;
         border-radius: 16px;
       }
       .kpi-card {
-        padding: 12px 14px;
+        padding: 12px 12px;
         border-radius: 12px;
       }
       .kpi-label {
@@ -466,13 +492,13 @@
         font-size: 30px;
       }
       .kpi-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 18px;
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
         border-radius: 10px;
       }
       .calendar-shell {
-        padding: 12px;
+        padding: 10px;
         border-radius: 14px;
       }
       .fc .fc-header-toolbar {
@@ -495,17 +521,19 @@
         font-size: 16px !important;
         padding: 4px 8px !important;
       }
+      /* แก้หัววัน อาทิตย์ จันทร์ อังคาร พุธ พฤหัส ศุกร์ เสาร์ ไม่ให้เบียดชนกันบนมือถือ */
       .fc .fc-col-header-cell-cushion {
-        font-size: 17px;
-        padding: 5px 2px;
+        font-size: 14px;
+        padding: 6px 0;
+        letter-spacing: -0.3px;
       }
       .fc .fc-daygrid-day-number {
-        font-size: 16px;
-        padding: 3px 5px;
+        font-size: 15px;
+        padding: 3px 4px;
       }
       .fc-event {
-        font-size: 15px !important;
-        padding: 2px 5px !important;
+        font-size: 14px !important;
+        padding: 2px 4px !important;
       }
       .nav-tabs {
         flex-wrap: nowrap;
@@ -522,19 +550,19 @@
 
   <!-- Header -->
   <header class="app-header mb-3 mb-md-4">
-    <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center gap-2">
+    <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center gap-2 app-header-inner">
       <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
         <i class="fa-solid fa-calendar-check fs-3 fs-md-2 flex-shrink-0"></i>
         <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
       </div>
-      <div class="d-flex align-items-center gap-2 flex-shrink-0">
-        <button class="btn btn-app-light" onclick="openIndividualModal()">
+      <div class="d-flex align-items-center gap-2 flex-shrink-0 header-actions">
+        <button class="btn btn-app-light d-inline-flex align-items-center" onclick="openIndividualModal()">
           <i class="fa-solid fa-user-check me-1"></i><span>รายบุคคล</span>
         </button>
-        <button class="btn btn-app-light" onclick="fetchData()">
+        <button class="btn btn-app-light d-inline-flex align-items-center" onclick="fetchData()">
           <i class="fa-solid fa-rotate me-1"></i><span>รีเฟรช</span>
         </button>
-        <button class="btn btn-app-light" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+        <button class="btn btn-app-light d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addTaskModal">
           <i class="fa-solid fa-plus-circle me-1"></i><span>กำหนดวันส่งงาน</span>
         </button>
       </div>
@@ -556,8 +584,8 @@
 
       <div class="row g-2 g-md-3">
         <div class="col-12 col-md-4">
-          <div class="kpi-card d-flex justify-content-between align-items-center" onclick="openTaskListFilterModal('ALL')">
-            <div>
+          <div class="kpi-card d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('ALL')">
+            <div class="min-w-0">
               <div class="kpi-label">จำนวนงานทั้งหมด</div>
               <div class="kpi-value mt-1" id="kpiTotalTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
               <div class="kpi-sub">รายการงานที่กำหนดส่งทั้งหมด</div>
@@ -566,8 +594,8 @@
           </div>
         </div>
         <div class="col-6 col-md-4">
-          <div class="kpi-card due-today d-flex justify-content-between align-items-center" onclick="openTaskListFilterModal('DUE')">
-            <div>
+          <div class="kpi-card due-today d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('DUE')">
+            <div class="min-w-0">
               <div class="kpi-label">ถึงกำหนดส่งงาน</div>
               <div class="kpi-value mt-1" id="kpiDueTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
               <div class="kpi-sub">ครบกำหนดหรือเลยกำหนดแล้ว</div>
@@ -576,8 +604,8 @@
           </div>
         </div>
         <div class="col-6 col-md-4">
-          <div class="kpi-card upcoming d-flex justify-content-between align-items-center" onclick="openTaskListFilterModal('UPCOMING')">
-            <div>
+          <div class="kpi-card upcoming d-flex justify-content-between align-items-center gap-2" onclick="openTaskListFilterModal('UPCOMING')">
+            <div class="min-w-0">
               <div class="kpi-label">ยังไม่ถึงกำหนดส่งงาน</div>
               <div class="kpi-value mt-1" id="kpiUpcomingTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
               <div class="kpi-sub">กำหนดส่งในวันถัดไป</div>
