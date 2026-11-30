@@ -359,13 +359,16 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
     }
 
-    /* Modals & Tables */
+    /* Modals, SweetAlert & Tables */
     .modal-header-sky {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
     }
     #editTaskModal {
       z-index: 1075;
+    }
+    .swal2-container {
+      z-index: 2000 !important;
     }
     .nav-tabs .nav-link {
       font-size: 19px;
@@ -1258,13 +1261,16 @@
         description: document.getElementById('editTaskDesc').value
       };
 
+      const editModalEl = document.getElementById('editTaskModal');
+      const editModal = bootstrap.Modal.getInstance(editModalEl);
+      reopenDetailAfterEditModal = false;
+      if (editModal) editModal.hide();
+
       Swal.fire({ title: 'กำลังบันทึกการแก้ไข...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
         const result = await postToGas(payload);
         Swal.close();
         if (result.status === 'success') {
-          reopenDetailAfterEditModal = false;
-          bootstrap.Modal.getInstance(document.getElementById('editTaskModal')).hide();
           await fetchData(false);
           Swal.fire('สำเร็จ', 'แก้ไขกำหนดส่งงานเรียบร้อยแล้ว', 'success').then(() => {
             if (selectedTaskId) {
@@ -1274,11 +1280,19 @@
             }
           });
         } else {
-          Swal.fire('ข้อผิดพลาด', result.message || 'แก้ไขไม่สำเร็จ', 'error');
+          Swal.fire('ข้อผิดพลาด', result.message || 'แก้ไขไม่สำเร็จ', 'error').then(() => {
+            if (selectedTaskId) {
+              bootstrap.Modal.getOrCreateInstance(editModalEl).show();
+            }
+          });
         }
       } catch (err) {
         Swal.close();
-        Swal.fire('ข้อผิดพลาด', err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'error');
+        Swal.fire('ข้อผิดพลาด', err.message || 'เกิดข้อผิดพลาดในการเชื่อมต่อ', 'error').then(() => {
+          if (selectedTaskId) {
+            bootstrap.Modal.getOrCreateInstance(editModalEl).show();
+          }
+        });
       }
     });
 
