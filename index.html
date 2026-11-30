@@ -46,6 +46,8 @@
     .dropdown-menu, .list-group-item, .badge, .btn, .form-control, .form-select,
     .fc, .fc *, .swal2-popup, .swal2-popup * {
       font-family: 'TH SarabunPSK', 'THSarabunPSK', 'Sarabun', 'TH Sarabun New', sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     .fa, .fas, .far, .fal, .fad, .fab, [class^="fa-"], [class*=" fa-"] {
@@ -54,15 +56,17 @@
 
     body {
       font-size: 22px;
+      line-height: 1.4;
       background-color: #eef2f6;
-      color: #1e293b;
+      color: #0f172a;
       margin: 0;
     }
 
+    /* Header */
     .app-header {
       background: linear-gradient(135deg, #1a5276 0%, #154360 100%);
       color: #ffffff;
-      padding: 14px 0;
+      padding: 12px 0;
       box-shadow: 0 4px 16px rgba(26, 82, 118, 0.22);
       position: sticky;
       top: 0;
@@ -70,21 +74,23 @@
     }
 
     .app-title {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: bold;
       margin: 0;
+      white-space: nowrap;
     }
 
     .btn-app-light {
       background-color: #ffffff;
       color: #1a5276;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: bold;
       border: none;
       border-radius: 10px;
-      padding: 6px 18px;
+      padding: 6px 15px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
     .btn-app-light:hover {
       background-color: #ebf5fb;
@@ -95,23 +101,25 @@
     .btn-navy {
       background-color: #1a5276;
       color: #ffffff;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       border-radius: 9px;
       border: none;
       padding: 6px 16px;
+      white-space: nowrap;
     }
     .btn-navy:hover {
       background-color: #154360;
       color: #ffffff;
     }
 
+    /* Dashboard Cards */
     .kpi-card {
       background: #ffffff;
       border-radius: 16px;
-      padding: 18px 22px;
+      padding: 16px 20px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dbe4ee;
       border-top: 5px solid #1a5276;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
       height: 100%;
@@ -124,99 +132,172 @@
     .kpi-card.upcoming { border-top-color: #1e8449; }
 
     .kpi-label {
-      font-size: 22px;
-      color: #475569;
+      font-size: 21px;
+      color: #334155;
       font-weight: bold;
     }
     .kpi-value {
-      font-size: 42px;
+      font-size: 40px;
       font-weight: bold;
       line-height: 1.05;
       color: #1a5276;
     }
-    .kpi-card.due-today .kpi-value { color: #b7791f; }
-    .kpi-card.upcoming .kpi-value { color: #1e8449; }
+    .kpi-card.due-today .kpi-value { color: #9c640c; }
+    .kpi-card.upcoming .kpi-value { color: #196f3d; }
 
     .kpi-icon {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 23px;
       background-color: #ebf5fb;
       color: #1a5276;
+      flex-shrink: 0;
     }
     .kpi-card.due-today .kpi-icon {
       background-color: #fef9e7;
-      color: #b7791f;
+      color: #9c640c;
     }
     .kpi-card.upcoming .kpi-icon {
       background-color: #eafaf1;
-      color: #1e8449;
+      color: #196f3d;
     }
 
+    /* Calendar Shell & Modern Toolbar */
     .calendar-shell {
       background: #ffffff;
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
-      border: 1px solid #e2e8f0;
+      border: 1px solid #dbe4ee;
     }
 
-    .fc { font-size: 21px; }
+    .fc {
+      font-size: 21px;
+      color: #0f172a;
+    }
+
+    .fc .fc-header-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px !important;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .fc .fc-toolbar-chunk {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fc .fc-button-group {
+      display: inline-flex;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
     .fc .fc-toolbar-title {
-      font-size: 30px !important;
+      font-size: 28px !important;
       font-weight: bold;
       color: #1a5276;
+      margin: 0 !important;
+      white-space: nowrap;
     }
+
     .fc .fc-button-primary {
-      background-color: #1a5276 !important;
-      border-color: #1a5276 !important;
-      font-size: 20px !important;
-      font-weight: bold;
+      background-color: #ffffff !important;
+      color: #1a5276 !important;
+      border: 1px solid #cbd5e1 !important;
+      font-size: 19px !important;
+      font-weight: bold !important;
       border-radius: 8px !important;
-      padding: 4px 14px !important;
+      padding: 5px 14px !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+      transition: all 0.15s ease !important;
+      white-space: nowrap !important;
     }
-    .fc .fc-button-primary:hover { background-color: #154360 !important; }
+
+    .fc .fc-button-group .fc-button-primary {
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: #334155 !important;
+      padding: 5px 14px !important;
+    }
+
+    .fc .fc-button-primary:hover {
+      background-color: #ebf5fb !important;
+      color: #154360 !important;
+    }
+
+    .fc .fc-button-primary.fc-button-active,
+    .fc .fc-button-primary:active {
+      background-color: #1a5276 !important;
+      color: #ffffff !important;
+      border-color: #1a5276 !important;
+    }
+
     .fc .fc-col-header-cell-cushion {
       color: #1a5276;
       font-weight: bold;
-      font-size: 22px;
+      font-size: 21px;
       padding: 8px 4px;
       text-decoration: none;
     }
+
     .fc .fc-daygrid-day-number {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
-      color: #334155;
+      color: #1e293b;
       padding: 6px 10px;
       text-decoration: none;
     }
-    .fc .fc-daygrid-day.fc-day-today { background-color: #ebf5fb !important; }
-    .fc .fc-daygrid-day:hover { background-color: #f8fafc; cursor: pointer; }
+
+    .fc .fc-daygrid-day.fc-day-today {
+      background-color: #ebf5fb !important;
+    }
+    .fc .fc-daygrid-day:hover {
+      background-color: #f8fafc;
+      cursor: pointer;
+    }
+
     .fc-event {
       cursor: pointer;
       background-color: #1a5276 !important;
+      color: #ffffff !important;
       border: none !important;
       border-left: 4px solid #d4ac0d !important;
-      border-radius: 6px !important;
+      border-radius: 7px !important;
       padding: 3px 8px !important;
-      font-size: 20px !important;
-      font-weight: bold;
-      margin-bottom: 2px;
+      font-size: 19px !important;
+      font-weight: bold !important;
+      margin-bottom: 3px;
     }
-    .fc-event:hover { background-color: #154360 !important; }
+    .fc-event:hover {
+      background-color: #154360 !important;
+    }
 
+    /* Modals & Tables */
     .modal-header-navy {
       background: linear-gradient(135deg, #1a5276 0%, #154360 100%);
       color: #ffffff;
     }
     .nav-tabs .nav-link {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: bold;
-      color: #475569;
+      color: #334155;
+      white-space: nowrap;
     }
     .nav-tabs .nav-link.active {
       color: #1a5276;
@@ -225,13 +306,18 @@
     .table th {
       background-color: #ebf5fb;
       color: #1a5276;
-      font-size: 22px;
-      font-weight: bold;
-    }
-    .table td { font-size: 21px; }
-    .form-control, .form-select {
       font-size: 21px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .table td {
+      font-size: 20px;
+      color: #0f172a;
+    }
+    .form-control, .form-select {
+      font-size: 20px;
       border-radius: 8px;
+      color: #0f172a;
     }
     .badge-ontime {
       background-color: #1e8449;
@@ -239,6 +325,7 @@
       font-size: 18px;
       padding: 3px 10px;
       border-radius: 6px;
+      white-space: nowrap;
     }
     .badge-late {
       background-color: #b03a2e;
@@ -246,56 +333,135 @@
       font-size: 18px;
       padding: 3px 10px;
       border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* Mobile Responsive Optimization */
+    @media (max-width: 767.98px) {
+      body {
+        font-size: 20px;
+      }
+      .app-header {
+        padding: 10px 0;
+      }
+      .app-title {
+        font-size: 23px;
+      }
+      .btn-app-light {
+        font-size: 17px;
+        padding: 5px 10px;
+        border-radius: 8px;
+      }
+      .kpi-card {
+        padding: 12px 14px;
+        border-radius: 12px;
+      }
+      .kpi-label {
+        font-size: 18px;
+      }
+      .kpi-value {
+        font-size: 30px;
+      }
+      .kpi-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        border-radius: 10px;
+      }
+      .calendar-shell {
+        padding: 12px;
+        border-radius: 14px;
+      }
+      .fc .fc-header-toolbar {
+        padding: 8px;
+        gap: 8px;
+      }
+      .fc .fc-toolbar-chunk {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .fc .fc-toolbar-title {
+        font-size: 22px !important;
+      }
+      .fc .fc-button-primary {
+        font-size: 16px !important;
+        padding: 4px 10px !important;
+      }
+      .fc .fc-button-group .fc-button-primary {
+        flex: 1;
+        font-size: 16px !important;
+        padding: 4px 8px !important;
+      }
+      .fc .fc-col-header-cell-cushion {
+        font-size: 17px;
+        padding: 5px 2px;
+      }
+      .fc .fc-daygrid-day-number {
+        font-size: 16px;
+        padding: 3px 5px;
+      }
+      .fc-event {
+        font-size: 15px !important;
+        padding: 2px 5px !important;
+      }
+      .nav-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+      }
+      .nav-tabs .nav-link {
+        font-size: 18px;
+        padding: 8px 12px;
+      }
     }
   </style>
 </head>
 <body>
 
   <!-- Header -->
-  <header class="app-header mb-4">
-    <div class="container-fluid px-lg-5 d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <div class="d-flex align-items-center gap-3">
-        <i class="fa-solid fa-calendar-check fs-2"></i>
-        <h1 class="app-title">ระบบติดตามการส่งงานของครู</h1>
+  <header class="app-header mb-3 mb-md-4">
+    <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
+        <i class="fa-solid fa-calendar-check fs-3 fs-md-2 flex-shrink-0"></i>
+        <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
       </div>
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
         <button class="btn btn-app-light" onclick="fetchData()">
-          <i class="fa-solid fa-rotate me-1"></i> รีเฟรช
+          <i class="fa-solid fa-rotate me-1"></i><span>รีเฟรช</span>
         </button>
         <button class="btn btn-app-light" data-bs-toggle="modal" data-bs-target="#addTaskModal">
-          <i class="fa-solid fa-plus-circle me-1"></i> กำหนดวันส่งงาน
+          <i class="fa-solid fa-plus-circle me-1"></i><span>กำหนดวันส่งงาน</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="container-fluid px-lg-5 pb-5">
+  <main class="container-fluid px-3 px-lg-5 pb-5">
     <!-- Dashboard 3 การ์ด -->
-    <div class="row g-3 mb-4">
-      <div class="col-md-4">
+    <div class="row g-2 g-md-3 mb-3 mb-md-4">
+      <div class="col-12 col-md-4">
         <div class="kpi-card d-flex justify-content-between align-items-center">
           <div>
             <div class="kpi-label">จำนวนงานทั้งหมด</div>
-            <div class="kpi-value mt-1" id="kpiTotalTasks">0 <span class="fs-4 fw-normal">งาน</span></div>
+            <div class="kpi-value mt-1" id="kpiTotalTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
           </div>
           <div class="kpi-icon"><i class="fa-solid fa-layer-group"></i></div>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-6 col-md-4">
         <div class="kpi-card due-today d-flex justify-content-between align-items-center">
           <div>
             <div class="kpi-label">ถึงกำหนดส่งงาน</div>
-            <div class="kpi-value mt-1" id="kpiDueTasks">0 <span class="fs-4 fw-normal">งาน</span></div>
+            <div class="kpi-value mt-1" id="kpiDueTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
           </div>
           <div class="kpi-icon"><i class="fa-solid fa-bell"></i></div>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-6 col-md-4">
         <div class="kpi-card upcoming d-flex justify-content-between align-items-center">
           <div>
             <div class="kpi-label">ยังไม่ถึงกำหนดส่งงาน</div>
-            <div class="kpi-value mt-1" id="kpiUpcomingTasks">0 <span class="fs-4 fw-normal">งาน</span></div>
+            <div class="kpi-value mt-1" id="kpiUpcomingTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
           </div>
           <div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div>
         </div>
@@ -304,12 +470,12 @@
 
     <!-- ปฏิทินเต็มหน้า -->
     <div class="calendar-shell">
-      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-1">
         <div class="fw-bold fs-4" style="color: #1a5276;">
           <i class="fa-regular fa-calendar-days me-2"></i>ปฏิทินกำหนดส่งงาน
         </div>
-        <div class="text-muted fs-5">
-          คลิกที่วันที่เพื่อดูรายการงานของวันนั้น หรือคลิกที่ชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
+        <div class="text-secondary fs-6 fs-md-5">
+          คลิกวันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
         </div>
       </div>
       <div id="calendar"></div>
@@ -372,40 +538,40 @@
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body p-4">
+        <div class="modal-body p-3 p-md-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 bg-light p-3 rounded-3 mb-3">
-            <div class="text-secondary fs-5" id="detailTaskDesc">-</div>
+            <div class="text-dark fs-5" id="detailTaskDesc">-</div>
             <button class="btn btn-navy" onclick="openCheckModal()">
               <i class="fa-solid fa-list-check me-1"></i> เช็กการส่งงาน
             </button>
           </div>
 
-          <div class="row g-3 mb-3 text-center">
+          <div class="row g-2 g-md-3 mb-3 text-center">
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
-                <div class="text-muted">ครูทั้งหมด</div>
+                <div class="text-secondary">ครูทั้งหมด</div>
                 <div class="fw-bold fs-3 text-dark" id="taskStatTotal">0</div>
               </div>
             </div>
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
-                <div class="text-muted">ส่งงานแล้ว</div>
+                <div class="text-secondary">ส่งงานแล้ว</div>
                 <div class="fw-bold fs-3 text-success" id="taskStatSub">0</div>
               </div>
             </div>
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
-                <div class="text-muted">ยังไม่ส่งงาน</div>
+                <div class="text-secondary">ยังไม่ส่งงาน</div>
                 <div class="fw-bold fs-3 text-danger" id="taskStatPen">0</div>
               </div>
             </div>
           </div>
 
-          <div class="row align-items-center mb-3">
+          <div class="row align-items-center mb-3 g-2">
             <div class="col-auto">
               <label class="fw-bold fs-5"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
             </div>
-            <div class="col-md-5">
+            <div class="col-12 col-md-5">
               <select class="form-select" id="deptFilter" onchange="renderTaskTables()">
                 <option value="ALL">-- แสดงทุกกลุ่มสาระ --</option>
               </select>
@@ -431,12 +597,12 @@
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 7%;" class="text-center">ลำดับ</th>
-                      <th style="width: 24%;">ชื่อ-สกุล ครู</th>
-                      <th style="width: 16%;">กลุ่มสาระฯ</th>
-                      <th style="width: 15%;" class="text-center">การส่งตามกำหนด</th>
-                      <th style="width: 22%;">เหตุผล (กรณีส่งไม่ตรงกำหนด)</th>
-                      <th style="width: 16%;" class="text-center">ไฟล์ส่งงาน</th>
+                      <th class="text-center">ลำดับ</th>
+                      <th>ชื่อ-สกุล ครู</th>
+                      <th>กลุ่มสาระฯ</th>
+                      <th class="text-center">การส่งตามกำหนด</th>
+                      <th>เหตุผล (กรณีส่งไม่ตรงกำหนด)</th>
+                      <th class="text-center">ไฟล์ส่งงาน</th>
                     </tr>
                   </thead>
                   <tbody id="tbodySubmitted"></tbody>
@@ -449,9 +615,9 @@
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 10%;" class="text-center">ลำดับ</th>
-                      <th style="width: 50%;">ชื่อ-สกุล ครู</th>
-                      <th style="width: 40%;">กลุ่มสาระฯ</th>
+                      <th class="text-center">ลำดับ</th>
+                      <th>ชื่อ-สกุล ครู</th>
+                      <th>กลุ่มสาระฯ</th>
                     </tr>
                   </thead>
                   <tbody id="tbodyPending"></tbody>
@@ -472,7 +638,7 @@
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงานของครูทั้งหมด</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body p-4">
+        <div class="modal-body p-3 p-md-4">
           <div class="row g-2 mb-3">
             <div class="col-md-6">
               <input type="text" class="form-control" id="searchTeacherCheck" placeholder="ค้นหาชื่อครู..." onkeyup="renderCheckList()">
@@ -487,20 +653,20 @@
             <table class="table table-bordered align-middle">
               <thead>
                 <tr>
-                  <th style="width: 8%;" class="text-center">ส่งงาน</th>
-                  <th style="width: 22%;">ชื่อ-สกุล ครู</th>
-                  <th style="width: 15%;">กลุ่มสาระฯ</th>
-                  <th style="width: 18%;">ตรงตามกำหนดหรือไม่</th>
-                  <th style="width: 21%;">เหตุผล (ถ้ามี)</th>
-                  <th style="width: 16%;">แนบไฟล์ (ถ้ามี)</th>
+                  <th class="text-center">ส่งงาน</th>
+                  <th>ชื่อ-สกุล ครู</th>
+                  <th>กลุ่มสาระฯ</th>
+                  <th>ตรงตามกำหนดหรือไม่</th>
+                  <th>เหตุผล (ถ้ามี)</th>
+                  <th>แนบไฟล์ (ถ้ามี)</th>
                 </tr>
               </thead>
               <tbody id="tbodyCheckList"></tbody>
             </table>
           </div>
         </div>
-        <div class="modal-footer">
-          <small class="text-muted me-auto fs-6">*รองรับการบันทึกย้อนหลัง เลือก "ส่งไม่ตรงกำหนด" เพื่อกรอกเหตุผล (ถ้ามี) และแนบไฟล์หรือไม่แนบก็ได้</small>
+        <div class="modal-footer flex-wrap gap-2">
+          <small class="text-secondary me-auto fs-6">*รองรับการบันทึกย้อนหลัง เลือก "ส่งไม่ตรงกำหนด" เพื่อกรอกเหตุผล (ถ้ามี) และแนบไฟล์หรือไม่แนบก็ได้</small>
           <button type="button" class="btn btn-navy" data-bs-dismiss="modal">เสร็จสิ้น</button>
         </div>
       </div>
@@ -517,6 +683,20 @@
     let selectedTaskId = null;
     let calendar = null;
 
+    // ฟังก์ชันดึงวันที่ YYYY-MM-DD แบบตรงตัว ไม่ให้โซนเวลาคลาดเคลื่อน
+    function normalizeDateKey(val) {
+      if (!val) return '';
+      const str = String(val).replace(/^'/, '').trim();
+      const match = str.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (match) return match[1];
+      const d = new Date(str);
+      if (isNaN(d.getTime())) return str.slice(0, 10);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       initCalendar();
       fetchData();
@@ -529,17 +709,19 @@
         locale: 'th',
         height: 'auto',
         headerToolbar: {
-          left: 'prev,next today',
+          left: 'prev,today,next',
           center: 'title',
           right: 'dayGridMonth,listMonth'
         },
         buttonText: {
+          prev: 'ก่อนหน้า',
+          next: 'ถัดไป',
           today: 'วันนี้',
           month: 'ปฏิทินเดือน',
           list: 'รายการทั้งเดือน'
         },
         dateClick: function(info) {
-          showTasksOnDate(info.dateStr);
+          showTasksOnDate(normalizeDateKey(info.dateStr));
         },
         eventClick: function(info) {
           selectTask(info.event.id);
@@ -576,7 +758,10 @@
         const data = await res.json();
         if (data.status === 'success') {
           allTeachers = data.teachers || [];
-          allTasks = data.tasks || [];
+          allTasks = (data.tasks || []).map(t => ({
+            ...t,
+            DueDate: normalizeDateKey(t.DueDate)
+          }));
           allSubmissions = data.submissions || [];
 
           populateDepartments();
@@ -602,9 +787,9 @@
       const dueTasks = allTasks.filter(t => t.DueDate && t.DueDate <= todayStr).length;
       const upcomingTasks = allTasks.filter(t => t.DueDate && t.DueDate > todayStr).length;
 
-      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="fs-4 fw-normal">งาน</span>`;
-      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="fs-4 fw-normal">งาน</span>`;
-      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="fs-4 fw-normal">งาน</span>`;
+      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="fs-5 fw-normal">งาน</span>`;
+      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="fs-5 fw-normal">งาน</span>`;
+      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="fs-5 fw-normal">งาน</span>`;
     }
 
     function populateDepartments() {
@@ -616,8 +801,8 @@
       modalSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
 
       depts.forEach(d => {
-        mainSelect.innerHTML += `<option value="${d}">${d}</option>`;
-        modalSelect.innerHTML += `<option value="${d}">${d}</option>`;
+        mainSelect.innerHTML += `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
+        modalSelect.innerHTML += `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
       });
     }
 
@@ -626,23 +811,25 @@
       const events = allTasks.map(t => ({
         id: t.TaskID,
         title: t.Title,
-        start: t.DueDate
+        start: t.DueDate,
+        allDay: true
       }));
       calendar.addEventSource(events);
     }
 
     function showTasksOnDate(dateStr) {
-      const dayTasks = allTasks.filter(t => t.DueDate === dateStr);
+      const cleanDate = normalizeDateKey(dateStr);
+      const dayTasks = allTasks.filter(t => normalizeDateKey(t.DueDate) === cleanDate);
       const modalTitle = document.getElementById('dayModalTitle');
       const modalBody = document.getElementById('dayModalBody');
 
-      modalTitle.innerText = `กำหนดส่งงานวันที่ ${formatThaiDate(dateStr)}`;
+      modalTitle.innerText = `กำหนดส่งงานวันที่ ${formatThaiDate(cleanDate)}`;
 
       if (dayTasks.length === 0) {
         modalBody.innerHTML = `
-          <p class="text-muted text-center my-3 fs-4">ไม่มีรายการกำหนดส่งงานในวันนี้</p>
+          <p class="text-secondary text-center my-3 fs-4">ไม่มีรายการกำหนดส่งงานในวันนี้</p>
           <div class="text-center">
-            <button class="btn btn-navy" onclick="openAddTaskWithDate('${dateStr}')">
+            <button class="btn btn-navy" onclick="openAddTaskWithDate('${cleanDate}')">
               <i class="fa-solid fa-plus me-1"></i> เพิ่มกำหนดส่งงานวันนี้
             </button>
           </div>`;
@@ -654,7 +841,7 @@
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div>
                 <div class="fw-bold fs-4" style="color: #1a5276;">${escapeHtml(t.Title)}</div>
-                <div class="text-muted fs-5">${escapeHtml(t.Description || 'ไม่มีรายละเอียดเพิ่มเติม')}</div>
+                <div class="text-secondary fs-5">${escapeHtml(t.Description || 'ไม่มีรายละเอียดเพิ่มเติม')}</div>
               </div>
               <span class="badge bg-primary fs-6 px-3 py-2 rounded-pill">ดูรายละเอียด</span>
             </button>`;
@@ -670,7 +857,7 @@
       const dayModal = bootstrap.Modal.getInstance(dayModalEl);
       if (dayModal) dayModal.hide();
 
-      document.getElementById('taskDueDate').value = dateStr;
+      document.getElementById('taskDueDate').value = normalizeDateKey(dateStr);
       new bootstrap.Modal(document.getElementById('addTaskModal')).show();
     }
 
@@ -684,10 +871,11 @@
 
     function selectTask(taskId) {
       selectedTaskId = taskId;
-      const task = allTasks.find(t => t.TaskID === taskId);
+      const task = allTasks.find(t => String(t.TaskID) === String(taskId));
       if (!task) return;
 
-      document.getElementById('detailDueDateBadge').innerText = `กำหนดส่ง: ${formatThaiDate(task.DueDate)}`;
+      const cleanDue = normalizeDateKey(task.DueDate);
+      document.getElementById('detailDueDateBadge').innerText = `กำหนดส่ง: ${formatThaiDate(cleanDue)}`;
       document.getElementById('detailTaskTitle').innerText = task.Title;
       document.getElementById('detailTaskDesc').innerText = task.Description || 'ไม่มีรายละเอียดเพิ่มเติม';
 
@@ -728,15 +916,15 @@
 
       const tbodySub = document.getElementById('tbodySubmitted');
       tbodySub.innerHTML = submittedList.length === 0
-        ? '<tr><td colspan="6" class="text-center text-muted py-4">ยังไม่มีข้อมูลการส่งงาน</td></tr>'
+        ? '<tr><td colspan="6" class="text-center text-secondary py-4">ยังไม่มีข้อมูลการส่งงาน</td></tr>'
         : submittedList.map((t, idx) => {
           const isLate = t.onTimeStatus === 'ส่งไม่ตรงกำหนด';
           const badgeHtml = isLate
             ? '<span class="badge-late"><i class="fa-solid fa-triangle-exclamation me-1"></i>ส่งไม่ตรงกำหนด</span>'
             : '<span class="badge-ontime"><i class="fa-solid fa-check me-1"></i>ตรงกำหนด</span>';
           const reasonHtml = isLate
-            ? (t.lateReason ? `<span class="text-dark">${escapeHtml(t.lateReason)}</span>` : '<span class="text-muted">-</span>')
-            : '<span class="text-muted">-</span>';
+            ? (t.lateReason ? `<span class="text-dark">${escapeHtml(t.lateReason)}</span>` : '<span class="text-secondary">-</span>')
+            : '<span class="text-secondary">-</span>';
 
           return `
             <tr>
@@ -766,10 +954,11 @@
 
     document.getElementById('formAddTask').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const cleanDue = normalizeDateKey(document.getElementById('taskDueDate').value);
       const payload = {
         action: 'createTask',
         title: document.getElementById('taskTitle').value,
-        dueDate: document.getElementById('taskDueDate').value,
+        dueDate: cleanDue,
         description: document.getElementById('taskDesc').value
       };
 
@@ -947,7 +1136,6 @@
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
 
-      // จำกัดขนาดไฟล์เบื้องต้นเพื่อป้องกัน GAS หมดเวลา (แนะนำไม่เกิน ~15 MB)
       if (file.size > 15 * 1024 * 1024) {
         inputEl.value = '';
         Swal.fire('ไฟล์ใหญ่เกินไป', 'กรุณาเลือกไฟล์ขนาดไม่เกิน 15 MB', 'warning');
@@ -1033,12 +1221,18 @@
       return `${yyyy}-${mm}-${dd}`;
     }
 
+    // แปลง YYYY-MM-DD เป็นภาษาไทยตรงตัวโดยไม่ผ่าน new Date() ที่เลื่อนโซนเวลา
     function formatThaiDate(dateStr) {
-      if (!dateStr) return '-';
+      const clean = normalizeDateKey(dateStr);
+      if (!clean) return '-';
       const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      const [y, m, d] = String(dateStr).split('-');
-      if (!y || !m || !d) return dateStr;
-      return `${parseInt(d)} ${months[parseInt(m) - 1]} ${parseInt(y) + 543}`;
+      const parts = clean.split('-');
+      if (parts.length !== 3) return clean;
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const d = parseInt(parts[2], 10);
+      if (isNaN(y) || isNaN(m) || isNaN(d) || m < 1 || m > 12) return clean;
+      return `${d} ${months[m - 1]} ${y + 543}`;
     }
 
     function escapeHtml(str) {
