@@ -69,7 +69,7 @@
     }
 
     body {
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1.38;
       background: linear-gradient(180deg, #dff1ff 0%, #f0f9ff 38%, #eaf4ff 100%);
       min-height: 100vh;
@@ -89,7 +89,7 @@
 
     .login-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: #ffffff;
       border-radius: 24px;
       border: 1px solid #bae6fd;
@@ -102,7 +102,6 @@
       color: #ffffff;
       padding: 28px 24px 24px;
       text-align: center;
-      position: relative;
     }
 
     .login-icon-badge {
@@ -129,14 +128,14 @@
       top: 50%;
       transform: translateY(-50%);
       color: #0284c7;
-      font-size: 17px;
+      font-size: 18px;
       z-index: 4;
     }
 
     .login-input-group .form-control {
       padding-left: 42px;
-      height: 48px;
-      font-size: 20px;
+      height: 50px;
+      font-size: 21px;
       border-radius: 12px;
       background-color: #f8fcff;
     }
@@ -156,7 +155,7 @@
     .btn-login-submit {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: bold;
       border: none;
       border-radius: 12px;
@@ -171,11 +170,11 @@
       color: #ffffff;
     }
 
-    /* ================= HEADER ================= */
+    /* ================= HEADER (มุมมองคอมตัวใหญ่ชัด) ================= */
     .app-header {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
-      padding: 11px 0;
+      padding: 12px 0;
       box-shadow: 0 4px 18px rgba(2, 132, 199, 0.24);
       position: sticky;
       top: 0;
@@ -184,7 +183,7 @@
     }
 
     .app-title {
-      font-size: 25px;
+      font-size: 29px;
       font-weight: bold;
       margin: 0;
       white-space: nowrap;
@@ -192,23 +191,27 @@
     }
 
     .user-pill {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
       color: #ffffff;
       border-radius: 999px;
-      padding: 3px 12px;
-      font-size: 16px;
+      padding: 4px 14px;
+      font-size: 19px;
+      font-weight: bold;
       white-space: nowrap;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .btn-app-light {
       background-color: #ffffff;
       color: #0369a1;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       border: 1px solid #bae6fd;
       border-radius: 10px;
-      padding: 5px 13px;
+      padding: 6px 15px;
       box-shadow: 0 2px 6px rgba(12, 74, 110, 0.12);
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -222,11 +225,11 @@
     .btn-logout {
       background-color: rgba(255, 255, 255, 0.18);
       color: #ffffff;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: bold;
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 10px;
-      padding: 5px 12px;
+      padding: 6px 14px;
       transition: all 0.2s ease;
       white-space: nowrap;
     }
@@ -239,11 +242,11 @@
     .btn-sky {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
       color: #ffffff;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       border-radius: 9px;
       border: none;
-      padding: 6px 15px;
+      padding: 6px 16px;
       white-space: nowrap;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
     }
@@ -252,19 +255,37 @@
       color: #ffffff;
     }
 
-    /* ================= DASHBOARD โดดเด่น มีมิติ ================= */
+    /* ================= DASHBOARD (มุมมองคอมตัวใหญ่ชัด + ตัดคำอธิบายในการ์ด) ================= */
     .dashboard-panel {
       background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
       border: 1.5px solid #93c5fd;
       border-radius: 22px;
-      padding: 20px 22px;
+      padding: 20px 24px;
       box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
       width: 100%;
     }
 
+    .dashboard-heading {
+      font-size: 27px;
+      font-weight: bold;
+      color: #0c4a6e;
+      white-space: nowrap;
+    }
+
+    .dashboard-hint-badge {
+      background-color: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     .kpi-hero-card {
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       color: #ffffff;
       position: relative;
       overflow: hidden;
@@ -274,7 +295,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .kpi-hero-card::after {
@@ -293,83 +314,94 @@
       transform: translateY(-4px);
     }
 
-    /* การ์ด 1: งานทั้งหมด (น้ำเงิน-ฟ้าเข้ม) */
     .kpi-hero-card.card-total {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 55%, #0c4a6e 100%);
       box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28);
     }
 
-    /* การ์ด 2: ถึงกำหนดส่งงาน (ส้ม-อำพันโดดเด่น) */
     .kpi-hero-card.card-due {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
       box-shadow: 0 10px 22px rgba(217, 119, 6, 0.28);
     }
 
-    /* การ์ด 3: ยังไม่ถึงกำหนดส่งงาน (เขียวมรกตสดใส) */
     .kpi-hero-card.card-upcoming {
       background: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
       box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
     }
 
     .kpi-hero-label {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: bold;
-      color: rgba(255, 255, 255, 0.96);
+      color: #ffffff;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .kpi-hero-value {
-      font-size: 42px;
+      font-size: 48px;
       font-weight: bold;
-      line-height: 1.02;
+      line-height: 1.05;
       color: #ffffff;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-      margin: 4px 0;
+      margin-top: 6px;
+      white-space: nowrap;
     }
 
-    .kpi-hero-sub {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.2;
+    .kpi-hero-unit {
+      font-size: 24px;
+      font-weight: normal;
     }
 
     .kpi-hero-icon {
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 25px;
+      font-size: 27px;
       color: #ffffff;
       flex-shrink: 0;
       z-index: 1;
     }
 
-    /* กล่องสัดส่วนการส่งงานภาพรวม */
     .progress-hero-box {
       background: linear-gradient(135deg, #eff8ff 0%, #e0f2fe 100%);
       border: 1.5px solid #7dd3fc;
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 14px 20px;
       margin-top: 16px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .progress-title-text {
+      font-size: 23px;
+      font-weight: bold;
+      color: #0c4a6e;
+      white-space: nowrap;
+    }
+
+    .progress-count-text {
+      font-size: 20px;
+      color: #334155;
+      white-space: nowrap;
     }
 
     .progress-pct-badge {
       background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
       color: #ffffff;
-      font-size: 21px;
+      font-size: 23px;
       font-weight: bold;
-      padding: 2px 14px;
+      padding: 2px 16px;
       border-radius: 999px;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+      white-space: nowrap;
     }
 
     .progress {
-      height: 15px;
+      height: 16px;
       border-radius: 999px;
       background-color: #cbd5e1;
       padding: 2px;
@@ -382,19 +414,31 @@
       transition: width 0.4s ease;
     }
 
-    /* ================= CALENDAR ================= */
+    /* ================= CALENDAR (มุมมองคอมตัวใหญ่ชัด) ================= */
     .calendar-shell {
       background: #ffffff;
       border-radius: 20px;
-      padding: 18px 20px;
+      padding: 20px 24px;
       box-shadow: 0 8px 24px rgba(2, 132, 199, 0.09);
       border: 1px solid var(--sky-border);
       width: 100%;
       overflow: hidden;
     }
 
-    .fc {
+    .calendar-heading {
+      font-size: 27px;
+      font-weight: bold;
+      color: #0c4a6e;
+      white-space: nowrap;
+    }
+
+    .calendar-sub-note {
       font-size: 19px;
+      color: #475569;
+    }
+
+    .fc {
+      font-size: 21px;
       color: #0f172a;
       max-width: 100%;
     }
@@ -409,7 +453,7 @@
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 9px 14px;
     }
 
     .fc .fc-toolbar-chunk {
@@ -427,7 +471,7 @@
     }
 
     .fc .fc-toolbar-title {
-      font-size: 24px !important;
+      font-size: 27px !important;
       font-weight: bold;
       color: #0c4a6e;
       margin: 0 !important;
@@ -438,10 +482,10 @@
       background-color: #ffffff !important;
       color: #0369a1 !important;
       border: 1px solid #bae6fd !important;
-      font-size: 17px !important;
+      font-size: 19px !important;
       font-weight: bold !important;
       border-radius: 8px !important;
-      padding: 4px 12px !important;
+      padding: 5px 14px !important;
       box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08) !important;
       transition: all 0.15s ease !important;
       white-space: nowrap !important;
@@ -452,7 +496,7 @@
       border: none !important;
       box-shadow: none !important;
       color: #0c4a6e !important;
-      padding: 4px 12px !important;
+      padding: 5px 14px !important;
     }
 
     .fc .fc-button-primary:hover {
@@ -470,14 +514,14 @@
     .fc .fc-col-header-cell-cushion {
       color: #0369a1;
       font-weight: bold;
-      font-size: 18px;
-      padding: 6px 2px;
+      font-size: 20px;
+      padding: 7px 2px;
       text-decoration: none;
       white-space: nowrap;
     }
 
     .fc .fc-daygrid-day-number {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       color: #1e293b;
       padding: 5px 8px;
@@ -499,8 +543,8 @@
       border: none !important;
       border-left: 4px solid #38bdf8 !important;
       border-radius: 6px !important;
-      padding: 2px 7px !important;
-      font-size: 17px !important;
+      padding: 3px 8px !important;
+      font-size: 19px !important;
       font-weight: bold !important;
       margin-bottom: 2px;
     }
@@ -520,7 +564,7 @@
       z-index: 2000 !important;
     }
     .nav-tabs .nav-link {
-      font-size: 19px;
+      font-size: 21px;
       font-weight: bold;
       color: #334155;
       white-space: nowrap;
@@ -532,14 +576,14 @@
     .table th {
       background-color: #e0f2fe;
       color: #0c4a6e;
-      font-size: 19px;
+      font-size: 21px;
       font-weight: bold;
       text-align: center !important;
       vertical-align: middle !important;
       white-space: nowrap;
     }
     .table td {
-      font-size: 18px;
+      font-size: 20px;
       color: #0f172a;
       text-align: center;
       vertical-align: middle;
@@ -548,7 +592,7 @@
       text-align: left !important;
     }
     .form-control, .form-select {
-      font-size: 18px;
+      font-size: 20px;
       border-radius: 8px;
       color: #0f172a;
       border-color: #bae6fd;
@@ -560,7 +604,7 @@
     .badge-ontime {
       background-color: #15803d;
       color: #ffffff;
-      font-size: 16px;
+      font-size: 17px;
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
@@ -569,7 +613,7 @@
     .badge-late {
       background-color: #b91c1c;
       color: #ffffff;
-      font-size: 16px;
+      font-size: 17px;
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
@@ -578,7 +622,7 @@
     .badge-pending-task {
       background-color: #64748b;
       color: #ffffff;
-      font-size: 16px;
+      font-size: 17px;
       padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
@@ -612,97 +656,149 @@
       line-height: 1.25;
     }
 
-    /* Mobile Responsive Optimization */
+    /* ================= MOBILE RESPONSIVE (ไม่ล้นจอ ไม่ตัดบรรทัดใหม่มั่ว) ================= */
     @media (max-width: 767.98px) {
       body {
-        font-size: 18px;
+        font-size: 17px;
       }
       .app-header {
-        padding: 9px 0;
+        padding: 8px 0;
       }
-      .app-header-inner {
-        flex-direction: column;
-        align-items: stretch !important;
-        gap: 7px !important;
+      .app-header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
       }
       .app-title {
-        font-size: 21px;
+        font-size: 19px;
+      }
+      .user-pill {
+        font-size: 14px;
+        padding: 2px 8px;
+        max-width: 115px;
       }
       .header-actions {
         display: grid !important;
         grid-template-columns: repeat(4, 1fr);
         gap: 5px !important;
         width: 100%;
+        margin-top: 6px;
       }
       .btn-app-light, .btn-logout {
-        font-size: 15px;
-        padding: 5px 4px;
+        font-size: 14px;
+        padding: 5px 3px;
         border-radius: 8px;
         text-align: center;
         justify-content: center;
       }
+      .btn-app-light i, .btn-logout i {
+        display: none;
+      }
+
       .dashboard-panel {
-        padding: 13px;
+        padding: 12px;
         border-radius: 16px;
       }
+      .dashboard-header-row {
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+        margin-bottom: 10px !important;
+      }
+      .dashboard-heading {
+        font-size: 18px;
+      }
+      .dashboard-hint-badge {
+        font-size: 13px;
+        padding: 3px 8px;
+      }
+
       .kpi-hero-card {
-        padding: 12px 13px;
+        padding: 11px 12px;
         border-radius: 14px;
+        gap: 6px;
       }
       .kpi-hero-label {
-        font-size: 17px;
-      }
-      .kpi-hero-sub {
-        font-size: 14px;
+        font-size: 16px;
       }
       .kpi-hero-value {
-        font-size: 30px;
+        font-size: 27px;
+        margin-top: 2px;
+      }
+      .kpi-hero-unit {
+        font-size: 15px;
       }
       .kpi-hero-icon {
-        width: 40px;
-        height: 40px;
-        font-size: 17px;
-        border-radius: 11px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        border-radius: 10px;
+      }
+
+      .progress-hero-box {
+        padding: 10px 12px;
+        border-radius: 14px;
+        margin-top: 10px;
+      }
+      .progress-title-text {
+        font-size: 16px;
+      }
+      .progress-count-text {
+        font-size: 14px;
       }
       .progress-pct-badge {
-        font-size: 17px;
-        padding: 1px 10px;
+        font-size: 15px;
+        padding: 1px 9px;
       }
+      .progress {
+        height: 12px;
+      }
+
       .calendar-shell {
         padding: 10px;
         border-radius: 14px;
       }
+      .calendar-heading {
+        font-size: 18px;
+      }
+      .calendar-sub-note {
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .fc .fc-header-toolbar {
-        padding: 7px;
-        gap: 7px;
+        padding: 6px;
+        gap: 6px;
       }
       .fc .fc-toolbar-chunk {
         width: 100%;
         justify-content: space-between;
       }
       .fc .fc-toolbar-title {
-        font-size: 20px !important;
+        font-size: 19px !important;
       }
       .fc .fc-button-primary {
-        font-size: 15px !important;
-        padding: 4px 9px !important;
+        font-size: 14px !important;
+        padding: 4px 8px !important;
       }
       .fc .fc-button-group .fc-button-primary {
         flex: 1;
-        font-size: 15px !important;
-        padding: 4px 7px !important;
+        font-size: 14px !important;
+        padding: 4px 6px !important;
       }
       .fc .fc-col-header-cell-cushion {
-        font-size: 14px;
-        padding: 5px 0;
+        font-size: 13px;
+        padding: 4px 0;
         letter-spacing: -0.3px;
       }
       .fc .fc-daygrid-day-number {
-        font-size: 15px;
+        font-size: 14px;
         padding: 3px 4px;
       }
       .fc-event {
-        font-size: 14px !important;
+        font-size: 13px !important;
         padding: 2px 4px !important;
       }
       .nav-tabs {
@@ -710,8 +806,8 @@
         overflow-x: auto;
       }
       .nav-tabs .nav-link {
-        font-size: 17px;
-        padding: 7px 11px;
+        font-size: 16px;
+        padding: 6px 10px;
       }
     }
   </style>
@@ -759,14 +855,14 @@
   <div id="mainAppContainer" class="d-none">
     <!-- Header -->
     <header class="app-header mb-3 mb-md-4">
-      <div class="container-fluid px-3 px-lg-5 d-flex justify-content-between align-items-center gap-2 app-header-inner">
-        <div class="d-flex align-items-center justify-content-between gap-2 min-w-0">
+      <div class="container-fluid px-3 px-lg-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-md-2">
+        <div class="app-header-top d-flex align-items-center justify-content-between gap-2 min-w-0">
           <div class="d-flex align-items-center gap-2 min-w-0">
             <i class="fa-solid fa-calendar-check fs-4 flex-shrink-0"></i>
             <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
           </div>
-          <span class="user-pill d-inline-flex align-items-center gap-1" id="currentUserBadge">
-            <i class="fa-solid fa-circle-user"></i><span id="currentUserNameText">-</span>
+          <span class="user-pill d-inline-flex align-items-center gap-1 flex-shrink-0" id="currentUserBadge">
+            <i class="fa-solid fa-circle-user"></i><span id="currentUserNameText" class="text-truncate">-</span>
           </span>
         </div>
 
@@ -791,12 +887,12 @@
     <main class="container-fluid px-3 px-lg-5 pb-5">
       <!-- แดชบอร์ดโดดเด่น -->
       <section class="dashboard-panel mb-3 mb-md-4">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div class="fw-bold fs-4" style="color: #0c4a6e;">
-            <i class="fa-solid fa-chart-pie me-2 text-primary"></i>แดชบอร์ดสรุปภาพรวมกำหนดส่งงาน
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3 dashboard-header-row">
+          <div class="dashboard-heading">
+            <i class="fa-solid fa-chart-pie me-2 text-primary"></i>แดชบอร์ดกำหนดส่งงาน
           </div>
-          <span class="badge rounded-pill px-3 py-2 fs-6" style="background-color: #dbeafe; color: #1e40af; border: 1px solid #93c5fd;">
-            <i class="fa-solid fa-hand-pointer me-1"></i>คลิกการ์ดเพื่อดูรายการงาน
+          <span class="dashboard-hint-badge">
+            <i class="fa-solid fa-hand-pointer me-1"></i>คลิกการ์ดเพื่อดูรายการ
           </span>
         </div>
 
@@ -805,8 +901,7 @@
             <div class="kpi-hero-card card-total" onclick="openTaskListFilterModal('ALL')">
               <div class="min-w-0">
                 <div class="kpi-hero-label">จำนวนงานทั้งหมด</div>
-                <div class="kpi-hero-value" id="kpiTotalTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
-                <div class="kpi-hero-sub">รายการงานที่กำหนดส่งทั้งหมด</div>
+                <div class="kpi-hero-value" id="kpiTotalTasks">0 <span class="kpi-hero-unit">งาน</span></div>
               </div>
               <div class="kpi-hero-icon"><i class="fa-solid fa-layer-group"></i></div>
             </div>
@@ -816,8 +911,7 @@
             <div class="kpi-hero-card card-due" onclick="openTaskListFilterModal('DUE')">
               <div class="min-w-0">
                 <div class="kpi-hero-label">ถึงกำหนดส่งงาน</div>
-                <div class="kpi-hero-value" id="kpiDueTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
-                <div class="kpi-hero-sub">ครบกำหนดหรือเลยกำหนดแล้ว</div>
+                <div class="kpi-hero-value" id="kpiDueTasks">0 <span class="kpi-hero-unit">งาน</span></div>
               </div>
               <div class="kpi-hero-icon"><i class="fa-solid fa-bell"></i></div>
             </div>
@@ -827,8 +921,7 @@
             <div class="kpi-hero-card card-upcoming" onclick="openTaskListFilterModal('UPCOMING')">
               <div class="min-w-0">
                 <div class="kpi-hero-label">ยังไม่ถึงกำหนดส่ง</div>
-                <div class="kpi-hero-value" id="kpiUpcomingTasks">0 <span class="fs-5 fw-normal">งาน</span></div>
-                <div class="kpi-hero-sub">กำหนดส่งในวันถัดไป</div>
+                <div class="kpi-hero-value" id="kpiUpcomingTasks">0 <span class="kpi-hero-unit">งาน</span></div>
               </div>
               <div class="kpi-hero-icon"><i class="fa-solid fa-hourglass-half"></i></div>
             </div>
@@ -838,11 +931,11 @@
         <!-- แถบสัดส่วนการส่งงานภาพรวม -->
         <div class="progress-hero-box">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-            <div>
-              <span class="fw-bold fs-5" style="color: #0c4a6e;">
-                <i class="fa-solid fa-check-to-slot me-1 text-primary"></i>ความคืบหน้าการส่งงานภาพรวมทั้งหมด
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <span class="progress-title-text">
+                <i class="fa-solid fa-check-to-slot me-1 text-primary"></i>ความคืบหน้าการส่งงานรวม
               </span>
-              <span class="text-secondary fs-6 ms-2" id="overallSubCountText">(0/0 รายการ)</span>
+              <span class="progress-count-text" id="overallSubCountText">(0/0 รายการ)</span>
             </div>
             <span class="progress-pct-badge" id="overallSubPctBadge">0%</span>
           </div>
@@ -854,12 +947,12 @@
 
       <!-- ปฏิทินเต็มหน้า -->
       <div class="calendar-shell">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-1">
-          <div class="fw-bold fs-4" style="color: #0c4a6e;">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-2">
+          <div class="calendar-heading">
             <i class="fa-regular fa-calendar-days me-2 text-info"></i>ปฏิทินกำหนดส่งงาน
           </div>
-          <div class="text-secondary fs-6">
-            คลิกวันที่เพื่อดูรายการงาน หรือคลิกชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
+          <div class="calendar-sub-note">
+            คลิกวันที่หรือชื่องานเพื่อดูรายละเอียดและเช็กการส่งงาน
           </div>
         </div>
         <div id="calendar"></div>
@@ -872,7 +965,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-4">
@@ -890,7 +983,7 @@
               <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น ส่งเอกสารฉบับจริง หรือแนบไฟล์"></textarea>
             </div>
             <div class="text-end mt-4">
-              <button type="button" class="btn btn-secondary fs-6" data-bs-dismiss="modal">ยกเลิก</button>
+              <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
               <button type="submit" class="btn btn-sky">บันทึกกำหนดส่งงาน</button>
             </div>
           </form>
@@ -904,7 +997,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขกำหนดส่งงาน</h5>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขกำหนดส่งงาน</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-4">
@@ -922,7 +1015,7 @@
               <textarea class="form-control" id="editTaskDesc" rows="2"></textarea>
             </div>
             <div class="text-end mt-4">
-              <button type="button" class="btn btn-secondary fs-6" data-bs-dismiss="modal">ยกเลิก</button>
+              <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
               <button type="submit" class="btn btn-sky">บันทึกการแก้ไข</button>
             </div>
           </form>
@@ -936,7 +1029,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-5" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
+          <h5 class="modal-title fw-bold fs-4" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4" id="dayModalBody"></div>
@@ -951,21 +1044,21 @@
         <div class="modal-header modal-header-sky">
           <div>
             <span class="badge bg-light text-dark fs-6 mb-1" id="detailDueDateBadge">กำหนดส่ง: -</span>
-            <h4 class="modal-title fw-bold fs-4 mb-0" id="detailTaskTitle">-</h4>
+            <h4 class="modal-title fw-bold fs-3 mb-0" id="detailTaskTitle">-</h4>
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 bg-light p-3 rounded-3 mb-3">
-            <div class="text-dark fs-6 fs-md-5" id="detailTaskDesc">-</div>
+            <div class="text-dark fs-5" id="detailTaskDesc">-</div>
             <div class="d-flex flex-wrap gap-2">
-              <button class="btn btn-outline-primary btn-sm fs-6 fw-bold" onclick="openEditTaskModal()">
+              <button class="btn btn-outline-primary btn-sm fs-5 fw-bold" onclick="openEditTaskModal()">
                 <i class="fa-solid fa-pen me-1"></i> แก้ไข
               </button>
-              <button class="btn btn-outline-danger btn-sm fs-6 fw-bold" onclick="confirmDeleteTask()">
+              <button class="btn btn-outline-danger btn-sm fs-5 fw-bold" onclick="confirmDeleteTask()">
                 <i class="fa-solid fa-trash me-1"></i> ลบ
               </button>
-              <button class="btn btn-sky btn-sm fs-6" onclick="openCheckModal()">
+              <button class="btn btn-sky btn-sm fs-5" onclick="openCheckModal()">
                 <i class="fa-solid fa-list-check me-1"></i> เช็กการส่งงาน
               </button>
             </div>
@@ -975,26 +1068,26 @@
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
                 <div class="text-secondary fs-6">ครูทั้งหมด</div>
-                <div class="fw-bold fs-4 text-dark" id="taskStatTotal">0</div>
+                <div class="fw-bold fs-3 text-dark" id="taskStatTotal">0</div>
               </div>
             </div>
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
                 <div class="text-secondary fs-6">ส่งงานแล้ว</div>
-                <div class="fw-bold fs-4 text-success" id="taskStatSub">0</div>
+                <div class="fw-bold fs-3 text-success" id="taskStatSub">0</div>
               </div>
             </div>
             <div class="col-4">
               <div class="p-2 rounded border bg-white">
                 <div class="text-secondary fs-6">ยังไม่ส่งงาน</div>
-                <div class="fw-bold fs-4 text-danger" id="taskStatPen">0</div>
+                <div class="fw-bold fs-3 text-danger" id="taskStatPen">0</div>
               </div>
             </div>
           </div>
 
           <div class="row align-items-center mb-3 g-2">
             <div class="col-auto">
-              <label class="fw-bold fs-6 fs-md-5"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
+              <label class="fw-bold fs-5"><i class="fa-solid fa-filter me-1"></i>กลุ่มสาระการเรียนรู้:</label>
             </div>
             <div class="col-12 col-md-5">
               <select class="form-select" id="deptFilter" onchange="renderTaskTables()">
@@ -1060,7 +1153,7 @@
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงานของครูทั้งหมด</h5>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงานของครูทั้งหมด</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
@@ -1104,7 +1197,7 @@
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-5"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
@@ -1126,7 +1219,7 @@
           <div class="teacher-summary-box mb-3" id="indSummaryBox">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
               <div>
-                <div class="fw-bold fs-4" style="color: #0c4a6e;" id="indTeacherName">-</div>
+                <div class="fw-bold fs-3" style="color: #0c4a6e;" id="indTeacherName">-</div>
                 <div class="text-secondary fs-6" id="indTeacherDept">กลุ่มสาระฯ: -</div>
               </div>
               <div id="indCompletionBadge"></div>
@@ -1136,19 +1229,19 @@
               <div class="col-4">
                 <div class="p-2 rounded border bg-white">
                   <div class="text-secondary fs-6">งานทั้งหมด</div>
-                  <div class="fw-bold fs-4 text-dark" id="indStatTotal">0 <span class="fs-6 fw-normal">รายการ</span></div>
+                  <div class="fw-bold fs-3 text-dark" id="indStatTotal">0 <span class="fs-6 fw-normal">รายการ</span></div>
                 </div>
               </div>
               <div class="col-4">
                 <div class="p-2 rounded border bg-white">
                   <div class="text-secondary fs-6">ส่งแล้ว</div>
-                  <div class="fw-bold fs-4 text-success" id="indStatSub">0 <span class="fs-6 fw-normal">รายการ</span></div>
+                  <div class="fw-bold fs-3 text-success" id="indStatSub">0 <span class="fs-6 fw-normal">รายการ</span></div>
                 </div>
               </div>
               <div class="col-4">
                 <div class="p-2 rounded border bg-white">
                   <div class="text-secondary fs-6">ยังไม่ส่ง</div>
-                  <div class="fw-bold fs-4 text-danger" id="indStatPen">0 <span class="fs-6 fw-normal">รายการ</span></div>
+                  <div class="fw-bold fs-3 text-danger" id="indStatPen">0 <span class="fs-6 fw-normal">รายการ</span></div>
                 </div>
               </div>
             </div>
@@ -1211,7 +1304,7 @@
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbxGeryxMhGYgfwRuNQNxZsPYLVw6aQlvM2DOv1QFbugVOdlQZuEQsZA2UwijGZkH3pn/exec';
     const AUTH_STORAGE_KEY = 'ps_teacher_task_auth_user';
-    const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000; // 15 นาที
+    const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
 
     let currentUser = null;
     let inactivityTimer = null;
@@ -1240,7 +1333,6 @@
       setupInactivityWatchers();
     });
 
-    /* ================= ระบบ AUTH & SESSION ================= */
     function checkExistingAuth() {
       try {
         const saved = sessionStorage.getItem(AUTH_STORAGE_KEY);
@@ -1361,7 +1453,6 @@
       }, INACTIVITY_TIMEOUT_MS);
     }
 
-    /* ================= CALENDAR & DATA ================= */
     function initCalendar() {
       const calendarEl = document.getElementById('calendar');
       calendar = new FullCalendar.Calendar(calendarEl, {
@@ -1456,9 +1547,9 @@
       const dueTasks = allTasks.filter(t => t.DueDate && t.DueDate <= todayStr).length;
       const upcomingTasks = allTasks.filter(t => t.DueDate && t.DueDate > todayStr).length;
 
-      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="fs-5 fw-normal">งาน</span>`;
-      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="fs-5 fw-normal">งาน</span>`;
-      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="fs-5 fw-normal">งาน</span>`;
+      document.getElementById('kpiTotalTasks').innerHTML = `${totalTasks} <span class="kpi-hero-unit">งาน</span>`;
+      document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="kpi-hero-unit">งาน</span>`;
+      document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="kpi-hero-unit">งาน</span>`;
 
       const validTaskIds = new Set(allTasks.map(t => String(t.TaskID)));
       const validTeacherIds = new Set(allTeachers.map(t => String(t.TeacherID)));
@@ -1541,7 +1632,6 @@
       if (prevIndDept) indDeptSelect.value = prevIndDept;
     }
 
-    // แก้ไขกำหนดส่งงาน
     function openEditTaskModal() {
       if (!selectedTaskId) return;
       const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
@@ -1626,7 +1716,6 @@
       }
     });
 
-    // ลบกำหนดส่งงาน
     async function confirmDeleteTask() {
       if (!selectedTaskId) return;
       const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
