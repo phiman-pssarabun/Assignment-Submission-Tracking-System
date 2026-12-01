@@ -83,39 +83,64 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 14px;
+      padding: 24px 16px;
       background: radial-gradient(circle at top left, #bae6fd 0%, #e0f2fe 45%, #f0f9ff 100%);
     }
 
     .login-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 500px;
       background: #ffffff;
       border-radius: 24px;
-      border: 1px solid #bae6fd;
-      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.16);
+      border: 1.5px solid #93c5fd;
+      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.18);
       overflow: hidden;
     }
 
     .login-banner {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
-      padding: 28px 24px 24px;
+      padding: 30px 24px 24px;
       text-align: center;
     }
 
     .login-icon-badge {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 12px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 36px;
       box-shadow: 0 8px 20px rgba(12, 74, 110, 0.25);
+    }
+
+    .login-title {
+      font-size: 30px;
+      font-weight: bold;
+      margin: 0 0 6px;
+      line-height: 1.2;
+    }
+
+    .login-subtitle {
+      font-size: 20px;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .login-form-body {
+      padding: 24px;
+    }
+
+    .login-label {
+      display: block;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 6px;
     }
 
     .login-input-group {
@@ -124,18 +149,19 @@
 
     .login-input-group i.input-icon {
       position: absolute;
-      left: 14px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
       color: #0284c7;
-      font-size: 18px;
+      font-size: 20px;
       z-index: 4;
     }
 
     .login-input-group .form-control {
-      padding-left: 42px;
-      height: 50px;
-      font-size: 21px;
+      padding-left: 46px;
+      padding-right: 46px;
+      height: 54px;
+      font-size: 22px;
       border-radius: 12px;
       background-color: #f8fcff;
     }
@@ -148,25 +174,26 @@
       background: transparent;
       border: none;
       color: #64748b;
+      font-size: 20px;
       z-index: 4;
-      padding: 4px;
+      padding: 6px;
     }
 
     .btn-login-submit {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: bold;
       border: none;
       border-radius: 12px;
-      padding: 10px 18px;
+      padding: 12px 20px;
       width: 100%;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.3);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.32);
       transition: all 0.2s ease;
     }
     .btn-login-submit:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.38);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.4);
       color: #ffffff;
     }
 
@@ -620,6 +647,23 @@
       border-radius: 12px;
       padding: 12px 14px;
     }
+    .dept-checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .dept-checklist-item {
+      padding: 6px 8px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background-color: #f8fcff;
+    }
     .person-picker-list {
       max-height: 220px;
       overflow-y: auto;
@@ -827,22 +871,60 @@
 
     /* ================= MOBILE APP STYLE (<= 767.98px) ================= */
     @media (max-width: 767.98px) {
+      #loginScreen {
+        padding: 14px 12px;
+        align-items: center;
+      }
+      .login-card {
+        border-radius: 22px;
+        max-width: 100%;
+      }
+      .login-banner {
+        padding: 24px 18px 20px;
+      }
+      .login-icon-badge {
+        width: 70px;
+        height: 70px;
+        font-size: 32px;
+        border-radius: 20px;
+      }
+      .login-title {
+        font-size: 27px;
+      }
+      .login-subtitle {
+        font-size: 19px;
+      }
+      .login-form-body {
+        padding: 20px 18px 24px;
+      }
+      .login-label {
+        font-size: 21px;
+      }
+      .login-input-group .form-control {
+        height: 52px;
+        font-size: 21px;
+      }
+      .btn-login-submit {
+        font-size: 23px;
+        padding: 11px 16px;
+      }
+
       body {
-        font-size: 18px;
-        padding-bottom: 78px;
+        font-size: 17px;
+        padding-bottom: 76px;
         background: linear-gradient(180deg, #e0f2fe 0%, #f4faff 45%, #eaf4ff 100%);
       }
       .app-header {
-        padding: 9px 0;
-        border-bottom-left-radius: 18px;
-        border-bottom-right-radius: 18px;
+        padding: 8px 0;
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
         box-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
       }
       .app-header-inner {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: 6px;
       }
       .app-header-top {
         flex: 1 1 auto;
@@ -850,7 +932,7 @@
         justify-content: flex-start;
       }
       .app-title {
-        font-size: 18px;
+        font-size: 17px;
       }
       .user-pill {
         display: none !important;
@@ -858,15 +940,15 @@
       .header-actions {
         display: flex !important;
         align-items: center;
-        gap: 6px !important;
+        gap: 4px !important;
       }
       .header-actions .btn-app-light {
         display: none !important;
       }
       .btn-logout {
-        font-size: 15px;
+        font-size: 14px;
         font-weight: bold;
-        padding: 5px 10px;
+        padding: 4px 9px;
         border-radius: 999px;
         background-color: rgba(255, 255, 255, 0.22);
         border: 1px solid rgba(255, 255, 255, 0.45);
@@ -877,7 +959,7 @@
         bottom: 0;
         left: 0;
         right: 0;
-        height: 64px;
+        height: 62px;
         background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(10px);
         border-top: 1px solid #bae6fd;
@@ -898,13 +980,13 @@
         gap: 2px;
         border-radius: 12px;
         padding: 4px 2px;
-        font-size: 15px;
+        font-size: 14px;
         font-weight: bold;
         line-height: 1.1;
         transition: all 0.15s ease;
       }
       .mobile-nav-btn i {
-        font-size: 18px;
+        font-size: 17px;
       }
       .mobile-nav-btn.active {
         color: #0284c7;
@@ -926,110 +1008,115 @@
         border-radius: 0;
       }
 
+      .dept-checklist-grid {
+        grid-template-columns: 1fr;
+      }
+
       .dashboard-panel {
-        padding: 13px;
-        border-radius: 18px;
+        padding: 11px;
+        border-radius: 16px;
       }
       .dashboard-header-row {
         flex-wrap: nowrap !important;
         justify-content: space-between !important;
         gap: 6px !important;
-        margin-bottom: 10px !important;
+        margin-bottom: 8px !important;
       }
       .dashboard-heading {
-        font-size: 19px;
+        font-size: 18px;
       }
       .dashboard-hint-badge {
-        font-size: 13px;
-        padding: 3px 8px;
+        font-size: 12px;
+        padding: 2px 7px;
       }
 
       .kpi-hero-card {
-        padding: 12px 13px;
-        border-radius: 16px;
-        gap: 6px;
+        padding: 10px 11px;
+        border-radius: 14px;
+        gap: 4px;
       }
       .kpi-hero-label {
-        font-size: 17px;
+        font-size: 16px;
       }
       .kpi-hero-value {
-        font-size: 29px;
-        margin-top: 2px;
+        font-size: 26px;
+        margin-top: 1px;
       }
       .kpi-hero-unit {
-        font-size: 16px;
+        font-size: 15px;
       }
       .kpi-hero-icon {
-        width: 38px;
-        height: 38px;
-        font-size: 16px;
-        border-radius: 12px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        border-radius: 10px;
       }
 
       .progress-hero-box {
-        padding: 10px 13px;
-        border-radius: 16px;
-        margin-top: 10px;
+        padding: 9px 11px;
+        border-radius: 14px;
+        margin-top: 9px;
       }
       .progress-title-text {
-        font-size: 17px;
+        font-size: 16px;
       }
       .progress-count-pill {
-        font-size: 15px;
-        padding: 1px 8px;
+        font-size: 14px;
+        padding: 1px 7px;
       }
       .progress-pct-badge {
-        font-size: 16px;
-        padding: 1px 10px;
+        font-size: 15px;
+        padding: 1px 9px;
       }
       .progress {
-        height: 12px;
+        height: 11px;
       }
 
       .calendar-shell {
-        padding: 12px;
-        border-radius: 18px;
+        padding: 10px 8px;
+        border-radius: 16px;
       }
       .calendar-heading {
-        font-size: 19px;
+        font-size: 18px;
       }
       .calendar-sub-note {
-        font-size: 15px;
+        font-size: 14px;
         white-space: normal;
       }
       .fc .fc-header-toolbar {
-        padding: 6px;
-        gap: 6px;
-        border-radius: 12px;
+        padding: 5px;
+        gap: 5px;
+        border-radius: 10px;
       }
       .fc .fc-toolbar-chunk {
         width: 100%;
         justify-content: space-between;
       }
       .fc .fc-toolbar-title {
-        font-size: 20px !important;
+        font-size: 18px !important;
       }
       .fc .fc-button-primary {
-        font-size: 15px !important;
-        padding: 4px 9px !important;
+        font-size: 14px !important;
+        padding: 3px 7px !important;
       }
       .fc .fc-button-group .fc-button-primary {
         flex: 1;
-        font-size: 15px !important;
-        padding: 4px 6px !important;
+        font-size: 14px !important;
+        padding: 3px 5px !important;
       }
       .fc .fc-col-header-cell-cushion {
-        font-size: 14px;
-        padding: 4px 0;
-        letter-spacing: -0.3px;
+        font-size: 13px;
+        padding: 3px 0;
+        letter-spacing: -0.4px;
       }
       .fc .fc-daygrid-day-number {
-        font-size: 15px;
-        padding: 3px 4px;
+        font-size: 14px;
+        padding: 2px 3px;
       }
       .fc-event {
-        font-size: 14px !important;
-        padding: 2px 4px !important;
+        font-size: 13px !important;
+        padding: 1px 3px !important;
+        border-left-width: 3px !important;
       }
 
       .segmented-tabs {
@@ -1038,13 +1125,13 @@
         border-radius: 12px;
       }
       .segmented-tabs .nav-link {
-        font-size: 17px;
-        padding: 7px 6px;
+        font-size: 16px;
+        padding: 6px 5px;
         gap: 4px;
       }
       .tab-count-pill {
-        font-size: 15px;
-        padding: 1px 7px;
+        font-size: 14px;
+        padding: 1px 6px;
       }
 
       .nav-tabs:not(.segmented-tabs) {
@@ -1052,8 +1139,8 @@
         overflow-x: auto;
       }
       .nav-tabs:not(.segmented-tabs) .nav-link {
-        font-size: 17px;
-        padding: 6px 10px;
+        font-size: 16px;
+        padding: 6px 9px;
       }
     }
   </style>
@@ -1067,24 +1154,24 @@
         <div class="login-icon-badge">
           <i class="fa-solid fa-calendar-check"></i>
         </div>
-        <h2 class="fw-bold fs-3 mb-1">ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</h2>
-        <p class="mb-0 fs-6 opacity-75">กรุณาเข้าสู่ระบบเพื่อจัดการและตรวจสอบกำหนดส่งงาน</p>
+        <h2 class="login-title">ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</h2>
+        <p class="login-subtitle">กรุณาเข้าสู่ระบบเพื่อจัดการและตรวจสอบกำหนดส่งงาน</p>
       </div>
-      <div class="p-4">
+      <div class="login-form-body">
         <form id="formLogin">
           <div class="mb-3">
-            <label class="form-label fw-bold text-dark">ชื่อผู้ใช้งาน</label>
+            <label class="login-label">ชื่อผู้ใช้งาน</label>
             <div class="login-input-group">
               <i class="fa-solid fa-user input-icon"></i>
               <input type="text" class="form-control" id="loginUsername" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน">
             </div>
           </div>
           <div class="mb-4">
-            <label class="form-label fw-bold text-dark">รหัสผ่าน</label>
+            <label class="login-label">รหัสผ่าน</label>
             <div class="login-input-group">
               <i class="fa-solid fa-lock input-icon"></i>
-              <input type="password" class="form-control pe-5" id="loginPassword" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
-              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()" tabindex="-1">
+              <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()" tabindex="-1" aria-label="แสดงหรือซ่อนรหัสผ่าน">
                 <i class="fa-regular fa-eye" id="togglePassIcon"></i>
               </button>
             </div>
@@ -1100,8 +1187,8 @@
   <!-- ================= หน้าหลักระบบ (APP SCREEN) ================= -->
   <div id="mainAppContainer" class="d-none">
     <!-- Header -->
-    <header class="app-header mb-3 mb-md-4">
-      <div class="container-fluid px-3 px-lg-5 app-header-inner">
+    <header class="app-header mb-2 mb-md-4">
+      <div class="container-fluid px-2 px-md-3 px-lg-5 app-header-inner">
         <div class="app-header-top">
           <div class="d-flex align-items-center gap-2 min-w-0">
             <i class="fa-solid fa-calendar-check fs-4 flex-shrink-0"></i>
@@ -1130,10 +1217,10 @@
     </header>
 
     <!-- Main Workspace -->
-    <main class="container-fluid px-3 px-lg-5 pb-4" id="homeWorkspace">
+    <main class="container-fluid px-2 px-md-3 px-lg-5 pb-4" id="homeWorkspace">
       <!-- แดชบอร์ดโดดเด่น -->
-      <section class="dashboard-panel mb-3 mb-md-4" id="dashboardSection">
-        <div class="d-flex justify-content-between align-items-center gap-2 mb-3 dashboard-header-row">
+      <section class="dashboard-panel mb-2 mb-md-4" id="dashboardSection">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-2 mb-md-3 dashboard-header-row">
           <div class="dashboard-heading">
             <i class="fa-solid fa-chart-pie me-2 text-primary"></i>แดชบอร์ดกำหนดส่งงาน
           </div>
@@ -1193,7 +1280,7 @@
 
       <!-- ปฏิทินเต็มหน้า -->
       <div class="calendar-shell" id="calendarSection">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 mb-md-3 pb-2 border-bottom gap-2">
           <div class="calendar-heading">
             <i class="fa-regular fa-calendar-days me-2 text-info"></i>ปฏิทินกำหนดส่งงาน
           </div>
@@ -1250,19 +1337,29 @@
                 <label class="form-label fw-bold">ผู้รับผิดชอบส่งงาน *</label>
                 <select class="form-select" id="taskTargetType" onchange="onTargetTypeChange('add')">
                   <option value="ALL">ครูทั้งหมดในโรงเรียน</option>
-                  <option value="DEPARTMENT">เฉพาะกลุ่มสาระการเรียนรู้</option>
+                  <option value="DEPARTMENT">เฉพาะกลุ่มสาระการเรียนรู้ (ติ๊กเลือกได้หลายกลุ่ม)</option>
                   <option value="INDIVIDUAL">เฉพาะบุคคล (เลือกรายชื่อครู)</option>
                 </select>
               </div>
             </div>
 
+            <!-- ติ๊กเลือกกลุ่มสาระฯ ตอนเพิ่มงาน -->
             <div class="target-selector-box mb-3 d-none" id="addTargetDepartmentBox">
-              <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">
-                <i class="fa-solid fa-users-rectangle me-1 text-primary"></i>เลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน *
-              </label>
-              <select class="form-select" id="addTaskTargetDept">
-                <option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>
-              </select>
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <label class="form-label fw-bold mb-0" style="color: #0c4a6e;">
+                  <i class="fa-solid fa-users-rectangle me-1 text-primary"></i>เลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน *
+                  <span class="text-primary ms-1" id="addSelectedDeptsCountText">(เลือกแล้ว 0 กลุ่ม)</span>
+                </label>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-primary fs-6 fw-bold" onclick="toggleAllTargetDepartments('add', true)">
+                    เลือกทั้งหมด
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary fs-6 fw-bold" onclick="toggleAllTargetDepartments('add', false)">
+                    ล้างที่เลือก
+                  </button>
+                </div>
+              </div>
+              <div class="dept-checklist-grid" id="addTaskTargetDeptList"></div>
             </div>
 
             <div class="target-selector-box mb-3 d-none" id="addTargetIndividualBox">
@@ -1332,19 +1429,29 @@
                 <label class="form-label fw-bold">ผู้รับผิดชอบส่งงาน *</label>
                 <select class="form-select" id="editTaskTargetType" onchange="onTargetTypeChange('edit')">
                   <option value="ALL">ครูทั้งหมดในโรงเรียน</option>
-                  <option value="DEPARTMENT">เฉพาะกลุ่มสาระการเรียนรู้</option>
+                  <option value="DEPARTMENT">เฉพาะกลุ่มสาระการเรียนรู้ (ติ๊กเลือกได้หลายกลุ่ม)</option>
                   <option value="INDIVIDUAL">เฉพาะบุคคล (เลือกรายชื่อครู)</option>
                 </select>
               </div>
             </div>
 
+            <!-- ติ๊กเลือกกลุ่มสาระฯ ตอนแก้ไขงาน -->
             <div class="target-selector-box mb-3 d-none" id="editTargetDepartmentBox">
-              <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">
-                <i class="fa-solid fa-users-rectangle me-1 text-primary"></i>เลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน *
-              </label>
-              <select class="form-select" id="editTaskTargetDept">
-                <option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>
-              </select>
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <label class="form-label fw-bold mb-0" style="color: #0c4a6e;">
+                  <i class="fa-solid fa-users-rectangle me-1 text-primary"></i>เลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน *
+                  <span class="text-primary ms-1" id="editSelectedDeptsCountText">(เลือกแล้ว 0 กลุ่ม)</span>
+                </label>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-primary fs-6 fw-bold" onclick="toggleAllTargetDepartments('edit', true)">
+                    เลือกทั้งหมด
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary fs-6 fw-bold" onclick="toggleAllTargetDepartments('edit', false)">
+                    ล้างที่เลือก
+                  </button>
+                </div>
+              </div>
+              <div class="dept-checklist-grid" id="editTaskTargetDeptList"></div>
             </div>
 
             <div class="target-selector-box mb-3 d-none" id="editTargetIndividualBox">
@@ -1684,11 +1791,14 @@
     let currentUser = null;
     let inactivityTimer = null;
     let allTeachers = [];
+    let allDepartments = [];
     let allTasks = [];
     let allSubmissions = [];
     let selectedTaskId = null;
     let calendar = null;
     let reopenDetailAfterEditModal = false;
+    let addSelectedTargetDepartments = new Set();
+    let editSelectedTargetDepartments = new Set();
     let addSelectedTargetTeacherIds = new Set();
     let editSelectedTargetTeacherIds = new Set();
 
@@ -1762,6 +1872,11 @@
     document.addEventListener('DOMContentLoaded', () => {
       checkExistingAuth();
       setupInactivityWatchers();
+      window.addEventListener('resize', () => {
+        if (calendar) {
+          setTimeout(() => calendar.updateSize(), 80);
+        }
+      });
     });
 
     function checkExistingAuth() {
@@ -1798,7 +1913,7 @@
       if (!calendar) {
         initCalendar();
       } else {
-        setTimeout(() => calendar.updateSize(), 40);
+        setTimeout(() => calendar.updateSize(), 60);
       }
       fetchData(false);
       resetInactivityTimer();
@@ -1890,6 +2005,8 @@
         initialView: 'dayGridMonth',
         locale: 'th',
         height: 'auto',
+        expandRows: false,
+        handleWindowResize: true,
         headerToolbar: {
           left: 'prev,today,next',
           center: 'title',
@@ -1910,6 +2027,7 @@
         }
       });
       calendar.render();
+      setTimeout(() => calendar.updateSize(), 80);
     }
 
     async function postToGas(payload) {
@@ -1955,6 +2073,9 @@
           populateDepartments();
           updateTaskDashboard();
           updateCalendarEvents();
+          if (calendar) {
+            setTimeout(() => calendar.updateSize(), 60);
+          }
 
           if (selectedTaskId) {
             const exists = allTasks.some(t => String(t.TaskID) === String(selectedTaskId));
@@ -2054,58 +2175,112 @@
     }
 
     function populateDepartments() {
-      const depts = [...new Set(allTeachers.map(t => t.Department).filter(Boolean))];
+      allDepartments = [...new Set(allTeachers.map(t => String(t.Department || '').trim()).filter(Boolean))];
       const mainSelect = document.getElementById('deptFilter');
       const modalSelect = document.getElementById('deptFilterCheck');
       const indDeptSelect = document.getElementById('indDeptSelect');
 
-      const addTargetDept = document.getElementById('addTaskTargetDept');
       const addPersonDept = document.getElementById('addTaskTargetPersonDeptFilter');
-      const editTargetDept = document.getElementById('editTaskTargetDept');
       const editPersonDept = document.getElementById('editTaskTargetPersonDeptFilter');
 
       const prevMain = mainSelect.value;
       const prevModal = modalSelect.value;
       const prevIndDept = indDeptSelect.value;
-      const prevAddDept = addTargetDept.value;
       const prevAddPersonDept = addPersonDept.value;
-      const prevEditDept = editTargetDept.value;
       const prevEditPersonDept = editPersonDept.value;
 
       mainSelect.innerHTML = '<option value="ALL">-- แสดงทุกกลุ่มสาระ --</option>';
       modalSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
       indDeptSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
-
-      addTargetDept.innerHTML = '<option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>';
       addPersonDept.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
-      editTargetDept.innerHTML = '<option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>';
       editPersonDept.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
 
-      depts.forEach(d => {
+      allDepartments.forEach(d => {
         const escaped = escapeHtml(d);
         mainSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
         modalSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
         indDeptSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
-        addTargetDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
         addPersonDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
-        editTargetDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
         editPersonDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
       });
 
       if (prevMain) mainSelect.value = prevMain;
       if (prevModal) modalSelect.value = prevModal;
       if (prevIndDept) indDeptSelect.value = prevIndDept;
-      if (prevAddDept) addTargetDept.value = prevAddDept;
       if (prevAddPersonDept) addPersonDept.value = prevAddPersonDept;
-      if (prevEditDept) editTargetDept.value = prevEditDept;
       if (prevEditPersonDept) editPersonDept.value = prevEditPersonDept;
 
+      renderTargetDeptChecklist('add');
+      renderTargetDeptChecklist('edit');
       renderTargetPersonPicker('add');
       renderTargetPersonPicker('edit');
     }
 
+    function getDeptSetByMode(mode) {
+      return mode === 'edit' ? editSelectedTargetDepartments : addSelectedTargetDepartments;
+    }
+
     function getTargetSetByMode(mode) {
       return mode === 'edit' ? editSelectedTargetTeacherIds : addSelectedTargetTeacherIds;
+    }
+
+    function renderTargetDeptChecklist(mode) {
+      const prefix = mode === 'edit' ? 'edit' : 'add';
+      const deptSet = getDeptSetByMode(mode);
+      const container = document.getElementById(`${prefix}TaskTargetDeptList`);
+      const countEl = document.getElementById(`${prefix}SelectedDeptsCountText`);
+      if (!container) return;
+
+      if (countEl) {
+        countEl.innerText = `(เลือกแล้ว ${deptSet.size} กลุ่ม)`;
+      }
+
+      if (allDepartments.length === 0) {
+        container.innerHTML = '<div class="text-center text-secondary py-2 fs-6">ไม่พบข้อมูลกลุ่มสาระการเรียนรู้</div>';
+        return;
+      }
+
+      container.innerHTML = allDepartments.map((deptName, idx) => {
+        const isChecked = deptSet.has(deptName) ? 'checked' : '';
+        const inputId = `${prefix}_dept_chk_${idx}`;
+        return `
+          <div class="dept-checklist-item">
+            <div class="form-check m-0">
+              <input class="form-check-input" type="checkbox" id="${inputId}" ${isChecked}
+                data-dept-name="${escapeHtml(deptName)}"
+                onchange="toggleTargetDepartmentSelection('${mode}', this.dataset.deptName, this.checked)">
+              <label class="form-check-label fw-bold ms-1" for="${inputId}">
+                ${escapeHtml(deptName)}
+              </label>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleTargetDepartmentSelection(mode, deptName, isChecked) {
+      const prefix = mode === 'edit' ? 'edit' : 'add';
+      const deptSet = getDeptSetByMode(mode);
+      const cleanName = String(deptName || '').trim();
+      if (!cleanName) return;
+
+      if (isChecked) {
+        deptSet.add(cleanName);
+      } else {
+        deptSet.delete(cleanName);
+      }
+      const countEl = document.getElementById(`${prefix}SelectedDeptsCountText`);
+      if (countEl) {
+        countEl.innerText = `(เลือกแล้ว ${deptSet.size} กลุ่ม)`;
+      }
+    }
+
+    function toggleAllTargetDepartments(mode, checkState) {
+      const deptSet = getDeptSetByMode(mode);
+      deptSet.clear();
+      if (checkState) {
+        allDepartments.forEach(d => deptSet.add(d));
+      }
+      renderTargetDeptChecklist(mode);
     }
 
     function openAddTaskModal(presetDate = '') {
@@ -2114,8 +2289,10 @@
         document.getElementById('taskDueDate').value = normalizeDateKey(presetDate);
       }
       document.getElementById('taskTargetType').value = 'ALL';
+      addSelectedTargetDepartments.clear();
       addSelectedTargetTeacherIds.clear();
       onTargetTypeChange('add');
+      renderTargetDeptChecklist('add');
       renderTargetPersonPicker('add');
       bootstrap.Modal.getOrCreateInstance(document.getElementById('addTaskModal')).show();
     }
@@ -2131,7 +2308,9 @@
       deptBox.classList.toggle('d-none', type !== 'DEPARTMENT');
       personBox.classList.toggle('d-none', type !== 'INDIVIDUAL');
 
-      if (type === 'INDIVIDUAL') {
+      if (type === 'DEPARTMENT') {
+        renderTargetDeptChecklist(mode);
+      } else if (type === 'INDIVIDUAL') {
         renderTargetPersonPicker(mode);
       }
     }
@@ -2223,8 +2402,9 @@
       const targetType = String(task.TargetType || 'ALL').toUpperCase();
       document.getElementById('editTaskTargetType').value = targetType;
 
+      editSelectedTargetDepartments.clear();
       const depts = parseTargetArray(task.TargetDepartments);
-      document.getElementById('editTaskTargetDept').value = depts.length > 0 ? depts[0] : '';
+      depts.forEach(d => editSelectedTargetDepartments.add(d));
 
       editSelectedTargetTeacherIds.clear();
       const ids = parseTargetArray(task.TargetTeacherIds);
@@ -2233,6 +2413,7 @@
       document.getElementById('editTaskTargetPersonDeptFilter').value = 'ALL';
       document.getElementById('editTaskTargetPersonSearch').value = '';
       onTargetTypeChange('edit');
+      renderTargetDeptChecklist('edit');
       renderTargetPersonPicker('edit');
 
       const detailModalEl = document.getElementById('taskDetailModal');
@@ -2270,11 +2451,11 @@
       const cleanDue = normalizeDateKey(document.getElementById('editTaskDueDate').value);
       const description = document.getElementById('editTaskDesc').value.trim();
       const targetType = document.getElementById('editTaskTargetType').value;
-      const targetDept = document.getElementById('editTaskTargetDept').value;
+      const targetDepartments = Array.from(editSelectedTargetDepartments);
       const targetTeacherIds = Array.from(editSelectedTargetTeacherIds);
 
-      if (targetType === 'DEPARTMENT' && !targetDept) {
-        Swal.fire('กรุณาเลือกกลุ่มสาระฯ', 'กรุณาเลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน', 'warning');
+      if (targetType === 'DEPARTMENT' && targetDepartments.length === 0) {
+        Swal.fire('กรุณาเลือกกลุ่มสาระฯ', 'กรุณาติ๊กเลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงานอย่างน้อย 1 กลุ่ม', 'warning');
         return;
       }
       if (targetType === 'INDIVIDUAL' && targetTeacherIds.length === 0) {
@@ -2289,7 +2470,7 @@
         dueDate: cleanDue,
         description: description,
         targetType: targetType,
-        targetDepartments: targetType === 'DEPARTMENT' ? [targetDept] : [],
+        targetDepartments: targetType === 'DEPARTMENT' ? targetDepartments : [],
         targetTeacherIds: targetType === 'INDIVIDUAL' ? targetTeacherIds : []
       };
 
@@ -2707,11 +2888,11 @@
       const cleanDue = normalizeDateKey(document.getElementById('taskDueDate').value);
       const description = document.getElementById('taskDesc').value.trim();
       const targetType = document.getElementById('taskTargetType').value;
-      const targetDept = document.getElementById('addTaskTargetDept').value;
+      const targetDepartments = Array.from(addSelectedTargetDepartments);
       const targetTeacherIds = Array.from(addSelectedTargetTeacherIds);
 
-      if (targetType === 'DEPARTMENT' && !targetDept) {
-        Swal.fire('กรุณาเลือกกลุ่มสาระฯ', 'กรุณาเลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน', 'warning');
+      if (targetType === 'DEPARTMENT' && targetDepartments.length === 0) {
+        Swal.fire('กรุณาเลือกกลุ่มสาระฯ', 'กรุณาติ๊กเลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงานอย่างน้อย 1 กลุ่ม', 'warning');
         return;
       }
       if (targetType === 'INDIVIDUAL' && targetTeacherIds.length === 0) {
@@ -2725,7 +2906,7 @@
         dueDate: cleanDue,
         description: description,
         targetType: targetType,
-        targetDepartments: targetType === 'DEPARTMENT' ? [targetDept] : [],
+        targetDepartments: targetType === 'DEPARTMENT' ? targetDepartments : [],
         targetTeacherIds: targetType === 'INDIVIDUAL' ? targetTeacherIds : []
       };
 
@@ -2736,6 +2917,7 @@
         if (result.status === 'success') {
           bootstrap.Modal.getInstance(document.getElementById('addTaskModal')).hide();
           document.getElementById('formAddTask').reset();
+          addSelectedTargetDepartments.clear();
           addSelectedTargetTeacherIds.clear();
           await fetchData(false);
           Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานลงในปฏิทินเรียบร้อยแล้ว', 'success');
