@@ -77,7 +77,7 @@
       margin: 0;
     }
 
-    /* ================= หน้าจอ LOGIN (โทนฟ้าเดียวกับระบบ ไม่มุมโค้ง) ================= */
+    /* ================= หน้าจอ LOGIN ================= */
     #loginScreen {
       min-height: 100dvh;
       width: 100%;
@@ -699,6 +699,33 @@
       padding: 24px 12px !important;
     }
 
+    .task-last-checked-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: bold;
+      line-height: 1.25;
+      max-width: 100%;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .task-last-checked-sub {
+      color: #0369a1;
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 2px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
     /* ================= EXPANDED MODALS ================= */
     .modal-expanded-screen .modal-dialog {
       max-width: 96vw;
@@ -976,7 +1003,7 @@
       display: none;
     }
 
-    /* ================= MOBILE APP STYLE (<= 991.98px หรือ .is-mobile-view) ================= */
+    /* ================= MOBILE APP STYLE ================= */
     @media (max-width: 991.98px) {
       #loginScreen {
         display: block !important;
@@ -1177,6 +1204,14 @@
         line-height: 1.25;
         padding: 2px 6px;
       }
+      .task-last-checked-detail {
+        font-size: 11px;
+        padding: 2px 7px;
+        margin-top: 4px;
+      }
+      .task-last-checked-sub {
+        font-size: 11px;
+      }
       .filter-toolbar-box {
         padding: 7px 9px;
       }
@@ -1332,7 +1367,6 @@
       }
     }
 
-    /* บังคับโหมดมือถือเมื่อติดคลาส .is-mobile-view บนบราวเซอร์มือถือ */
     body.is-mobile-view #loginScreen {
       display: block !important;
       position: relative !important;
@@ -1964,6 +1998,9 @@
               <span class="badge bg-info text-dark fs-6" id="detailTargetBadge">กลุ่มผู้ส่ง: ครูทั้งหมด</span>
             </div>
             <h4 class="modal-title fw-bold fs-3 mb-0" id="detailTaskTitle">-</h4>
+            <div class="task-last-checked-detail" id="detailLastCheckedText">
+              <i class="fa-solid fa-clock-rotate-left"></i><span>เช็กส่งงานล่าสุด: -</span>
+            </div>
           </div>
           <button type="button" class="btn-close-modal-pill" data-bs-dismiss="modal" aria-label="ปิดหน้าต่างรายละเอียดงาน">
             <i class="fa-solid fa-xmark"></i><span>ปิด</span>
@@ -2231,7 +2268,7 @@
     </div>
   </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbxGeryxMhGYgfwRuNQNxZsPYLVw6aQlvM2DOv1QFbugVOdlQZuEQsZA2UwijGZkH3pn/exec';
     const AUTH_STORAGE_KEY = 'ps_teacher_task_auth_user';
@@ -2243,6 +2280,7 @@
     let allDepartments = [];
     let allTasks = [];
     let allSubmissions = [];
+    let lastCheckedByTask = {};
     let selectedTaskId = null;
     let calendar = null;
     let reopenDetailAfterEditModal = false;
@@ -2288,6 +2326,95 @@
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const dd = String(d.getDate()).padStart(2, '0');
       return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseDateTimeObj(val) {
+      if (!val) return null;
+      if (val instanceof Date) return isNaN(val.getTime()) ? null : val;
+      const str = String(val).trim();
+      if (!str) return null;
+      const normalized = str.indexOf('T') === -1 && /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(str)
+        ? str.replace(' ', 'T') + '+07:00'
+        : str;
+      const d = new Date(normalized);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function formatThaiDateTime(val) {
+      const d = parseDateTimeObj(val);
+      if (!d) return val ? String(val) : '';
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const day = d.getDate();
+      const monthName = months[d.getMonth()];
+      const yearBE = d.getFullYear() + 543;
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${day} ${monthName} ${yearBE} เวลา ${hh}:${mm} น.`;
+    }
+
+    function getTaskLastCheckedText(taskId) {
+      const info = lastCheckedByTask[String(taskId)];
+      if (!info || !info.checkedAt) {
+        return 'เช็กส่งงานล่าสุด: ยังไม่มีการบันทึกการเช็ก';
+      }
+      const dtText = formatThaiDateTime(info.checkedAt);
+      return info.checkedBy
+        ? `เช็กส่งงานล่าสุด: ${dtText} (${info.checkedBy})`
+        : `เช็กส่งงานล่าสุด: ${dtText}`;
+    }
+
+    function refreshTaskLastCheckedMap(serverMap = null) {
+      const map = {};
+      allSubmissions.forEach(sub => {
+        const tId = String(sub.TaskID || '');
+        if (!tId) return;
+        const rawTime = sub.UpdatedAt || sub.LastCheckedAt || sub.Timestamp || '';
+        const dtObj = parseDateTimeObj(rawTime);
+        const timeMs = dtObj ? dtObj.getTime() : 0;
+        if (timeMs > 0 && (!map[tId] || timeMs >= map[tId].timeMs)) {
+          map[tId] = {
+            checkedAt: rawTime,
+            checkedBy: sub.CheckedBy || sub.UpdatedBy || '',
+            timeMs: timeMs
+          };
+        }
+      });
+
+      if (serverMap && typeof serverMap === 'object') {
+        Object.keys(serverMap).forEach(tId => {
+          const item = serverMap[tId];
+          if (!item || !item.checkedAt) return;
+          const dtObj = parseDateTimeObj(item.checkedAt);
+          const timeMs = dtObj ? dtObj.getTime() : 0;
+          if (!map[tId] || timeMs >= map[tId].timeMs) {
+            map[tId] = {
+              checkedAt: item.checkedAt,
+              checkedBy: item.checkedBy || '',
+              timeMs: timeMs
+            };
+          }
+        });
+      }
+
+      lastCheckedByTask = map;
+    }
+
+    function recordTaskCheckedNow(taskId, checkedAtOverride = '', checkedByOverride = '') {
+      const checkedAt = checkedAtOverride || new Date().toISOString();
+      const checkerName = checkedByOverride || ((currentUser && (currentUser.fullName || currentUser.username)) || '');
+      const dtObj = parseDateTimeObj(checkedAt);
+      lastCheckedByTask[String(taskId)] = {
+        checkedAt: checkedAt,
+        checkedBy: checkerName,
+        timeMs: dtObj ? dtObj.getTime() : Date.now()
+      };
+      if (String(selectedTaskId) === String(taskId)) {
+        syncTaskDetailHeader();
+      }
+      if (calendar && calendar.view && calendar.view.type === 'listMonth') {
+        calendar.render();
+      }
+      return { checkedAt, checkedBy: checkerName };
     }
 
     function parseTargetArray(rawVal) {
@@ -2517,12 +2644,26 @@
             const titleEl = info.el.querySelector('.fc-list-event-title');
             if (task && titleEl) {
               const targetLabel = getTaskTargetLabel(task);
+              const checkedLabel = getTaskLastCheckedText(task.TaskID);
               const existingMeta = titleEl.querySelector('.fc-list-task-meta');
+              const metaText = `${targetLabel}${task.Description ? ' • ' + task.Description : ''}`;
               if (!existingMeta) {
                 const metaSpan = document.createElement('div');
                 metaSpan.className = 'fc-list-task-meta text-secondary fs-6 fw-normal mt-1';
-                metaSpan.innerText = `${targetLabel}${task.Description ? ' • ' + task.Description : ''}`;
+                metaSpan.innerText = metaText;
                 titleEl.appendChild(metaSpan);
+              } else {
+                existingMeta.innerText = metaText;
+              }
+
+              let existingChecked = titleEl.querySelector('.fc-list-task-checked');
+              if (!existingChecked) {
+                const checkedSpan = document.createElement('div');
+                checkedSpan.className = 'fc-list-task-checked task-last-checked-sub';
+                checkedSpan.innerText = checkedLabel;
+                titleEl.appendChild(checkedSpan);
+              } else {
+                existingChecked.innerText = checkedLabel;
               }
             }
           }
@@ -2580,6 +2721,7 @@
             }))
             .filter(t => Boolean(t.TaskID) && Boolean(t.DueDate));
           allSubmissions = data.submissions || [];
+          refreshTaskLastCheckedMap(data.lastCheckedByTask || null);
 
           populateDepartments();
           updateTaskDashboard();
@@ -2668,12 +2810,14 @@
         list.forEach(t => {
           const cleanDue = normalizeDateKey(t.DueDate);
           const targetLabel = getTaskTargetLabel(t);
+          const checkedLabel = getTaskLastCheckedText(t.TaskID);
           html += `
             <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 gap-2"
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div class="min-w-0">
                 <div class="fw-bold fs-5" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
-                <div class="text-secondary fs-6" style="word-break: break-word;">กำหนดส่ง: ${formatThaiDate(cleanDue)} • ${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
+                <div class="task-last-checked-sub"><i class="fa-solid fa-clock-rotate-left me-1"></i>${escapeHtml(checkedLabel)}</div>
+                <div class="text-secondary fs-6 mt-1" style="word-break: break-word;">กำหนดส่ง: ${formatThaiDate(cleanDue)} • ${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
               </div>
               <span class="badge fs-6 px-3 py-2 rounded-pill flex-shrink-0" style="background-color: #0284c7;">ดูรายละเอียด</span>
             </button>`;
@@ -3051,6 +3195,7 @@
           const detailModal = bootstrap.Modal.getInstance(detailModalEl);
           if (detailModal) detailModal.hide();
 
+          delete lastCheckedByTask[String(selectedTaskId)];
           selectedTaskId = null;
           await fetchData(false);
           Swal.fire('ลบเรียบร้อยแล้ว', 'ลบกำหนดส่งงานออกจากระบบแล้ว', 'success');
@@ -3256,12 +3401,14 @@
         let html = '<div class="list-group">';
         dayTasks.forEach(t => {
           const targetLabel = getTaskTargetLabel(t);
+          const checkedLabel = getTaskLastCheckedText(t.TaskID);
           html += `
             <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 gap-2"
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div class="min-w-0">
                 <div class="fw-bold fs-5" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
-                <div class="text-secondary fs-6" style="word-break: break-word;">${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
+                <div class="task-last-checked-sub"><i class="fa-solid fa-clock-rotate-left me-1"></i>${escapeHtml(checkedLabel)}</div>
+                <div class="text-secondary fs-6 mt-1" style="word-break: break-word;">${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
               </div>
               <span class="badge fs-6 px-3 py-2 rounded-pill flex-shrink-0" style="background-color: #0284c7;">ดูรายละเอียด</span>
             </button>`;
@@ -3295,6 +3442,10 @@
       document.getElementById('detailDueDateBadge').innerText = `กำหนดส่ง: ${formatThaiDate(cleanDue)}`;
       document.getElementById('detailTargetBadge').innerText = getTaskTargetLabel(task);
       document.getElementById('detailTaskTitle').innerText = task.Title;
+      const checkedEl = document.getElementById('detailLastCheckedText');
+      if (checkedEl) {
+        checkedEl.innerHTML = `<i class="fa-solid fa-clock-rotate-left"></i><span>${escapeHtml(getTaskLastCheckedText(task.TaskID))}</span>`;
+      }
       document.getElementById('detailTaskDesc').innerText = task.Description || 'ไม่มีรายละเอียดเพิ่มเติม';
     }
 
@@ -3548,23 +3699,31 @@
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
       const status = isChecked ? 'ส่งแล้ว' : 'ยังไม่ส่ง';
       const fileUrl = isChecked ? (current.FileUrl || '') : '';
+      const checkMeta = recordTaskCheckedNow(selectedTaskId);
 
       upsertLocalSubmission(teacherId, {
         Status: status,
-        FileUrl: fileUrl
+        FileUrl: fileUrl,
+        UpdatedAt: checkMeta.checkedAt,
+        CheckedBy: checkMeta.checkedBy
       });
 
       updateTaskDashboard();
       renderTaskTables();
       renderCheckList();
 
-      await postToGas({
+      const res = await postToGas({
         action: 'updateSubmission',
         taskId: selectedTaskId,
         teacherId: teacherId,
         status: status,
-        existingFileUrl: fileUrl
+        existingFileUrl: fileUrl,
+        checkedBy: checkMeta.checkedBy
       });
+
+      if (res && res.status === 'success' && res.lastCheckedAt) {
+        recordTaskCheckedNow(selectedTaskId, res.lastCheckedAt, res.checkedBy || checkMeta.checkedBy);
+      }
     }
 
     function isPdfFile(file) {
@@ -3591,6 +3750,7 @@
       }
 
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
+      const checkerName = (currentUser && (currentUser.fullName || currentUser.username)) || '';
 
       Swal.fire({
         title: 'กำลังอัปโหลดไฟล์ PDF...',
@@ -3609,15 +3769,20 @@
           status: 'ส่งแล้ว',
           fileBase64: base64Data,
           fileName: `${selectedTaskId}_${teacherId}_${cleanFileName}`,
-          mimeType: 'application/pdf'
+          mimeType: 'application/pdf',
+          checkedBy: checkerName
         });
 
         Swal.close();
 
         if (result.status === 'success') {
+          const checkedAtVal = result.lastCheckedAt || new Date().toISOString();
+          recordTaskCheckedNow(selectedTaskId, checkedAtVal, result.checkedBy || checkerName);
           upsertLocalSubmission(teacherId, {
             Status: 'ส่งแล้ว',
-            FileUrl: result.fileUrl || current.FileUrl || ''
+            FileUrl: result.fileUrl || current.FileUrl || '',
+            UpdatedAt: checkedAtVal,
+            CheckedBy: result.checkedBy || checkerName
           });
           inputEl.value = '';
           renderTaskTables();
