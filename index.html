@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบติดตามการส่งงานของครู</title>
+  <title>ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
 
     .login-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       background: #ffffff;
       border-radius: 24px;
       border: 1px solid #bae6fd;
@@ -183,7 +183,7 @@
     }
 
     .app-title {
-      font-size: 29px;
+      font-size: 28px;
       font-weight: bold;
       margin: 0;
       white-space: nowrap;
@@ -557,7 +557,22 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
     }
 
-    /* ================= DETAIL MODAL & STYLED TABS ================= */
+    /* ================= EXPANDED MODALS (ขยายตามหน้าจอ) ================= */
+    .modal-expanded-screen .modal-dialog {
+      max-width: 96vw;
+      width: 96vw;
+      margin: 12px auto;
+      height: calc(100vh - 24px);
+    }
+    .modal-expanded-screen .modal-content {
+      height: 100%;
+      border-radius: 18px;
+    }
+    .modal-expanded-screen .modal-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+    }
+
     .modal-header-sky {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
@@ -567,6 +582,28 @@
     }
     .swal2-container {
       z-index: 2000 !important;
+    }
+
+    .target-selector-box {
+      background-color: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .person-picker-list {
+      max-height: 220px;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .person-picker-item {
+      padding: 5px 4px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .person-picker-item:last-child {
+      border-bottom: none;
     }
 
     .detail-meta-card {
@@ -665,6 +702,7 @@
       color: #ffffff;
     }
 
+    /* ตาราง: ขยายคอลัมน์ชื่อ-สกุลให้กว้างและไม่ตัดคำ */
     .table th {
       background-color: #e0f2fe;
       color: #0c4a6e;
@@ -679,6 +717,13 @@
       color: #0f172a;
       text-align: center;
       vertical-align: middle;
+    }
+    .table td.col-name {
+      text-align: left !important;
+      white-space: nowrap;
+      min-width: 240px;
+      padding-left: 14px !important;
+      padding-right: 14px !important;
     }
     .table td.col-left {
       text-align: left !important;
@@ -748,7 +793,7 @@
       line-height: 1.25;
     }
 
-    /* ================= MOBILE RESPONSIVE ================= */
+    /* ================= MOBILE RESPONSIVE (ปุ่มครบทุกปุ่ม ไม่หลุดจอ) ================= */
     @media (max-width: 767.98px) {
       body {
         font-size: 17px;
@@ -764,29 +809,49 @@
         width: 100%;
       }
       .app-title {
-        font-size: 19px;
+        font-size: 18px;
       }
       .user-pill {
         font-size: 14px;
         padding: 2px 8px;
-        max-width: 115px;
+        max-width: 105px;
       }
       .header-actions {
-        display: grid !important;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 5px !important;
+        display: flex !important;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px !important;
         width: 100%;
         margin-top: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .header-actions::-webkit-scrollbar {
+        display: none;
       }
       .btn-app-light, .btn-logout {
-        font-size: 14px;
-        padding: 5px 3px;
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 13px;
+        padding: 5px 4px;
         border-radius: 8px;
         text-align: center;
         justify-content: center;
+        white-space: nowrap;
       }
       .btn-app-light i, .btn-logout i {
         display: none;
+      }
+
+      .modal-expanded-screen .modal-dialog {
+        max-width: 100vw;
+        width: 100vw;
+        margin: 0;
+        height: 100vh;
+      }
+      .modal-expanded-screen .modal-content {
+        border-radius: 0;
       }
 
       .dashboard-panel {
@@ -930,7 +995,7 @@
         <div class="login-icon-badge">
           <i class="fa-solid fa-calendar-check"></i>
         </div>
-        <h2 class="fw-bold fs-3 mb-1">ระบบติดตามการส่งงานของครู</h2>
+        <h2 class="fw-bold fs-3 mb-1">ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</h2>
         <p class="mb-0 fs-6 opacity-75">กรุณาเข้าสู่ระบบเพื่อจัดการและตรวจสอบกำหนดส่งงาน</p>
       </div>
       <div class="p-4">
@@ -968,7 +1033,7 @@
         <div class="app-header-top d-flex align-items-center justify-content-between gap-2 min-w-0">
           <div class="d-flex align-items-center gap-2 min-w-0">
             <i class="fa-solid fa-calendar-check fs-4 flex-shrink-0"></i>
-            <h1 class="app-title text-truncate">ระบบติดตามการส่งงานของครู</h1>
+            <h1 class="app-title text-truncate">ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</h1>
           </div>
           <span class="user-pill d-inline-flex align-items-center gap-1 flex-shrink-0" id="currentUserBadge">
             <i class="fa-solid fa-circle-user"></i><span id="currentUserNameText" class="text-truncate">-</span>
@@ -982,7 +1047,7 @@
           <button class="btn btn-app-light d-inline-flex align-items-center" onclick="fetchData()">
             <i class="fa-solid fa-rotate me-1"></i><span>รีเฟรช</span>
           </button>
-          <button class="btn btn-app-light d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+          <button class="btn btn-app-light d-inline-flex align-items-center" onclick="openAddTaskModal()">
             <i class="fa-solid fa-plus-circle me-1"></i><span>กำหนดวันส่ง</span>
           </button>
           <button class="btn btn-logout d-inline-flex align-items-center" onclick="logoutUser()">
@@ -1069,9 +1134,9 @@
     </main>
   </div>
 
-  <!-- Modal 1: กำหนดวันส่งงานใหม่ -->
+  <!-- Modal 1: กำหนดวันส่งงานใหม่ (เพิ่มเงื่อนไขกลุ่มสาระ / บุคคล) -->
   <div class="modal fade" id="addTaskModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
@@ -1083,10 +1148,62 @@
               <label class="form-label fw-bold">ชื่องาน / เรื่องที่กำหนดส่ง *</label>
               <input type="text" class="form-control" id="taskTitle" required placeholder="เช่น ส่งแผนการจัดการเรียนรู้ ภาคเรียนที่ 2">
             </div>
-            <div class="mb-3">
-              <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
-              <input type="date" class="form-control" id="taskDueDate" required>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-5">
+                <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
+                <input type="date" class="form-control" id="taskDueDate" required>
+              </div>
+              <div class="col-12 col-md-7">
+                <label class="form-label fw-bold">ผู้รับผิดชอบส่งงาน *</label>
+                <select class="form-select" id="taskTargetType" onchange="onTaskTargetTypeChange()">
+                  <option value="ALL">ครูทั้งหมดในโรงเรียน</option>
+                  <option value="DEPARTMENT">เฉพาะกลุ่มสาระการเรียนรู้</option>
+                  <option value="INDIVIDUAL">เฉพาะบุคคล (เลือกรายชื่อครู)</option>
+                </select>
+              </div>
             </div>
+
+            <!-- โหมดเลือกเฉพาะกลุ่มสาระการเรียนรู้ -->
+            <div class="target-selector-box mb-3 d-none" id="targetDepartmentBox">
+              <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">
+                <i class="fa-solid fa-users-rectangle me-1 text-primary"></i>เลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน *
+              </label>
+              <select class="form-select" id="taskTargetDept">
+                <option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>
+              </select>
+            </div>
+
+            <!-- โหมดเลือกเฉพาะบุคคล -->
+            <div class="target-selector-box mb-3 d-none" id="targetIndividualBox">
+              <div class="row g-2 mb-2 align-items-end">
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">กรองตามกลุ่มสาระฯ</label>
+                  <select class="form-select" id="taskTargetPersonDeptFilter" onchange="renderTaskTargetPersonPicker()">
+                    <option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">ค้นหาชื่อครู</label>
+                  <input type="text" class="form-control" id="taskTargetPersonSearch" placeholder="พิมพ์ชื่อครู..." onkeyup="renderTaskTargetPersonPicker()">
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <span class="fw-bold fs-6 text-primary" id="selectedPersonsCountText">เลือกแล้ว 0 คน</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-primary fs-6 fw-bold" onclick="toggleAllFilteredTargetPersons(true)">
+                    เลือกที่แสดงทั้งหมด
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary fs-6 fw-bold" onclick="clearAllSelectedTargetPersons()">
+                    ล้างที่เลือก
+                  </button>
+                </div>
+              </div>
+
+              <div class="person-picker-list" id="taskTargetPersonList"></div>
+            </div>
+
             <div class="mb-3">
               <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
               <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น ส่งเอกสารฉบับจริง หรือแนบไฟล์"></textarea>
@@ -1146,14 +1263,17 @@
     </div>
   </div>
 
-  <!-- Modal 3: รายละเอียดงาน + แยกกลุ่มสาระ + แท็บที่สวยงามชัดเจน -->
-  <div class="modal fade" id="taskDetailModal" tabindex="-1">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+  <!-- Modal 3: รายละเอียดงาน (ขยายตามหน้าจอ) -->
+  <div class="modal fade modal-expanded-screen" id="taskDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <div>
-            <span class="badge bg-light text-dark fs-6 mb-1" id="detailDueDateBadge">กำหนดส่ง: -</span>
-            <h4 class="modal-title fw-bold fs-3 mb-0" id="detailTaskTitle">-</h4>
+          <div class="min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <span class="badge bg-light text-dark fs-6" id="detailDueDateBadge">กำหนดส่ง: -</span>
+              <span class="badge bg-info text-dark fs-6" id="detailTargetBadge">กลุ่มผู้ส่ง: ครูทั้งหมด</span>
+            </div>
+            <h4 class="modal-title fw-bold fs-3 mb-0 text-truncate" id="detailTaskTitle">-</h4>
           </div>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
@@ -1176,7 +1296,7 @@
           <div class="row g-2 g-md-3 mb-3 text-center">
             <div class="col-4">
               <div class="detail-stat-box stat-total">
-                <div class="text-secondary fs-6 fw-bold">ครูทั้งหมด</div>
+                <div class="text-secondary fs-6 fw-bold">ผู้รับผิดชอบ</div>
                 <div class="fw-bold fs-2 text-primary" id="taskStatTotal">0</div>
               </div>
             </div>
@@ -1231,8 +1351,8 @@
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 10%;">ลำดับ</th>
-                      <th style="width: 36%;">ชื่อ - สกุลครู</th>
+                      <th style="width: 8%;">ลำดับ</th>
+                      <th style="width: 38%;">ชื่อ - สกุลครู</th>
                       <th style="width: 30%;">กลุ่มสาระฯ</th>
                       <th style="width: 24%;">ไฟล์ส่งงาน</th>
                     </tr>
@@ -1248,8 +1368,8 @@
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 12%;">ลำดับ</th>
-                      <th style="width: 50%;">ชื่อ - สกุลครู</th>
+                      <th style="width: 10%;">ลำดับ</th>
+                      <th style="width: 52%;">ชื่อ - สกุลครู</th>
                       <th style="width: 38%;">กลุ่มสาระฯ</th>
                     </tr>
                   </thead>
@@ -1264,12 +1384,12 @@
     </div>
   </div>
 
-  <!-- Modal 4: ฟอร์มติ๊กเช็กการส่งงาน -->
-  <div class="modal fade" id="checkModal" tabindex="-1">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+  <!-- Modal 4: ฟอร์มติ๊กเช็กการส่งงาน (ขยายตามหน้าจอ) -->
+  <div class="modal fade modal-expanded-screen" id="checkModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงานของครูทั้งหมด</h5>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงาน</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
@@ -1289,9 +1409,9 @@
               <thead>
                 <tr>
                   <th style="width: 10%;">ส่งงาน</th>
-                  <th style="width: 34%;">ชื่อ - สกุลครู</th>
-                  <th style="width: 26%;">กลุ่มสาระฯ</th>
-                  <th style="width: 30%;">แนบไฟล์ (ถ้ามี)</th>
+                  <th style="width: 38%;">ชื่อ - สกุลครู</th>
+                  <th style="width: 24%;">กลุ่มสาระฯ</th>
+                  <th style="width: 28%;">แนบไฟล์ (ถ้ามี)</th>
                 </tr>
               </thead>
               <tbody id="tbodyCheckList"></tbody>
@@ -1309,8 +1429,8 @@
   </div>
 
   <!-- Modal 5: ติดตามการส่งงานรายบุคคล -->
-  <div class="modal fade" id="individualModal" tabindex="-1">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+  <div class="modal fade modal-expanded-screen" id="individualModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
@@ -1344,7 +1464,7 @@
             <div class="row g-2 g-md-3 text-center">
               <div class="col-4">
                 <div class="p-2 rounded border bg-white">
-                  <div class="text-secondary fs-6">งานทั้งหมด</div>
+                  <div class="text-secondary fs-6">งานที่ได้รับมอบหมาย</div>
                   <div class="fw-bold fs-3 text-dark" id="indStatTotal">0 <span class="fs-6 fw-normal">รายการ</span></div>
                 </div>
               </div>
@@ -1382,8 +1502,8 @@
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 10%;">ลำดับ</th>
-                      <th style="width: 44%;">ชื่องาน</th>
+                      <th style="width: 8%;">ลำดับ</th>
+                      <th style="width: 46%;">ชื่องาน</th>
                       <th style="width: 24%;">วันกำหนดส่ง</th>
                       <th style="width: 22%;">ไฟล์ส่งงาน</th>
                     </tr>
@@ -1399,8 +1519,8 @@
                 <table class="table table-bordered table-hover align-middle">
                   <thead>
                     <tr>
-                      <th style="width: 10%;">ลำดับ</th>
-                      <th style="width: 46%;">ชื่องาน</th>
+                      <th style="width: 8%;">ลำดับ</th>
+                      <th style="width: 48%;">ชื่องาน</th>
                       <th style="width: 22%;">วันกำหนดส่ง</th>
                       <th style="width: 22%;">สถานะ</th>
                     </tr>
@@ -1430,6 +1550,7 @@
     let selectedTaskId = null;
     let calendar = null;
     let reopenDetailAfterEditModal = false;
+    let selectedTargetTeacherIds = new Set();
 
     function normalizeDateKey(val) {
       if (!val) return '';
@@ -1442,6 +1563,52 @@
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const dd = String(d.getDate()).padStart(2, '0');
       return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseTargetArray(rawVal) {
+      if (!rawVal) return [];
+      if (Array.isArray(rawVal)) return rawVal.map(v => String(v).trim()).filter(Boolean);
+      const str = String(rawVal).trim();
+      if (!str) return [];
+      if (str.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(str);
+          if (Array.isArray(parsed)) return parsed.map(v => String(v).trim()).filter(Boolean);
+        } catch (e) {}
+      }
+      return str.split(',').map(v => v.trim()).filter(Boolean);
+    }
+
+    function getTaskTargetTeachers(task) {
+      if (!task) return allTeachers;
+      const targetType = String(task.TargetType || 'ALL').toUpperCase();
+
+      if (targetType === 'DEPARTMENT') {
+        const targetDepts = parseTargetArray(task.TargetDepartments);
+        if (targetDepts.length > 0) {
+          return allTeachers.filter(t => targetDepts.includes(String(t.Department || '').trim()));
+        }
+      } else if (targetType === 'INDIVIDUAL') {
+        const targetIds = parseTargetArray(task.TargetTeacherIds);
+        if (targetIds.length > 0) {
+          return allTeachers.filter(t => targetIds.includes(String(t.TeacherID).trim()));
+        }
+      }
+      return allTeachers;
+    }
+
+    function getTaskTargetLabel(task) {
+      if (!task) return 'ผู้ส่ง: ครูทั้งหมด';
+      const targetType = String(task.TargetType || 'ALL').toUpperCase();
+      if (targetType === 'DEPARTMENT') {
+        const targetDepts = parseTargetArray(task.TargetDepartments);
+        return targetDepts.length > 0 ? `กลุ่มสาระฯ: ${targetDepts.join(', ')}` : 'เฉพาะกลุ่มสาระฯ';
+      }
+      if (targetType === 'INDIVIDUAL') {
+        const assigned = getTaskTargetTeachers(task);
+        return `เฉพาะบุคคล (${assigned.length} คน)`;
+      }
+      return 'ผู้ส่ง: ครูทั้งหมด';
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1537,7 +1704,7 @@
     async function logoutUser() {
       const res = await Swal.fire({
         title: 'ออกจากระบบ?',
-        text: 'ต้องการออกจากระบบติดตามการส่งงานใช่หรือไม่',
+        text: 'ต้องการออกจากระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์ใช่หรือไม่',
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#0284c7',
@@ -1627,7 +1794,10 @@
           allTeachers = data.teachers || [];
           allTasks = (data.tasks || []).map(t => ({
             ...t,
-            DueDate: normalizeDateKey(t.DueDate)
+            DueDate: normalizeDateKey(t.DueDate),
+            TargetType: t.TargetType || 'ALL',
+            TargetDepartments: t.TargetDepartments || '',
+            TargetTeacherIds: t.TargetTeacherIds || ''
           }));
           allSubmissions = data.submissions || [];
 
@@ -1667,12 +1837,21 @@
       document.getElementById('kpiDueTasks').innerHTML = `${dueTasks} <span class="kpi-hero-unit">งาน</span>`;
       document.getElementById('kpiUpcomingTasks').innerHTML = `${upcomingTasks} <span class="kpi-hero-unit">งาน</span>`;
 
-      const validTaskIds = new Set(allTasks.map(t => String(t.TaskID)));
-      const validTeacherIds = new Set(allTeachers.map(t => String(t.TeacherID)));
-      const totalPossible = allTasks.length * allTeachers.length;
-      const submittedCount = allSubmissions.filter(
-        s => s.Status === 'ส่งแล้ว' && validTaskIds.has(String(s.TaskID)) && validTeacherIds.has(String(s.TeacherID))
-      ).length;
+      let totalPossible = 0;
+      let submittedCount = 0;
+
+      allTasks.forEach(task => {
+        const assignedTeachers = getTaskTargetTeachers(task);
+        const assignedIds = new Set(assignedTeachers.map(t => String(t.TeacherID)));
+        totalPossible += assignedTeachers.length;
+
+        const taskSubmittedCount = allSubmissions.filter(
+          s => String(s.TaskID) === String(task.TaskID) &&
+               s.Status === 'ส่งแล้ว' &&
+               assignedIds.has(String(s.TeacherID))
+        ).length;
+        submittedCount += taskSubmittedCount;
+      });
 
       const pct = totalPossible > 0 ? Math.round((submittedCount / totalPossible) * 100) : 0;
       document.getElementById('overallSubCountText').innerText = `${submittedCount}/${totalPossible} รายการ`;
@@ -1705,12 +1884,13 @@
         let html = '<div class="list-group">';
         list.forEach(t => {
           const cleanDue = normalizeDateKey(t.DueDate);
+          const targetLabel = getTaskTargetLabel(t);
           html += `
             <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 gap-2"
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div>
                 <div class="fw-bold fs-5" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
-                <div class="text-secondary fs-6">กำหนดส่ง: ${formatThaiDate(cleanDue)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
+                <div class="text-secondary fs-6">กำหนดส่ง: ${formatThaiDate(cleanDue)} • ${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
               </div>
               <span class="badge fs-6 px-3 py-2 rounded-pill flex-shrink-0" style="background-color: #0284c7;">ดูรายละเอียด</span>
             </button>`;
@@ -1727,25 +1907,130 @@
       const mainSelect = document.getElementById('deptFilter');
       const modalSelect = document.getElementById('deptFilterCheck');
       const indDeptSelect = document.getElementById('indDeptSelect');
+      const taskTargetDept = document.getElementById('taskTargetDept');
+      const taskTargetPersonDeptFilter = document.getElementById('taskTargetPersonDeptFilter');
 
       const prevMain = mainSelect.value;
       const prevModal = modalSelect.value;
       const prevIndDept = indDeptSelect.value;
+      const prevTargetDept = taskTargetDept.value;
+      const prevPersonDept = taskTargetPersonDeptFilter.value;
 
       mainSelect.innerHTML = '<option value="ALL">-- แสดงทุกกลุ่มสาระ --</option>';
       modalSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
       indDeptSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
+      taskTargetDept.innerHTML = '<option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>';
+      taskTargetPersonDeptFilter.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
 
       depts.forEach(d => {
-        const opt = `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
-        mainSelect.innerHTML += opt;
-        modalSelect.innerHTML += opt;
-        indDeptSelect.innerHTML += opt;
+        const escaped = escapeHtml(d);
+        mainSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        modalSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        indDeptSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        taskTargetDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        taskTargetPersonDeptFilter.innerHTML += `<option value="${escaped}">${escaped}</option>`;
       });
 
       if (prevMain) mainSelect.value = prevMain;
       if (prevModal) modalSelect.value = prevModal;
       if (prevIndDept) indDeptSelect.value = prevIndDept;
+      if (prevTargetDept) taskTargetDept.value = prevTargetDept;
+      if (prevPersonDept) taskTargetPersonDeptFilter.value = prevPersonDept;
+
+      renderTaskTargetPersonPicker();
+    }
+
+    function openAddTaskModal(presetDate = '') {
+      document.getElementById('formAddTask').reset();
+      if (presetDate) {
+        document.getElementById('taskDueDate').value = normalizeDateKey(presetDate);
+      }
+      document.getElementById('taskTargetType').value = 'ALL';
+      selectedTargetTeacherIds.clear();
+      onTaskTargetTypeChange();
+      renderTaskTargetPersonPicker();
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('addTaskModal')).show();
+    }
+
+    function onTaskTargetTypeChange() {
+      const type = document.getElementById('taskTargetType').value;
+      const deptBox = document.getElementById('targetDepartmentBox');
+      const personBox = document.getElementById('targetIndividualBox');
+
+      deptBox.classList.toggle('d-none', type !== 'DEPARTMENT');
+      personBox.classList.toggle('d-none', type !== 'INDIVIDUAL');
+
+      if (type === 'INDIVIDUAL') {
+        renderTaskTargetPersonPicker();
+      }
+    }
+
+    function getFilteredPickerTeachers() {
+      const dept = document.getElementById('taskTargetPersonDeptFilter').value;
+      const kw = (document.getElementById('taskTargetPersonSearch').value || '').toLowerCase().trim();
+      return allTeachers.filter(t => {
+        const matchDept = dept === 'ALL' || t.Department === dept;
+        const matchName = !kw || String(t.FullName || '').toLowerCase().includes(kw);
+        return matchDept && matchName;
+      });
+    }
+
+    function renderTaskTargetPersonPicker() {
+      const container = document.getElementById('taskTargetPersonList');
+      const countEl = document.getElementById('selectedPersonsCountText');
+      if (!container) return;
+
+      countEl.innerText = `เลือกแล้ว ${selectedTargetTeacherIds.size} คน`;
+      const list = getFilteredPickerTeachers();
+
+      if (list.length === 0) {
+        container.innerHTML = '<div class="text-center text-secondary py-2 fs-6">ไม่พบรายชื่อครู</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(t => {
+        const idStr = String(t.TeacherID);
+        const checked = selectedTargetTeacherIds.has(idStr) ? 'checked' : '';
+        return `
+          <div class="person-picker-item d-flex align-items-center justify-content-between gap-2">
+            <div class="form-check m-0">
+              <input class="form-check-input" type="checkbox" id="picker_${escapeHtml(idStr)}" ${checked}
+                onchange="toggleTargetTeacherSelection('${escapeHtml(idStr)}', this.checked)">
+              <label class="form-check-label fw-bold ms-1" for="picker_${escapeHtml(idStr)}">
+                ${escapeHtml(t.FullName)}
+              </label>
+            </div>
+            <span class="text-secondary fs-6">${escapeHtml(t.Department || '-')}</span>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleTargetTeacherSelection(teacherId, isChecked) {
+      const idStr = String(teacherId);
+      if (isChecked) {
+        selectedTargetTeacherIds.add(idStr);
+      } else {
+        selectedTargetTeacherIds.delete(idStr);
+      }
+      document.getElementById('selectedPersonsCountText').innerText = `เลือกแล้ว ${selectedTargetTeacherIds.size} คน`;
+    }
+
+    function toggleAllFilteredTargetPersons(checkState) {
+      const list = getFilteredPickerTeachers();
+      list.forEach(t => {
+        const idStr = String(t.TeacherID);
+        if (checkState) {
+          selectedTargetTeacherIds.add(idStr);
+        } else {
+          selectedTargetTeacherIds.delete(idStr);
+        }
+      });
+      renderTaskTargetPersonPicker();
+    }
+
+    function clearAllSelectedTargetPersons() {
+      selectedTargetTeacherIds.clear();
+      renderTaskTargetPersonPicker();
     }
 
     function openEditTaskModal() {
@@ -1930,10 +2215,15 @@
       document.getElementById('indTeacherName').innerText = teacher.FullName;
       document.getElementById('indTeacherDept').innerText = `กลุ่มสาระฯ: ${teacher.Department || '-'}`;
 
+      const assignedTasks = allTasks.filter(task => {
+        const assignedList = getTaskTargetTeachers(task);
+        return assignedList.some(t => String(t.TeacherID) === String(teacher.TeacherID));
+      });
+
       const submittedTasks = [];
       const pendingTasks = [];
 
-      allTasks.forEach(task => {
+      assignedTasks.forEach(task => {
         const sub = allSubmissions.find(
           s => String(s.TaskID) === String(task.TaskID) && String(s.TeacherID) === String(teacher.TeacherID)
         );
@@ -1947,7 +2237,7 @@
         }
       });
 
-      const totalCount = allTasks.length;
+      const totalCount = assignedTasks.length;
       const subCount = submittedTasks.length;
       const penCount = pendingTasks.length;
 
@@ -1958,7 +2248,7 @@
       document.getElementById('indTabPenCount').innerText = penCount;
 
       if (totalCount === 0) {
-        document.getElementById('indCompletionBadge').innerHTML = '<span class="badge bg-secondary fs-6 px-3 py-2">ยังไม่มีรายการงาน</span>';
+        document.getElementById('indCompletionBadge').innerHTML = '<span class="badge bg-secondary fs-6 px-3 py-2">ยังไม่มีงานที่ได้รับมอบหมาย</span>';
       } else if (penCount === 0) {
         document.getElementById('indCompletionBadge').innerHTML = `<span class="badge-ontime fs-6 px-3 py-2"><i class="fa-solid fa-circle-check me-1"></i>ส่งครบแล้ว (${subCount}/${totalCount} รายการ)</span>`;
       } else {
@@ -2056,12 +2346,13 @@
       } else {
         let html = '<div class="list-group">';
         dayTasks.forEach(t => {
+          const targetLabel = getTaskTargetLabel(t);
           html += `
             <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 gap-2"
               onclick="selectTaskFromModal('${t.TaskID}')">
               <div>
                 <div class="fw-bold fs-5" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
-                <div class="text-secondary fs-6">${escapeHtml(t.Description || 'ไม่มีรายละเอียดเพิ่มเติม')}</div>
+                <div class="text-secondary fs-6">${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
               </div>
               <span class="badge fs-6 px-3 py-2 rounded-pill flex-shrink-0" style="background-color: #0284c7;">ดูรายละเอียด</span>
             </button>`;
@@ -2077,8 +2368,7 @@
       const dayModal = bootstrap.Modal.getInstance(dayModalEl);
       if (dayModal) dayModal.hide();
 
-      document.getElementById('taskDueDate').value = normalizeDateKey(dateStr);
-      new bootstrap.Modal(document.getElementById('addTaskModal')).show();
+      openAddTaskModal(dateStr);
     }
 
     function selectTaskFromModal(taskId) {
@@ -2094,6 +2384,7 @@
       if (!task) return;
       const cleanDue = normalizeDateKey(task.DueDate);
       document.getElementById('detailDueDateBadge').innerText = `กำหนดส่ง: ${formatThaiDate(cleanDue)}`;
+      document.getElementById('detailTargetBadge').innerText = getTaskTargetLabel(task);
       document.getElementById('detailTaskTitle').innerText = task.Title;
       document.getElementById('detailTaskDesc').innerText = task.Description || 'ไม่มีรายละเอียดเพิ่มเติม';
     }
@@ -2103,6 +2394,7 @@
       const task = allTasks.find(t => String(t.TaskID) === String(taskId));
       if (!task) return;
 
+      document.getElementById('deptFilter').value = 'ALL';
       syncTaskDetailHeader();
       renderTaskTables();
       bootstrap.Modal.getOrCreateInstance(document.getElementById('taskDetailModal')).show();
@@ -2110,11 +2402,13 @@
 
     function renderTaskTables() {
       if (!selectedTaskId) return;
+      const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
+      const baseTeachers = getTaskTargetTeachers(task);
       const dept = document.getElementById('deptFilter').value;
 
       const filteredTeachers = dept === 'ALL'
-        ? allTeachers
-        : allTeachers.filter(t => t.Department === dept);
+        ? baseTeachers
+        : baseTeachers.filter(t => t.Department === dept);
 
       const submittedList = [];
       const pendingList = [];
@@ -2147,8 +2441,8 @@
         tbodySub.innerHTML = submittedList.map((t, idx) => `
           <tr>
             <td>${idx + 1}</td>
-            <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
-            <td>${escapeHtml(t.Department)}</td>
+            <td class="col-name fw-bold">${escapeHtml(t.FullName)}</td>
+            <td>${escapeHtml(t.Department || '-')}</td>
             <td>
               ${t.fileUrl
                 ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
@@ -2181,8 +2475,8 @@
         tbodyPen.innerHTML = pendingList.map((t, idx) => `
           <tr>
             <td>${idx + 1}</td>
-            <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
-            <td>${escapeHtml(t.Department)}</td>
+            <td class="col-name fw-bold">${escapeHtml(t.FullName)}</td>
+            <td>${escapeHtml(t.Department || '-')}</td>
           </tr>`).join('');
 
         cardsPen.innerHTML = pendingList.map((t, idx) => `
@@ -2198,12 +2492,30 @@
 
     document.getElementById('formAddTask').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const title = document.getElementById('taskTitle').value.trim();
       const cleanDue = normalizeDateKey(document.getElementById('taskDueDate').value);
+      const description = document.getElementById('taskDesc').value.trim();
+      const targetType = document.getElementById('taskTargetType').value;
+      const targetDept = document.getElementById('taskTargetDept').value;
+      const targetTeacherIds = Array.from(selectedTargetTeacherIds);
+
+      if (targetType === 'DEPARTMENT' && !targetDept) {
+        Swal.fire('กรุณาเลือกกลุ่มสาระฯ', 'กรุณาเลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน', 'warning');
+        return;
+      }
+      if (targetType === 'INDIVIDUAL' && targetTeacherIds.length === 0) {
+        Swal.fire('กรุณาเลือกรายชื่อครู', 'กรุณาเลือกครูผู้รับผิดชอบอย่างน้อย 1 คน', 'warning');
+        return;
+      }
+
       const payload = {
         action: 'createTask',
-        title: document.getElementById('taskTitle').value,
+        title: title,
         dueDate: cleanDue,
-        description: document.getElementById('taskDesc').value
+        description: description,
+        targetType: targetType,
+        targetDepartments: targetType === 'DEPARTMENT' ? [targetDept] : [],
+        targetTeacherIds: targetType === 'INDIVIDUAL' ? targetTeacherIds : []
       };
 
       Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
@@ -2213,6 +2525,7 @@
         if (result.status === 'success') {
           bootstrap.Modal.getInstance(document.getElementById('addTaskModal')).hide();
           document.getElementById('formAddTask').reset();
+          selectedTargetTeacherIds.clear();
           await fetchData(false);
           Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานลงในปฏิทินเรียบร้อยแล้ว', 'success');
         } else {
@@ -2225,15 +2538,19 @@
     });
 
     function openCheckModal() {
+      document.getElementById('searchTeacherCheck').value = '';
+      document.getElementById('deptFilterCheck').value = 'ALL';
       renderCheckList();
       new bootstrap.Modal(document.getElementById('checkModal')).show();
     }
 
     function renderCheckList() {
+      const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
+      const baseTeachers = getTaskTargetTeachers(task);
       const keyword = document.getElementById('searchTeacherCheck').value.toLowerCase();
       const dept = document.getElementById('deptFilterCheck').value;
 
-      const list = allTeachers.filter(t => {
+      const list = baseTeachers.filter(t => {
         const matchName = String(t.FullName || '').toLowerCase().includes(keyword);
         const matchDept = dept === 'ALL' || t.Department === dept;
         return matchName && matchDept;
@@ -2243,8 +2560,8 @@
       const cardsContainer = document.getElementById('cardsCheckList');
 
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">ไม่พบรายชื่อครู</td></tr>';
-        cardsContainer.innerHTML = '<div class="text-center text-secondary py-3">ไม่พบรายชื่อครู</div>';
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">ไม่พบรายชื่อครูในกลุ่มเป้าหมายของงานนี้</td></tr>';
+        cardsContainer.innerHTML = '<div class="text-center text-secondary py-3">ไม่พบรายชื่อครูในกลุ่มเป้าหมายของงานนี้</div>';
         return;
       }
 
@@ -2260,8 +2577,8 @@
                 ${isChecked ? 'checked' : ''}
                 onchange="onCheckChange('${t.TeacherID}', this.checked)">
             </td>
-            <td class="col-left fw-bold">${escapeHtml(t.FullName)}</td>
-            <td>${escapeHtml(t.Department)}</td>
+            <td class="col-name fw-bold">${escapeHtml(t.FullName)}</td>
+            <td>${escapeHtml(t.Department || '-')}</td>
             <td>
               <input type="file" class="form-control form-control-sm"
                 ${!isChecked ? 'disabled' : ''}
