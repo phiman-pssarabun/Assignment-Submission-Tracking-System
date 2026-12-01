@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,8 +69,8 @@
     }
 
     body {
-      font-size: 22px;
-      line-height: 1.38;
+      font-size: 21px;
+      line-height: 1.35;
       background: linear-gradient(180deg, #dff1ff 0%, #f0f9ff 38%, #eaf4ff 100%);
       min-height: 100vh;
       color: #0f172a;
@@ -79,68 +79,69 @@
 
     /* ================= หน้าจอ LOGIN ================= */
     #loginScreen {
-      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 16px;
       background: radial-gradient(circle at top left, #bae6fd 0%, #e0f2fe 45%, #f0f9ff 100%);
     }
 
     .login-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 460px;
       background: #ffffff;
-      border-radius: 24px;
+      border-radius: 22px;
       border: 1.5px solid #93c5fd;
-      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.18);
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.18);
       overflow: hidden;
     }
 
     .login-banner {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
-      padding: 30px 24px 24px;
+      padding: 24px 20px 20px;
       text-align: center;
     }
 
     .login-icon-badge {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 14px;
-      border-radius: 22px;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
       background: rgba(255, 255, 255, 0.2);
       border: 1.5px solid rgba(255, 255, 255, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
+      font-size: 32px;
       box-shadow: 0 8px 20px rgba(12, 74, 110, 0.25);
     }
 
     .login-title {
-      font-size: 30px;
+      font-size: 26px;
       font-weight: bold;
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       line-height: 1.2;
     }
 
     .login-subtitle {
-      font-size: 20px;
+      font-size: 18px;
       margin: 0;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .login-form-body {
-      padding: 24px;
+      padding: 20px;
     }
 
     .login-label {
       display: block;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: bold;
       color: #0f172a;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .login-input-group {
@@ -149,32 +150,32 @@
 
     .login-input-group i.input-icon {
       position: absolute;
-      left: 15px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
       color: #0284c7;
-      font-size: 20px;
+      font-size: 18px;
       z-index: 4;
     }
 
     .login-input-group .form-control {
-      padding-left: 46px;
-      padding-right: 46px;
-      height: 54px;
-      font-size: 22px;
+      padding-left: 42px;
+      padding-right: 42px;
+      height: 48px;
+      font-size: 19px;
       border-radius: 12px;
       background-color: #f8fcff;
     }
 
     .btn-toggle-pass {
       position: absolute;
-      right: 12px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       background: transparent;
       border: none;
       color: #64748b;
-      font-size: 20px;
+      font-size: 18px;
       z-index: 4;
       padding: 6px;
     }
@@ -182,11 +183,11 @@
     .btn-login-submit {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: bold;
       border: none;
       border-radius: 12px;
-      padding: 12px 20px;
+      padding: 10px 18px;
       width: 100%;
       box-shadow: 0 8px 20px rgba(2, 132, 199, 0.32);
       transition: all 0.2s ease;
@@ -227,7 +228,7 @@
     }
 
     .app-title {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: bold;
       margin: 0;
       white-space: nowrap;
@@ -240,7 +241,7 @@
       color: #ffffff;
       border-radius: 999px;
       padding: 4px 14px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: bold;
       white-space: nowrap;
       max-width: 240px;
@@ -258,11 +259,11 @@
     .btn-app-light {
       background-color: #ffffff;
       color: #0369a1;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: bold;
       border: 1px solid #bae6fd;
       border-radius: 10px;
-      padding: 6px 15px;
+      padding: 6px 14px;
       box-shadow: 0 2px 6px rgba(12, 74, 110, 0.12);
       transition: all 0.2s ease;
       white-space: nowrap;
@@ -279,7 +280,7 @@
     .btn-logout {
       background-color: rgba(255, 255, 255, 0.18);
       color: #ffffff;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: bold;
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 10px;
@@ -299,7 +300,7 @@
     .btn-sky {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
       color: #ffffff;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: bold;
       border-radius: 9px;
       border: none;
@@ -316,14 +317,14 @@
     .dashboard-panel {
       background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
       border: 1.5px solid #93c5fd;
-      border-radius: 22px;
-      padding: 20px 24px;
-      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.11);
       width: 100%;
     }
 
     .dashboard-heading {
-      font-size: 27px;
+      font-size: 25px;
       font-weight: bold;
       color: #0c4a6e;
       white-space: nowrap;
@@ -333,16 +334,16 @@
       background-color: #dbeafe;
       color: #1e40af;
       border: 1px solid #93c5fd;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .kpi-hero-card {
-      border-radius: 18px;
-      padding: 20px 22px;
+      border-radius: 16px;
+      padding: 16px 18px;
       color: #ffffff;
       position: relative;
       overflow: hidden;
@@ -352,7 +353,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .kpi-hero-card::after {
@@ -360,34 +361,34 @@
       position: absolute;
       right: -22px;
       bottom: -26px;
-      width: 115px;
-      height: 115px;
+      width: 105px;
+      height: 105px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.13);
       pointer-events: none;
     }
 
     .kpi-hero-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
 
     .kpi-hero-card.card-total {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 55%, #0c4a6e 100%);
-      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
     }
 
     .kpi-hero-card.card-due {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
-      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.28);
+      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.25);
     }
 
     .kpi-hero-card.card-upcoming {
       background: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
-      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
     }
 
     .kpi-hero-label {
-      font-size: 24px;
+      font-size: 21px;
       font-weight: bold;
       color: #ffffff;
       line-height: 1.2;
@@ -395,30 +396,30 @@
     }
 
     .kpi-hero-value {
-      font-size: 48px;
+      font-size: 40px;
       font-weight: bold;
       line-height: 1.05;
       color: #ffffff;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-      margin-top: 6px;
+      margin-top: 4px;
       white-space: nowrap;
     }
 
     .kpi-hero-unit {
-      font-size: 24px;
+      font-size: 21px;
       font-weight: normal;
     }
 
     .kpi-hero-icon {
-      width: 62px;
-      height: 62px;
-      border-radius: 16px;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 27px;
+      font-size: 24px;
       color: #ffffff;
       flex-shrink: 0;
       z-index: 1;
@@ -427,14 +428,14 @@
     .progress-hero-box {
       background: linear-gradient(135deg, #eff8ff 0%, #e0f2fe 100%);
       border: 1.5px solid #7dd3fc;
-      border-radius: 16px;
-      padding: 15px 20px;
-      margin-top: 16px;
+      border-radius: 15px;
+      padding: 13px 18px;
+      margin-top: 14px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .progress-title-text {
-      font-size: 23px;
+      font-size: 21px;
       font-weight: bold;
       color: #0c4a6e;
       white-space: nowrap;
@@ -444,9 +445,9 @@
       background-color: #ffffff;
       border: 1px solid #93c5fd;
       color: #0369a1;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: bold;
-      padding: 2px 12px;
+      padding: 2px 11px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -454,16 +455,16 @@
     .progress-pct-badge {
       background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
       color: #ffffff;
-      font-size: 24px;
+      font-size: 21px;
       font-weight: bold;
-      padding: 2px 18px;
+      padding: 2px 15px;
       border-radius: 999px;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
       white-space: nowrap;
     }
 
     .progress {
-      height: 16px;
+      height: 14px;
       border-radius: 999px;
       background-color: #cbd5e1;
       padding: 2px;
@@ -479,8 +480,8 @@
     /* ================= CALENDAR ================= */
     .calendar-shell {
       background: #ffffff;
-      border-radius: 20px;
-      padding: 20px 24px;
+      border-radius: 18px;
+      padding: 18px 20px;
       box-shadow: 0 8px 24px rgba(2, 132, 199, 0.09);
       border: 1px solid var(--sky-border);
       width: 100%;
@@ -488,19 +489,19 @@
     }
 
     .calendar-heading {
-      font-size: 27px;
+      font-size: 25px;
       font-weight: bold;
       color: #0c4a6e;
       white-space: nowrap;
     }
 
     .calendar-sub-note {
-      font-size: 19px;
+      font-size: 18px;
       color: #475569;
     }
 
     .fc {
-      font-size: 21px;
+      font-size: 19px;
       color: #0f172a;
       max-width: 100%;
     }
@@ -510,12 +511,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px !important;
+      gap: 8px;
+      margin-bottom: 14px !important;
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       border-radius: 12px;
-      padding: 9px 14px;
+      padding: 8px 12px;
     }
 
     .fc .fc-toolbar-chunk {
@@ -533,7 +534,7 @@
     }
 
     .fc .fc-toolbar-title {
-      font-size: 27px !important;
+      font-size: 24px !important;
       font-weight: bold;
       color: #0c4a6e;
       margin: 0 !important;
@@ -544,10 +545,10 @@
       background-color: #ffffff !important;
       color: #0369a1 !important;
       border: 1px solid #bae6fd !important;
-      font-size: 19px !important;
+      font-size: 18px !important;
       font-weight: bold !important;
       border-radius: 8px !important;
-      padding: 5px 14px !important;
+      padding: 4px 12px !important;
       box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08) !important;
       transition: all 0.15s ease !important;
       white-space: nowrap !important;
@@ -558,7 +559,7 @@
       border: none !important;
       box-shadow: none !important;
       color: #0c4a6e !important;
-      padding: 5px 14px !important;
+      padding: 4px 12px !important;
     }
 
     .fc .fc-button-primary:hover {
@@ -576,17 +577,17 @@
     .fc .fc-col-header-cell-cushion {
       color: #0369a1;
       font-weight: bold;
-      font-size: 20px;
-      padding: 7px 2px;
+      font-size: 18px;
+      padding: 6px 2px;
       text-decoration: none;
       white-space: nowrap;
     }
 
     .fc .fc-daygrid-day-number {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: bold;
       color: #1e293b;
-      padding: 5px 8px;
+      padding: 4px 6px;
       text-decoration: none;
     }
 
@@ -605,8 +606,8 @@
       border: none !important;
       border-left: 4px solid #38bdf8 !important;
       border-radius: 6px !important;
-      padding: 3px 8px !important;
-      font-size: 19px !important;
+      padding: 2px 6px !important;
+      font-size: 17px !important;
       font-weight: bold !important;
       margin-bottom: 2px;
     }
@@ -633,6 +634,14 @@
     .modal-header-sky {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .modal-header-sky .btn-close {
+      flex-shrink: 0;
+      margin: 2px 0 0 0 !important;
+      padding: 8px;
+      opacity: 0.95;
     }
     #editTaskModal {
       z-index: 1075;
@@ -684,12 +693,12 @@
       background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
       border: 1px solid #bae6fd;
       border-radius: 14px;
-      padding: 14px 18px;
+      padding: 12px 16px;
     }
 
     .detail-stat-box {
       border-radius: 14px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       border: 1.5px solid transparent;
       background: #ffffff;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.06);
@@ -733,15 +742,15 @@
       width: 100%;
       border: none !important;
       border-radius: 10px !important;
-      padding: 9px 14px;
-      font-size: 21px;
+      padding: 8px 12px;
+      font-size: 20px;
       font-weight: bold;
       color: #0c4a6e;
       background-color: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       transition: all 0.2s ease;
       white-space: nowrap;
     }
@@ -765,9 +774,9 @@
     .tab-count-pill {
       background-color: rgba(255, 255, 255, 0.85);
       color: #0f172a;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: bold;
-      padding: 1px 10px;
+      padding: 1px 9px;
       border-radius: 999px;
     }
 
@@ -779,14 +788,14 @@
     .table th {
       background-color: #e0f2fe;
       color: #0c4a6e;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       text-align: center !important;
       vertical-align: middle !important;
       white-space: nowrap;
     }
     .table td {
-      font-size: 20px;
+      font-size: 19px;
       color: #0f172a;
       text-align: center;
       vertical-align: middle;
@@ -794,7 +803,7 @@
     .table td.col-name {
       text-align: left !important;
       white-space: nowrap;
-      min-width: 240px;
+      min-width: 220px;
       padding-left: 14px !important;
       padding-right: 14px !important;
     }
@@ -802,7 +811,7 @@
       text-align: left !important;
     }
     .form-control, .form-select {
-      font-size: 20px;
+      font-size: 19px;
       border-radius: 8px;
       color: #0f172a;
       border-color: #bae6fd;
@@ -814,8 +823,8 @@
     .badge-ontime {
       background-color: #15803d;
       color: #ffffff;
-      font-size: 17px;
-      padding: 3px 10px;
+      font-size: 16px;
+      padding: 3px 9px;
       border-radius: 6px;
       white-space: nowrap;
       display: inline-block;
@@ -823,8 +832,8 @@
     .badge-late {
       background-color: #b91c1c;
       color: #ffffff;
-      font-size: 17px;
-      padding: 3px 10px;
+      font-size: 16px;
+      padding: 3px 9px;
       border-radius: 6px;
       white-space: nowrap;
       display: inline-block;
@@ -832,8 +841,8 @@
     .badge-pending-task {
       background-color: #64748b;
       color: #ffffff;
-      font-size: 17px;
-      padding: 3px 10px;
+      font-size: 16px;
+      padding: 3px 9px;
       border-radius: 6px;
       white-space: nowrap;
       display: inline-block;
@@ -848,21 +857,23 @@
     .mobile-item-card {
       background: #ffffff;
       border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 12px 14px;
-      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
-      margin-bottom: 10px;
+      border-radius: 12px;
+      padding: 11px 13px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.07);
+      margin-bottom: 9px;
     }
     .mobile-card-title {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: bold;
       color: #0c4a6e;
       line-height: 1.25;
+      word-break: break-word;
     }
     .mobile-card-sub {
-      font-size: 17px;
+      font-size: 16px;
       color: #475569;
       line-height: 1.25;
+      word-break: break-word;
     }
 
     .mobile-bottom-nav {
@@ -876,49 +887,50 @@
         align-items: center;
       }
       .login-card {
-        border-radius: 22px;
+        border-radius: 20px;
         max-width: 100%;
       }
       .login-banner {
-        padding: 24px 18px 20px;
+        padding: 20px 16px 16px;
       }
       .login-icon-badge {
-        width: 70px;
-        height: 70px;
-        font-size: 32px;
-        border-radius: 20px;
+        width: 58px;
+        height: 58px;
+        font-size: 26px;
+        border-radius: 16px;
+        margin-bottom: 10px;
       }
       .login-title {
-        font-size: 27px;
+        font-size: 23px;
       }
       .login-subtitle {
-        font-size: 19px;
+        font-size: 16px;
       }
       .login-form-body {
-        padding: 20px 18px 24px;
+        padding: 16px 16px 20px;
       }
       .login-label {
-        font-size: 21px;
+        font-size: 18px;
       }
       .login-input-group .form-control {
-        height: 52px;
-        font-size: 21px;
+        height: 44px;
+        font-size: 17px;
       }
       .btn-login-submit {
-        font-size: 23px;
-        padding: 11px 16px;
+        font-size: 19px;
+        padding: 9px 14px;
       }
 
       body {
-        font-size: 17px;
-        padding-bottom: 76px;
+        font-size: 16px;
+        padding-bottom: 70px;
         background: linear-gradient(180deg, #e0f2fe 0%, #f4faff 45%, #eaf4ff 100%);
       }
       .app-header {
         padding: 8px 0;
-        border-bottom-left-radius: 16px;
-        border-bottom-right-radius: 16px;
-        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
+        border-bottom-left-radius: 14px;
+        border-bottom-right-radius: 14px;
+        box-shadow: 0 5px 14px rgba(2, 132, 199, 0.22);
       }
       .app-header-inner {
         flex-direction: row;
@@ -932,7 +944,7 @@
         justify-content: flex-start;
       }
       .app-title {
-        font-size: 17px;
+        font-size: 16px;
       }
       .user-pill {
         display: none !important;
@@ -946,9 +958,9 @@
         display: none !important;
       }
       .btn-logout {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: bold;
-        padding: 4px 9px;
+        padding: 4px 8px;
         border-radius: 999px;
         background-color: rgba(255, 255, 255, 0.22);
         border: 1px solid rgba(255, 255, 255, 0.45);
@@ -959,15 +971,15 @@
         bottom: 0;
         left: 0;
         right: 0;
-        height: 62px;
-        background: rgba(255, 255, 255, 0.96);
+        height: 58px;
+        background: rgba(255, 255, 255, 0.97);
         backdrop-filter: blur(10px);
         border-top: 1px solid #bae6fd;
-        box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.14);
+        box-shadow: 0 -4px 16px rgba(2, 132, 199, 0.14);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         z-index: 1040;
-        padding: 4px 6px env(safe-area-inset-bottom, 4px);
+        padding: 3px 5px env(safe-area-inset-bottom, 3px);
       }
       .mobile-nav-btn {
         border: none;
@@ -978,15 +990,15 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
-        border-radius: 12px;
-        padding: 4px 2px;
-        font-size: 14px;
+        border-radius: 10px;
+        padding: 3px 2px;
+        font-size: 13px;
         font-weight: bold;
-        line-height: 1.1;
+        line-height: 1.05;
         transition: all 0.15s ease;
       }
       .mobile-nav-btn i {
-        font-size: 17px;
+        font-size: 15px;
       }
       .mobile-nav-btn.active {
         color: #0284c7;
@@ -995,35 +1007,89 @@
       .mobile-nav-btn.nav-add-highlight {
         color: #ffffff;
         background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-        box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
       }
 
+      /* ให้ทุก Modal รวมถึง editTaskModal / addTaskModal / taskDetailModal เต็มจอมือถือและอ่านง่าย */
+      .modal-dialog,
       .modal-expanded-screen .modal-dialog {
-        max-width: 100vw;
-        width: 100vw;
-        margin: 0;
-        height: 100vh;
+        max-width: 100vw !important;
+        width: 100vw !important;
+        margin: 0 !important;
+        height: 100dvh !important;
       }
+      .modal-content,
       .modal-expanded-screen .modal-content {
-        border-radius: 0;
+        height: 100% !important;
+        border-radius: 0 !important;
+        border: none !important;
+      }
+      .modal-header {
+        padding: 10px 14px !important;
+      }
+      .modal-header .modal-title {
+        font-size: 20px !important;
+        line-height: 1.2 !important;
+      }
+      .modal-body {
+        padding: 12px 14px !important;
+        font-size: 16px !important;
+        overflow-y: auto;
+      }
+      .modal-body .form-label {
+        font-size: 17px !important;
+        margin-bottom: 4px !important;
+      }
+      .modal-body .form-control,
+      .modal-body .form-select {
+        font-size: 16px !important;
+        padding: 7px 10px !important;
+      }
+      .modal-body .btn,
+      .detail-meta-card .btn {
+        font-size: 15px !important;
+        padding: 5px 10px !important;
+      }
+      .detail-meta-card {
+        padding: 10px 12px !important;
+      }
+      .detail-stat-box .fs-2 {
+        font-size: 24px !important;
+      }
+      .detail-stat-box .fs-6 {
+        font-size: 14px !important;
+      }
+      #detailTaskTitle {
+        font-size: 20px !important;
+        white-space: normal !important;
+      }
+      #detailDueDateBadge,
+      #detailTargetBadge {
+        font-size: 13px !important;
+        white-space: normal !important;
+        text-align: left;
       }
 
       .dept-checklist-grid {
         grid-template-columns: 1fr;
+        max-height: 180px;
+      }
+      .dept-checklist-item .form-check-label {
+        font-size: 16px !important;
       }
 
       .dashboard-panel {
-        padding: 11px;
-        border-radius: 16px;
+        padding: 10px;
+        border-radius: 14px;
       }
       .dashboard-header-row {
         flex-wrap: nowrap !important;
         justify-content: space-between !important;
         gap: 6px !important;
-        margin-bottom: 8px !important;
+        margin-bottom: 7px !important;
       }
       .dashboard-heading {
-        font-size: 18px;
+        font-size: 17px;
       }
       .dashboard-hint-badge {
         font-size: 12px;
@@ -1031,106 +1097,107 @@
       }
 
       .kpi-hero-card {
-        padding: 10px 11px;
-        border-radius: 14px;
+        padding: 9px 10px;
+        border-radius: 12px;
         gap: 4px;
       }
       .kpi-hero-label {
-        font-size: 16px;
+        font-size: 15px;
       }
       .kpi-hero-value {
-        font-size: 26px;
+        font-size: 24px;
         margin-top: 1px;
       }
       .kpi-hero-unit {
-        font-size: 15px;
+        font-size: 14px;
       }
       .kpi-hero-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 15px;
-        border-radius: 10px;
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+        border-radius: 9px;
       }
 
       .progress-hero-box {
-        padding: 9px 11px;
-        border-radius: 14px;
-        margin-top: 9px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        margin-top: 8px;
       }
       .progress-title-text {
-        font-size: 16px;
+        font-size: 15px;
       }
       .progress-count-pill {
-        font-size: 14px;
+        font-size: 13px;
         padding: 1px 7px;
       }
       .progress-pct-badge {
-        font-size: 15px;
-        padding: 1px 9px;
+        font-size: 14px;
+        padding: 1px 8px;
       }
       .progress {
-        height: 11px;
+        height: 10px;
       }
 
       .calendar-shell {
-        padding: 10px 8px;
-        border-radius: 16px;
+        padding: 9px 7px;
+        border-radius: 14px;
       }
       .calendar-heading {
-        font-size: 18px;
+        font-size: 17px;
       }
       .calendar-sub-note {
-        font-size: 14px;
+        font-size: 13px;
         white-space: normal;
       }
       .fc .fc-header-toolbar {
         padding: 5px;
         gap: 5px;
         border-radius: 10px;
+        margin-bottom: 8px !important;
       }
       .fc .fc-toolbar-chunk {
         width: 100%;
         justify-content: space-between;
       }
       .fc .fc-toolbar-title {
-        font-size: 18px !important;
+        font-size: 17px !important;
       }
       .fc .fc-button-primary {
-        font-size: 14px !important;
-        padding: 3px 7px !important;
+        font-size: 13px !important;
+        padding: 3px 6px !important;
       }
       .fc .fc-button-group .fc-button-primary {
         flex: 1;
-        font-size: 14px !important;
+        font-size: 13px !important;
         padding: 3px 5px !important;
       }
       .fc .fc-col-header-cell-cushion {
         font-size: 13px;
         padding: 3px 0;
-        letter-spacing: -0.4px;
+        letter-spacing: -0.3px;
       }
       .fc .fc-daygrid-day-number {
-        font-size: 14px;
+        font-size: 13px;
         padding: 2px 3px;
       }
       .fc-event {
-        font-size: 13px !important;
+        font-size: 12px !important;
         padding: 1px 3px !important;
         border-left-width: 3px !important;
       }
 
       .segmented-tabs {
         gap: 6px;
-        padding: 5px;
-        border-radius: 12px;
+        padding: 4px;
+        border-radius: 11px;
       }
       .segmented-tabs .nav-link {
-        font-size: 16px;
+        font-size: 15px;
         padding: 6px 5px;
         gap: 4px;
       }
       .tab-count-pill {
-        font-size: 14px;
+        font-size: 13px;
         padding: 1px 6px;
       }
 
@@ -1139,8 +1206,8 @@
         overflow-x: auto;
       }
       .nav-tabs:not(.segmented-tabs) .nav-link {
-        font-size: 16px;
-        padding: 6px 9px;
+        font-size: 15px;
+        padding: 6px 8px;
       }
     }
   </style>
@@ -1319,7 +1386,7 @@
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body p-4">
           <form id="formAddTask">
@@ -1395,7 +1462,7 @@
               <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
               <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น แนบไฟล์ PDF"></textarea>
             </div>
-            <div class="text-end mt-4">
+            <div class="text-end mt-3 d-flex justify-content-end gap-2">
               <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
               <button type="submit" class="btn btn-sky">บันทึกกำหนดส่งงาน</button>
             </div>
@@ -1411,7 +1478,7 @@
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขกำหนดส่งงาน</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body p-4">
           <form id="formEditTask">
@@ -1487,7 +1554,7 @@
               <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
               <textarea class="form-control" id="editTaskDesc" rows="2"></textarea>
             </div>
-            <div class="text-end mt-4">
+            <div class="text-end mt-3 d-flex justify-content-end gap-2">
               <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
               <button type="submit" class="btn btn-sky">บันทึกการแก้ไข</button>
             </div>
@@ -1503,7 +1570,7 @@
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body p-3 p-md-4" id="dayModalBody"></div>
       </div>
@@ -1515,14 +1582,14 @@
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <div class="min-w-0">
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
               <span class="badge bg-light text-dark fs-6" id="detailDueDateBadge">กำหนดส่ง: -</span>
               <span class="badge bg-info text-dark fs-6" id="detailTargetBadge">กลุ่มผู้ส่ง: ครูทั้งหมด</span>
             </div>
-            <h4 class="modal-title fw-bold fs-3 mb-0 text-truncate" id="detailTaskTitle">-</h4>
+            <h4 class="modal-title fw-bold fs-3 mb-0" id="detailTaskTitle">-</h4>
           </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="detail-meta-card d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -1636,7 +1703,7 @@
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงาน</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="row g-2 mb-3">
@@ -1680,7 +1747,7 @@
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="ปิด"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="row g-2 g-md-3 mb-3">
