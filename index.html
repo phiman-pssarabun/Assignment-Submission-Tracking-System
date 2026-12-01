@@ -79,7 +79,8 @@
 
     /* ================= หน้าจอ LOGIN ================= */
     #loginScreen {
-      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -614,6 +615,55 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
     }
 
+    /* FullCalendar List View (รายการทั้งเดือน) */
+    .fc .fc-list {
+      border: 1px solid #bae6fd !important;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .fc .fc-list-day-cushion,
+    .fc .fc-list-day th {
+      background-color: #e0f2fe !important;
+      color: #0c4a6e !important;
+      font-size: 20px !important;
+      font-weight: bold !important;
+    }
+    .fc .fc-list-day-text,
+    .fc .fc-list-day-side-text {
+      color: #0c4a6e !important;
+      text-decoration: none !important;
+      font-weight: bold !important;
+    }
+    .fc .fc-list-event {
+      cursor: pointer;
+      background-color: #ffffff !important;
+    }
+    .fc .fc-list-event:hover td {
+      background-color: #f0f9ff !important;
+    }
+    .fc .fc-list-event-dot {
+      border-color: #0284c7 !important;
+    }
+    .fc .fc-list-event-title a {
+      color: #0c4a6e !important;
+      font-weight: bold !important;
+      text-decoration: none !important;
+      font-size: 20px;
+    }
+    .fc .fc-list-event-time {
+      color: #0369a1 !important;
+      font-weight: bold;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+    .fc .fc-list-empty {
+      background-color: #f8fcff !important;
+      color: #475569 !important;
+      font-size: 20px !important;
+      padding: 24px 12px !important;
+    }
+
     /* ================= EXPANDED MODALS ================= */
     .modal-expanded-screen .modal-dialog {
       max-width: 96vw;
@@ -624,8 +674,26 @@
     .modal-expanded-screen .modal-content {
       height: 100%;
       border-radius: 18px;
+      display: flex;
+      flex-direction: column;
     }
     .modal-expanded-screen .modal-body {
+      flex: 1 1 auto;
+      overflow-y: auto;
+    }
+
+    .modal-resizable-lg .modal-dialog {
+      max-width: min(94vw, 960px);
+      width: min(94vw, 960px);
+      margin: 16px auto;
+    }
+    .modal-resizable-lg .modal-content {
+      border-radius: 18px;
+      max-height: calc(100dvh - 32px);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-resizable-lg .modal-body {
       flex: 1 1 auto;
       overflow-y: auto;
     }
@@ -872,30 +940,57 @@
     /* ================= MOBILE APP STYLE (<= 767.98px) ================= */
     @media (max-width: 767.98px) {
       #loginScreen {
-        padding: 14px 12px;
-        align-items: center;
+        min-height: 100dvh;
+        height: 100dvh;
+        width: 100vw;
+        padding: 0;
+        align-items: stretch;
+        justify-content: stretch;
+        background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 34%, #f0f9ff 34%, #eaf4ff 100%);
       }
       .login-card {
-        border-radius: 22px;
+        border-radius: 0;
         max-width: 100%;
+        width: 100%;
+        min-height: 100dvh;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
       }
       .login-banner {
-        padding: 24px 18px 20px;
+        padding: 28px 20px 26px;
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+        box-shadow: 0 10px 24px rgba(12, 74, 110, 0.22);
       }
       .login-icon-badge {
-        width: 70px;
-        height: 70px;
-        font-size: 32px;
+        width: 68px;
+        height: 68px;
+        font-size: 30px;
         border-radius: 20px;
+        margin-bottom: 12px;
       }
       .login-title {
         font-size: 27px;
+        line-height: 1.15;
       }
       .login-subtitle {
         font-size: 19px;
+        line-height: 1.25;
       }
       .login-form-body {
-        padding: 20px 18px 24px;
+        flex: 1 1 auto;
+        margin: -14px 14px 16px;
+        background: #ffffff;
+        border-radius: 22px;
+        border: 1.5px solid #93c5fd;
+        box-shadow: 0 12px 28px rgba(2, 132, 199, 0.14);
+        padding: 22px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       }
       .login-label {
         font-size: 21px;
@@ -906,16 +1001,18 @@
       }
       .btn-login-submit {
         font-size: 23px;
-        padding: 11px 16px;
+        padding: 12px 16px;
+        border-radius: 14px;
       }
 
       body {
-        font-size: 17px;
-        padding-bottom: 76px;
+        font-size: 18px;
+        line-height: 1.3;
+        padding-bottom: 66px;
         background: linear-gradient(180deg, #e0f2fe 0%, #f4faff 45%, #eaf4ff 100%);
       }
       .app-header {
-        padding: 8px 0;
+        padding: 7px 0;
         border-bottom-left-radius: 16px;
         border-bottom-right-radius: 16px;
         box-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
@@ -932,7 +1029,7 @@
         justify-content: flex-start;
       }
       .app-title {
-        font-size: 17px;
+        font-size: 19px;
       }
       .user-pill {
         display: none !important;
@@ -946,9 +1043,9 @@
         display: none !important;
       }
       .btn-logout {
-        font-size: 14px;
+        font-size: 16px;
         font-weight: bold;
-        padding: 4px 9px;
+        padding: 4px 10px;
         border-radius: 999px;
         background-color: rgba(255, 255, 255, 0.22);
         border: 1px solid rgba(255, 255, 255, 0.45);
@@ -959,15 +1056,15 @@
         bottom: 0;
         left: 0;
         right: 0;
-        height: 62px;
-        background: rgba(255, 255, 255, 0.96);
+        height: 58px;
+        background: rgba(255, 255, 255, 0.97);
         backdrop-filter: blur(10px);
         border-top: 1px solid #bae6fd;
         box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.14);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         z-index: 1040;
-        padding: 4px 6px env(safe-area-inset-bottom, 4px);
+        padding: 3px 6px env(safe-area-inset-bottom, 3px);
       }
       .mobile-nav-btn {
         border: none;
@@ -978,15 +1075,15 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
-        border-radius: 12px;
-        padding: 4px 2px;
-        font-size: 14px;
+        border-radius: 11px;
+        padding: 3px 2px;
+        font-size: 15px;
         font-weight: bold;
-        line-height: 1.1;
+        line-height: 1.05;
         transition: all 0.15s ease;
       }
       .mobile-nav-btn i {
-        font-size: 17px;
+        font-size: 16px;
       }
       .mobile-nav-btn.active {
         color: #0284c7;
@@ -998,14 +1095,30 @@
         box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
       }
 
-      .modal-expanded-screen .modal-dialog {
-        max-width: 100vw;
-        width: 100vw;
-        margin: 0;
-        height: 100vh;
+      .modal-dialog,
+      .modal-expanded-screen .modal-dialog,
+      .modal-resizable-lg .modal-dialog {
+        max-width: 100vw !important;
+        width: 100vw !important;
+        margin: 0 !important;
+        height: 100dvh !important;
       }
-      .modal-expanded-screen .modal-content {
-        border-radius: 0;
+      .modal-content,
+      .modal-expanded-screen .modal-content,
+      .modal-resizable-lg .modal-content {
+        height: 100% !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        border: none !important;
+      }
+      .modal-header {
+        padding: 10px 14px !important;
+      }
+      .modal-header .modal-title {
+        font-size: 22px !important;
+      }
+      .modal-body {
+        padding: 12px 14px !important;
       }
 
       .dept-checklist-grid {
@@ -1013,37 +1126,38 @@
       }
 
       .dashboard-panel {
-        padding: 11px;
-        border-radius: 16px;
+        padding: 9px 10px;
+        border-radius: 14px;
+        margin-bottom: 8px !important;
       }
       .dashboard-header-row {
         flex-wrap: nowrap !important;
         justify-content: space-between !important;
         gap: 6px !important;
-        margin-bottom: 8px !important;
+        margin-bottom: 6px !important;
       }
       .dashboard-heading {
-        font-size: 18px;
+        font-size: 20px;
       }
       .dashboard-hint-badge {
-        font-size: 12px;
-        padding: 2px 7px;
+        font-size: 14px;
+        padding: 2px 8px;
       }
 
       .kpi-hero-card {
-        padding: 10px 11px;
-        border-radius: 14px;
+        padding: 8px 10px;
+        border-radius: 12px;
         gap: 4px;
       }
       .kpi-hero-label {
-        font-size: 16px;
+        font-size: 17px;
       }
       .kpi-hero-value {
-        font-size: 26px;
+        font-size: 28px;
         margin-top: 1px;
       }
       .kpi-hero-unit {
-        font-size: 15px;
+        font-size: 16px;
       }
       .kpi-hero-icon {
         width: 34px;
@@ -1053,70 +1167,99 @@
       }
 
       .progress-hero-box {
-        padding: 9px 11px;
-        border-radius: 14px;
-        margin-top: 9px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        margin-top: 8px;
       }
       .progress-title-text {
-        font-size: 16px;
+        font-size: 17px;
       }
       .progress-count-pill {
-        font-size: 14px;
-        padding: 1px 7px;
+        font-size: 15px;
+        padding: 1px 8px;
       }
       .progress-pct-badge {
-        font-size: 15px;
-        padding: 1px 9px;
+        font-size: 17px;
+        padding: 1px 10px;
       }
       .progress {
-        height: 11px;
+        height: 10px;
       }
 
       .calendar-shell {
-        padding: 10px 8px;
-        border-radius: 16px;
+        padding: 9px 8px;
+        border-radius: 14px;
+      }
+      .calendar-shell .border-bottom {
+        margin-bottom: 6px !important;
+        padding-bottom: 5px !important;
       }
       .calendar-heading {
-        font-size: 18px;
+        font-size: 20px;
       }
       .calendar-sub-note {
-        font-size: 14px;
+        font-size: 15px;
         white-space: normal;
       }
       .fc .fc-header-toolbar {
         padding: 5px;
         gap: 5px;
         border-radius: 10px;
+        margin-bottom: 8px !important;
       }
       .fc .fc-toolbar-chunk {
         width: 100%;
         justify-content: space-between;
       }
       .fc .fc-toolbar-title {
-        font-size: 18px !important;
+        font-size: 20px !important;
       }
       .fc .fc-button-primary {
-        font-size: 14px !important;
-        padding: 3px 7px !important;
+        font-size: 15px !important;
+        padding: 3px 8px !important;
       }
       .fc .fc-button-group .fc-button-primary {
         flex: 1;
-        font-size: 14px !important;
-        padding: 3px 5px !important;
+        font-size: 15px !important;
+        padding: 3px 6px !important;
       }
       .fc .fc-col-header-cell-cushion {
-        font-size: 13px;
+        font-size: 15px;
         padding: 3px 0;
-        letter-spacing: -0.4px;
+        letter-spacing: -0.2px;
       }
       .fc .fc-daygrid-day-number {
-        font-size: 14px;
-        padding: 2px 3px;
+        font-size: 16px;
+        padding: 2px 4px;
+      }
+      .fc .fc-daygrid-day-frame {
+        min-height: 40px !important;
       }
       .fc-event {
-        font-size: 13px !important;
-        padding: 1px 3px !important;
+        font-size: 14px !important;
+        padding: 1px 4px !important;
         border-left-width: 3px !important;
+      }
+      .fc .fc-list-day-cushion,
+      .fc .fc-list-day th {
+        font-size: 17px !important;
+        padding: 6px 10px !important;
+      }
+      .fc .fc-list-event-title a {
+        font-size: 17px;
+      }
+      .fc .fc-list-event-time {
+        font-size: 15px;
+      }
+      .fc .fc-list-empty {
+        font-size: 17px !important;
+      }
+
+      .mobile-card-title {
+        font-size: 19px;
+      }
+      .mobile-card-sub {
+        font-size: 17px;
       }
 
       .segmented-tabs {
@@ -1125,13 +1268,13 @@
         border-radius: 12px;
       }
       .segmented-tabs .nav-link {
-        font-size: 16px;
-        padding: 6px 5px;
+        font-size: 17px;
+        padding: 6px 6px;
         gap: 4px;
       }
       .tab-count-pill {
-        font-size: 14px;
-        padding: 1px 6px;
+        font-size: 15px;
+        padding: 1px 7px;
       }
 
       .nav-tabs:not(.segmented-tabs) {
@@ -1139,8 +1282,8 @@
         overflow-x: auto;
       }
       .nav-tabs:not(.segmented-tabs) .nav-link {
-        font-size: 16px;
-        padding: 6px 9px;
+        font-size: 17px;
+        padding: 6px 10px;
       }
     }
   </style>
@@ -1406,7 +1549,7 @@
   </div>
 
   <!-- Modal 1.5: แก้ไขกำหนดส่งงาน -->
-  <div class="modal fade" id="editTaskModal" tabindex="-1">
+  <div class="modal fade modal-resizable-lg" id="editTaskModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
@@ -1782,7 +1925,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbxGeryxMhGYgfwRuNQNxZsPYLVw6aQlvM2DOv1QFbugVOdlQZuEQsZA2UwijGZkH3pn/exec';
     const AUTH_STORAGE_KEY = 'ps_teacher_task_auth_user';
@@ -2019,10 +2162,31 @@
           month: 'ปฏิทินเดือน',
           list: 'รายการทั้งเดือน'
         },
+        noEventsContent: 'ไม่มีรายการกำหนดส่งงานในเดือนนี้',
+        viewDidMount: function() {
+          setTimeout(() => calendar && calendar.updateSize(), 40);
+        },
+        eventDidMount: function(info) {
+          if (info.view && info.view.type === 'listMonth') {
+            const task = allTasks.find(t => String(t.TaskID) === String(info.event.id));
+            const titleEl = info.el.querySelector('.fc-list-event-title');
+            if (task && titleEl) {
+              const targetLabel = getTaskTargetLabel(task);
+              const existingMeta = titleEl.querySelector('.fc-list-task-meta');
+              if (!existingMeta) {
+                const metaSpan = document.createElement('div');
+                metaSpan.className = 'fc-list-task-meta text-secondary fs-6 fw-normal mt-1';
+                metaSpan.innerText = `${targetLabel}${task.Description ? ' • ' + task.Description : ''}`;
+                titleEl.appendChild(metaSpan);
+              }
+            }
+          }
+        },
         dateClick: function(info) {
           showTasksOnDate(normalizeDateKey(info.dateStr));
         },
         eventClick: function(info) {
+          info.jsEvent.preventDefault();
           selectTask(info.event.id);
         }
       });
@@ -2061,13 +2225,15 @@
         const data = await res.json();
         if (data.status === 'success') {
           allTeachers = data.teachers || [];
-          allTasks = (data.tasks || []).map(t => ({
-            ...t,
-            DueDate: normalizeDateKey(t.DueDate),
-            TargetType: t.TargetType || 'ALL',
-            TargetDepartments: t.TargetDepartments || '',
-            TargetTeacherIds: t.TargetTeacherIds || ''
-          }));
+          allTasks = (data.tasks || [])
+            .map(t => ({
+              ...t,
+              DueDate: normalizeDateKey(t.DueDate),
+              TargetType: t.TargetType || 'ALL',
+              TargetDepartments: t.TargetDepartments || '',
+              TargetTeacherIds: t.TargetTeacherIds || ''
+            }))
+            .filter(t => Boolean(t.TaskID) && Boolean(t.DueDate));
           allSubmissions = data.submissions || [];
 
           populateDepartments();
@@ -2589,27 +2755,27 @@
       const teacher = allTeachers.find(t => String(t.TeacherID) === String(teacherId));
 
       if (!teacher) {
-        document.getElementById('indTeacherName').innerText = 'กรุณาเลือกครูผู้สอน';
+        document.getElementById('indTeacherName').innerText = '-';
         document.getElementById('indTeacherDept').innerText = 'กลุ่มสาระฯ: -';
         document.getElementById('indCompletionBadge').innerHTML = '';
-        document.getElementById('indStatTotal').innerHTML = `0 <span class="fs-6 fw-normal">รายการ</span>`;
-        document.getElementById('indStatSub').innerHTML = `0 <span class="fs-6 fw-normal">รายการ</span>`;
-        document.getElementById('indStatPen').innerHTML = `0 <span class="fs-6 fw-normal">รายการ</span>`;
+        document.getElementById('indStatTotal').innerHTML = '0 <span class="fs-6 fw-normal">รายการ</span>';
+        document.getElementById('indStatSub').innerHTML = '0 <span class="fs-6 fw-normal">รายการ</span>';
+        document.getElementById('indStatPen').innerHTML = '0 <span class="fs-6 fw-normal">รายการ</span>';
         document.getElementById('indTabSubCount').innerText = '0';
         document.getElementById('indTabPenCount').innerText = '0';
         document.getElementById('tbodyIndSubmitted').innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
-        document.getElementById('tbodyIndPending').innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
         document.getElementById('cardsIndSubmitted').innerHTML = '<div class="text-center text-secondary py-3">กรุณาเลือกครูผู้สอน</div>';
+        document.getElementById('tbodyIndPending').innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-4">กรุณาเลือกครูผู้สอน</td></tr>';
         document.getElementById('cardsIndPending').innerHTML = '<div class="text-center text-secondary py-3">กรุณาเลือกครูผู้สอน</div>';
         return;
       }
 
-      document.getElementById('indTeacherName').innerText = teacher.FullName;
+      document.getElementById('indTeacherName').innerText = teacher.FullName || '-';
       document.getElementById('indTeacherDept').innerText = `กลุ่มสาระฯ: ${teacher.Department || '-'}`;
 
       const assignedTasks = allTasks.filter(task => {
-        const assignedList = getTaskTargetTeachers(task);
-        return assignedList.some(t => String(t.TeacherID) === String(teacher.TeacherID));
+        const targets = getTaskTargetTeachers(task);
+        return targets.some(t => String(t.TeacherID) === String(teacher.TeacherID));
       });
 
       const submittedTasks = [];
@@ -2617,7 +2783,8 @@
 
       assignedTasks.forEach(task => {
         const sub = allSubmissions.find(
-          s => String(s.TaskID) === String(task.TaskID) && String(s.TeacherID) === String(teacher.TeacherID)
+          s => String(s.TaskID) === String(task.TaskID) &&
+               String(s.TeacherID) === String(teacher.TeacherID)
         );
         if (sub && sub.Status === 'ส่งแล้ว') {
           submittedTasks.push({
@@ -2710,13 +2877,18 @@
     function updateCalendarEvents() {
       if (!calendar) return;
       calendar.removeAllEvents();
-      const events = allTasks.map(t => ({
-        id: t.TaskID,
-        title: t.Title,
-        start: t.DueDate,
-        allDay: true
-      }));
+      const events = allTasks
+        .filter(t => t && t.DueDate)
+        .map(t => ({
+          id: String(t.TaskID),
+          title: String(t.Title || 'รายการกำหนดส่งงาน'),
+          start: normalizeDateKey(t.DueDate),
+          allDay: true
+        }));
       calendar.addEventSource(events);
+      if (calendar.view && calendar.view.type === 'listMonth') {
+        calendar.render();
+      }
     }
 
     function showTasksOnDate(dateStr) {
