@@ -77,7 +77,7 @@
       margin: 0;
     }
 
-    /* ================= หน้าจอ LOGIN (ทางการ ไม่มุมโค้ง) ================= */
+    /* ================= หน้าจอ LOGIN (โทนฟ้าเดียวกับระบบ ไม่มุมโค้ง) ================= */
     #loginScreen {
       min-height: 100dvh;
       width: 100%;
@@ -85,38 +85,38 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
     }
 
     .login-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       background: #ffffff;
       border-radius: 0;
-      border: 1.5px solid #1e3a8a;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      border: 1.5px solid #0284c7;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16);
       overflow: hidden;
     }
 
     .login-banner {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0c4a6e 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
-      padding: 26px 22px 22px;
+      padding: 26px 20px 22px;
       text-align: center;
-      border-bottom: 3px solid #0284c7;
+      border-bottom: 3px solid #0369a1;
     }
 
     .login-icon-badge {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       margin: 0 auto 12px;
       border-radius: 0;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      font-size: 30px;
     }
 
     .login-title {
@@ -124,24 +124,27 @@
       font-weight: bold;
       margin: 0 0 6px;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .login-subtitle {
       font-size: 19px;
       margin: 0;
-      opacity: 0.92;
+      opacity: 0.95;
+      white-space: nowrap;
     }
 
     .login-form-body {
       padding: 24px;
       border-radius: 0;
+      background: #ffffff;
     }
 
     .login-label {
       display: block;
       font-size: 21px;
       font-weight: bold;
-      color: #0f172a;
+      color: #0c4a6e;
       margin-bottom: 6px;
     }
 
@@ -154,7 +157,7 @@
       left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      color: #1e3a8a;
+      color: #0284c7;
       font-size: 19px;
       z-index: 4;
     }
@@ -165,8 +168,8 @@
       height: 50px;
       font-size: 21px;
       border-radius: 0;
-      border: 1px solid #94a3b8;
-      background-color: #ffffff;
+      border: 1px solid #7dd3fc;
+      background-color: #f8fcff;
     }
 
     .btn-toggle-pass {
@@ -176,25 +179,25 @@
       transform: translateY(-50%);
       background: transparent;
       border: none;
-      color: #475569;
+      color: #0369a1;
       font-size: 19px;
       z-index: 4;
       padding: 6px;
     }
 
     .btn-login-submit {
-      background: linear-gradient(135deg, #1e3a8a 0%, #0c4a6e 100%);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
       font-size: 22px;
       font-weight: bold;
-      border: 1px solid #0c4a6e;
+      border: 1px solid #0284c7;
       border-radius: 0;
       padding: 11px 20px;
       width: 100%;
       transition: all 0.2s ease;
     }
     .btn-login-submit:hover {
-      background: #0f172a;
+      background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
       color: #ffffff;
     }
 
@@ -278,13 +281,14 @@
     }
 
     .btn-logout {
-      background-color: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
+      background-color: #ffffff;
+      color: #0369a1;
       font-size: 19px;
       font-weight: bold;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 10px;
       padding: 6px 14px;
+      box-shadow: 0 2px 6px rgba(12, 74, 110, 0.14);
       transition: all 0.2s ease;
       white-space: nowrap;
       display: inline-flex;
@@ -292,9 +296,9 @@
       justify-content: center;
     }
     .btn-logout:hover {
-      background-color: #ef4444;
-      border-color: #ef4444;
-      color: #ffffff;
+      background-color: #e0f2fe;
+      border-color: #ffffff;
+      color: #0c4a6e;
     }
 
     .btn-sky {
@@ -972,16 +976,16 @@
       display: none;
     }
 
-    /* ================= MOBILE APP STYLE (<= 991.98px หรือ .is-mobile-view) ================= */
+    /* ================= MOBILE APP STYLE (<= 991.98px) ================= */
     @media (max-width: 991.98px) {
       #loginScreen {
         display: block !important;
         position: relative !important;
         width: 100% !important;
         min-height: 100dvh !important;
-        padding: 0 0 24px 0 !important;
+        padding: 0 0 20px 0 !important;
         margin: 0 !important;
-        background: #f1f5f9 !important;
+        background: #f0f9ff !important;
       }
       #loginScreen.d-none {
         display: none !important;
@@ -992,58 +996,59 @@
         width: 100% !important;
         min-height: 100dvh !important;
         border: none !important;
-        border-top: 4px solid #1e3a8a !important;
         box-shadow: none !important;
-        background: #f8fafc !important;
+        background: #f0f9ff !important;
       }
       .login-banner {
-        padding: 24px 16px 20px;
+        padding: 20px 10px 18px;
         border-radius: 0 !important;
-        border-bottom: 3px solid #1e3a8a;
+        border-bottom: 3px solid #0284c7;
         box-shadow: none !important;
       }
       .login-icon-badge {
-        width: 56px;
-        height: 56px;
-        font-size: 24px;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
         border-radius: 0 !important;
         margin-bottom: 8px;
       }
       .login-title {
-        font-size: 21px;
+        font-size: 17px;
         line-height: 1.2;
+        white-space: nowrap;
       }
       .login-subtitle {
-        font-size: 15px;
+        font-size: 13px;
         line-height: 1.25;
+        white-space: nowrap;
       }
       .login-form-body {
-        margin: 14px 12px 0;
+        margin: 12px 10px 0;
         background: #ffffff;
         border-radius: 0 !important;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #bae6fd;
         box-shadow: none !important;
-        padding: 16px 14px;
+        padding: 14px 12px;
       }
       .login-label {
-        font-size: 16px;
+        font-size: 15px;
         margin-bottom: 4px;
       }
       .login-input-group .form-control {
-        height: 42px;
-        font-size: 16px;
+        height: 40px;
+        font-size: 15px;
         border-radius: 0 !important;
       }
       .btn-login-submit {
-        font-size: 17px;
-        padding: 9px 14px;
+        font-size: 16px;
+        padding: 8px 12px;
         border-radius: 0 !important;
       }
 
       body {
-        font-size: 14px;
-        line-height: 1.25;
-        padding-bottom: 58px;
+        font-size: 13px;
+        line-height: 1.22;
+        padding-bottom: 54px;
       }
       .app-header {
         padding: 6px 0;
@@ -1051,16 +1056,21 @@
         margin-bottom: 6px !important;
       }
       .app-title {
-        font-size: 15px;
+        font-size: 14px;
       }
       .user-pill,
       .header-actions .btn-app-light {
         display: none !important;
       }
       .btn-logout {
-        font-size: 13px;
-        padding: 3px 8px;
-        border-radius: 4px;
+        background: #ffffff;
+        color: #0284c7;
+        border: 1px solid #ffffff;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: bold;
+        padding: 3px 10px;
+        box-shadow: 0 2px 6px rgba(12, 74, 110, 0.18);
       }
 
       .mobile-bottom-nav {
@@ -1068,10 +1078,10 @@
         bottom: 0;
         left: 0;
         right: 0;
-        height: 50px;
+        height: 48px;
         background: #ffffff;
-        border-top: 1px solid #cbd5e1;
-        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+        border-top: 1px solid #bae6fd;
+        box-shadow: 0 -2px 10px rgba(2, 132, 199, 0.1);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         z-index: 1040;
@@ -1087,12 +1097,12 @@
         justify-content: center;
         gap: 1px;
         border-radius: 6px;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: bold;
         line-height: 1.05;
       }
       .mobile-nav-btn i {
-        font-size: 14px;
+        font-size: 13px;
       }
       .mobile-nav-btn.active {
         color: #0284c7;
@@ -1100,7 +1110,7 @@
       }
       .mobile-nav-btn.nav-add-highlight {
         color: #ffffff;
-        background: #0284c7;
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
       }
 
       .modal-dialog,
@@ -1120,42 +1130,41 @@
         border: none !important;
       }
       .modal-header {
-        padding: 8px 10px !important;
+        padding: 7px 10px !important;
         flex-wrap: wrap;
       }
       .modal-header .modal-title,
       .modal-header h4.modal-title {
-        font-size: 16px !important;
+        font-size: 15px !important;
         white-space: normal !important;
         word-break: break-word;
       }
       .btn-close-modal-pill {
         padding: 2px 8px;
-        font-size: 13px;
+        font-size: 12px;
         border-radius: 4px;
       }
       .modal-body {
         padding: 8px 10px !important;
       }
       .modal-body .fs-5 {
-        font-size: 14px !important;
+        font-size: 13px !important;
       }
       .modal-body .fs-6 {
-        font-size: 12px !important;
+        font-size: 11px !important;
       }
       .modal-body .form-control,
       .modal-body .form-select {
-        font-size: 14px;
-        padding: 5px 8px;
+        font-size: 13px;
+        padding: 4px 8px;
       }
       .modal-body .btn {
-        font-size: 13px !important;
-        padding: 4px 9px !important;
+        font-size: 12px !important;
+        padding: 4px 8px !important;
       }
 
-      /* แก้ไขชื่อกลุ่มสาระในหน้ารายละเอียดงานไม่ให้ล้นออกนอกจอ */
       #taskDetailModal .modal-header > div.min-w-0 {
-        max-width: calc(100% - 68px);
+        max-width: calc(100% - 64px);
       }
       #detailDueDateBadge,
       #detailTargetBadge {
@@ -1164,102 +1173,163 @@
         white-space: normal !important;
         word-break: break-word;
         text-align: left;
-        font-size: 12px !important;
+        font-size: 11px !important;
         line-height: 1.25;
-        padding: 3px 7px;
+        padding: 2px 6px;
       }
       .filter-toolbar-box {
-        padding: 8px 10px;
+        padding: 7px 9px;
       }
       .filter-toolbar-box .col-auto,
       .filter-toolbar-box .col-12 {
         width: 100%;
       }
       .filter-toolbar-box label {
-        font-size: 14px !important;
+        font-size: 13px !important;
         white-space: normal !important;
       }
 
       .dashboard-panel {
-        padding: 8px 10px;
+        padding: 7px 9px;
         border-radius: 10px;
-        margin-bottom: 8px !important;
+        margin-bottom: 7px !important;
       }
       .dashboard-heading {
-        font-size: 15px;
+        font-size: 14px;
       }
       .dashboard-hint-badge {
         font-size: 11px;
         padding: 2px 6px;
       }
       .kpi-hero-card {
-        padding: 7px 8px;
+        padding: 6px 8px;
         border-radius: 10px;
       }
       .kpi-hero-label {
-        font-size: 13px;
+        font-size: 12px;
       }
       .kpi-hero-value {
-        font-size: 19px;
+        font-size: 17px;
+        margin-top: 2px;
       }
       .kpi-hero-unit {
-        font-size: 12px;
+        font-size: 11px;
       }
       .kpi-hero-icon {
-        width: 26px;
-        height: 26px;
-        font-size: 12px;
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
         border-radius: 6px;
       }
       .progress-hero-box {
-        padding: 7px 9px;
+        padding: 6px 8px;
         border-radius: 10px;
-        margin-top: 7px;
+        margin-top: 6px;
       }
       .progress-title-text {
-        font-size: 13px;
+        font-size: 12px;
       }
       .progress-count-pill,
       .progress-pct-badge {
-        font-size: 12px;
+        font-size: 11px;
+        padding: 1px 8px;
       }
       .progress {
-        height: 7px;
+        height: 6px;
       }
 
+      /* ปฏิทินบนมือถือ: ลดฟอนต์และระยะช่องให้มองเห็นภาพรวมสวยงาม */
       .calendar-shell {
-        padding: 8px;
+        padding: 7px;
         border-radius: 10px;
       }
       .calendar-heading {
-        font-size: 15px;
+        font-size: 14px;
       }
       .calendar-sub-note {
-        font-size: 12px;
+        font-size: 11px;
         white-space: normal;
+      }
+      .fc {
+        font-size: 12px;
+      }
+      .fc .fc-header-toolbar {
+        padding: 5px 6px;
+        gap: 4px;
+        margin-bottom: 8px !important;
+        border-radius: 8px;
+      }
+      .fc .fc-toolbar-chunk {
+        gap: 3px;
+      }
+      .fc .fc-button-group {
+        padding: 2px;
+        gap: 2px;
+        border-radius: 6px;
+      }
+      .fc .fc-toolbar-title {
+        font-size: 15px !important;
+      }
+      .fc .fc-button-primary,
+      .fc .fc-button-group .fc-button-primary {
+        font-size: 11px !important;
+        padding: 3px 6px !important;
+        border-radius: 5px !important;
+      }
+      .fc .fc-col-header-cell-cushion {
+        font-size: 11px;
+        padding: 4px 1px;
+        letter-spacing: -0.3px;
+      }
+      .fc .fc-daygrid-day-number {
+        font-size: 12px;
+        padding: 2px 4px;
+      }
+      .fc .fc-daygrid-day-frame {
+        min-height: 46px;
+      }
+      .fc-event {
+        font-size: 11px !important;
+        padding: 1px 3px !important;
+        border-radius: 3px !important;
+        border-left-width: 2px !important;
+        margin-bottom: 1px;
+        line-height: 1.15;
+      }
+      .fc .fc-daygrid-event-harness .fc-event-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .fc .fc-list-day-cushion,
+      .fc .fc-list-day th,
+      .fc .fc-list-event-title a,
+      .fc .fc-list-event-time,
+      .fc .fc-list-empty {
+        font-size: 13px !important;
       }
 
       .mobile-item-card {
         border-radius: 10px;
-        padding: 9px 11px;
-        margin-bottom: 8px;
+        padding: 8px 10px;
+        margin-bottom: 7px;
       }
       .mobile-card-title {
-        font-size: 15px;
+        font-size: 14px;
       }
       .mobile-card-sub {
-        font-size: 13px;
+        font-size: 12px;
       }
       .segmented-tabs .nav-link {
-        font-size: 14px;
+        font-size: 13px;
         padding: 5px 6px;
       }
       .tab-count-pill {
-        font-size: 12px;
+        font-size: 11px;
         padding: 1px 6px;
       }
       .detail-stat-box .fs-2 {
-        font-size: 18px !important;
+        font-size: 17px !important;
       }
     }
   </style>
@@ -2136,7 +2206,7 @@
         text: 'ต้องการออกจากระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์ใช่หรือไม่',
         icon: 'question',
         showCancelButton: true,
-        confirmButtonColor: '#1e3a8a',
+        confirmButtonColor: '#0284c7',
         cancelButtonColor: '#64748b',
         confirmButtonText: 'ออกจากระบบ',
         cancelButtonText: 'ยกเลิก'
