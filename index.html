@@ -821,7 +821,6 @@
       line-height: 1.25;
     }
 
-    /* แถบนำทางด้านล่างสไตล์แอปมือถือ */
     .mobile-bottom-nav {
       display: none;
     }
@@ -873,7 +872,6 @@
         border: 1px solid rgba(255, 255, 255, 0.45);
       }
 
-      /* Bottom Tab Bar สไตล์แอป */
       .mobile-bottom-nav {
         position: fixed;
         bottom: 0;
@@ -1298,7 +1296,7 @@
 
             <div class="mb-3">
               <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
-              <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น ส่งเอกสารฉบับจริง หรือแนบไฟล์"></textarea>
+              <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น แนบไฟล์ PDF"></textarea>
             </div>
             <div class="text-end mt-4">
               <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
@@ -1310,7 +1308,7 @@
     </div>
   </div>
 
-  <!-- Modal 1.5: แก้ไขกำหนดส่งงาน (สอดคล้องกับตอนเพิ่มงาน) -->
+  <!-- Modal 1.5: แก้ไขกำหนดส่งงาน -->
   <div class="modal fade" id="editTaskModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
@@ -1495,7 +1493,7 @@
                       <th style="width: 8%;">ลำดับ</th>
                       <th style="width: 38%;">ชื่อ - สกุลครู</th>
                       <th style="width: 30%;">กลุ่มสาระฯ</th>
-                      <th style="width: 24%;">ไฟล์ส่งงาน</th>
+                      <th style="width: 24%;">ไฟล์ PDF</th>
                     </tr>
                   </thead>
                   <tbody id="tbodySubmitted"></tbody>
@@ -1552,7 +1550,7 @@
                   <th style="width: 10%;">ส่งงาน</th>
                   <th style="width: 38%;">ชื่อ - สกุลครู</th>
                   <th style="width: 24%;">กลุ่มสาระฯ</th>
-                  <th style="width: 28%;">แนบไฟล์ (ถ้ามี)</th>
+                  <th style="width: 28%;">แนบไฟล์ PDF (ถ้ามี)</th>
                 </tr>
               </thead>
               <tbody id="tbodyCheckList"></tbody>
@@ -1562,7 +1560,7 @@
           <div class="d-block d-md-none" id="cardsCheckList"></div>
         </div>
         <div class="modal-footer flex-wrap gap-2">
-          <small class="text-secondary me-auto fs-6">*ติ๊กส่งงานเพื่อบันทึก และแนบไฟล์หรือไม่แนบก็ได้</small>
+          <small class="text-secondary me-auto fs-6">*ติ๊กส่งงานเพื่อบันทึก และแนบเฉพาะไฟล์ PDF เท่านั้น</small>
           <button type="button" class="btn btn-sky" data-bs-dismiss="modal">เสร็จสิ้น</button>
         </div>
       </div>
@@ -1646,7 +1644,7 @@
                       <th style="width: 8%;">ลำดับ</th>
                       <th style="width: 46%;">ชื่องาน</th>
                       <th style="width: 24%;">วันกำหนดส่ง</th>
-                      <th style="width: 22%;">ไฟล์ส่งงาน</th>
+                      <th style="width: 22%;">ไฟล์ PDF</th>
                     </tr>
                   </thead>
                   <tbody id="tbodyIndSubmitted"></tbody>
@@ -1800,9 +1798,9 @@
       if (!calendar) {
         initCalendar();
       } else {
-        setTimeout(() => calendar.updateSize(), 50);
+        setTimeout(() => calendar.updateSize(), 40);
       }
-      fetchData();
+      fetchData(false);
       resetInactivityTimer();
     }
 
@@ -1938,7 +1936,10 @@
         });
       }
       try {
-        const res = await fetch(`${GAS_URL}?action=getInitialData`, { redirect: 'follow' });
+        const res = await fetch(`${GAS_URL}?action=getInitialData&_t=${Date.now()}`, {
+          redirect: 'follow',
+          cache: 'no-store'
+        });
         const data = await res.json();
         if (data.status === 'success') {
           allTeachers = data.teachers || [];
@@ -2479,7 +2480,7 @@
             <td>${formatThaiDate(item.DueDate)}</td>
             <td>
               ${item.fileUrl
-                ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-pdf me-1 text-danger"></i>เปิด PDF</a>`
                 : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
             </td>
           </tr>`).join('');
@@ -2493,7 +2494,7 @@
             <div class="mobile-card-sub mb-2">กำหนดส่ง: ${formatThaiDate(item.DueDate)}</div>
             <div>
               ${item.fileUrl
-                ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-pdf me-1 text-danger"></i>เปิด PDF</a>`
                 : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
             </div>
           </div>`).join('');
@@ -2655,7 +2656,7 @@
             <td>${escapeHtml(t.Department || '-')}</td>
             <td>
               ${t.fileUrl
-                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-pdf me-1 text-danger"></i>เปิด PDF</a>`
                 : `<span class="badge-ontime fw-normal">ส่งแล้ว (ไม่มีไฟล์แนบ)</span>`}
             </td>
           </tr>`).join('');
@@ -2669,7 +2670,7 @@
             <div class="mobile-card-sub mb-2">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
             <div>
               ${t.fileUrl
-                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-lines me-1"></i>เปิดไฟล์</a>`
+                ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-pdf me-1 text-danger"></i>เปิด PDF</a>`
                 : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
             </div>
           </div>`).join('');
@@ -2790,10 +2791,10 @@
             <td class="col-name fw-bold">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department || '-')}</td>
             <td>
-              <input type="file" class="form-control form-control-sm"
+              <input type="file" class="form-control form-control-sm" accept=".pdf,application/pdf"
                 ${!isChecked ? 'disabled' : ''}
                 onchange="uploadTaskFile('${t.TeacherID}', this)">
-              ${hasFile ? `<small><a href="${escapeHtml(sub.FileUrl)}" target="_blank" class="text-success">มีไฟล์แนบแล้ว (ดูไฟล์)</a></small>` : ''}
+              ${hasFile ? `<small><a href="${escapeHtml(sub.FileUrl)}" target="_blank" class="text-success">มีไฟล์ PDF แล้ว (ดูไฟล์)</a></small>` : ''}
             </td>
           </tr>`;
       }).join('');
@@ -2816,10 +2817,10 @@
             </div>
             <div class="mobile-card-sub mb-2">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
             <div>
-              <input type="file" class="form-control form-control-sm"
+              <input type="file" class="form-control form-control-sm" accept=".pdf,application/pdf"
                 ${!isChecked ? 'disabled' : ''}
                 onchange="uploadTaskFile('${t.TeacherID}', this)">
-              ${hasFile ? `<small class="d-block mt-1"><a href="${escapeHtml(sub.FileUrl)}" target="_blank" class="text-success">มีไฟล์แนบแล้ว (ดูไฟล์)</a></small>` : ''}
+              ${hasFile ? `<small class="d-block mt-1"><a href="${escapeHtml(sub.FileUrl)}" target="_blank" class="text-success">มีไฟล์ PDF แล้ว (ดูไฟล์)</a></small>` : ''}
             </div>
           </div>`;
       }).join('');
@@ -2867,21 +2868,33 @@
       });
     }
 
+    function isPdfFile(file) {
+      if (!file) return false;
+      const isMimePdf = String(file.type || '').toLowerCase() === 'application/pdf';
+      const isExtPdf = /\.pdf$/i.test(String(file.name || ''));
+      return isMimePdf || isExtPdf;
+    }
+
     async function uploadTaskFile(teacherId, inputEl) {
       const file = inputEl.files && inputEl.files[0];
       if (!file) return;
 
+      if (!isPdfFile(file)) {
+        inputEl.value = '';
+        Swal.fire('รองรับเฉพาะไฟล์ PDF', 'กรุณาเลือกไฟล์นามสกุล .pdf เท่านั้น', 'warning');
+        return;
+      }
+
       if (file.size > 15 * 1024 * 1024) {
         inputEl.value = '';
-        Swal.fire('ไฟล์ใหญ่เกินไป', 'กรุณาเลือกไฟล์ขนาดไม่เกิน 15 MB', 'warning');
+        Swal.fire('ไฟล์ใหญ่เกินไป', 'กรุณาเลือกไฟล์ PDF ขนาดไม่เกิน 15 MB', 'warning');
         return;
       }
 
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
 
       Swal.fire({
-        title: 'กำลังอัปโหลดไฟล์...',
-        text: 'กรุณารอสักครู่',
+        title: 'กำลังอัปโหลดไฟล์ PDF...',
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
       });
@@ -2897,7 +2910,7 @@
           status: 'ส่งแล้ว',
           fileBase64: base64Data,
           fileName: `${selectedTaskId}_${teacherId}_${cleanFileName}`,
-          mimeType: file.type || 'application/octet-stream'
+          mimeType: 'application/pdf'
         });
 
         Swal.close();
@@ -2912,8 +2925,8 @@
           renderCheckList();
           Swal.fire({
             icon: 'success',
-            title: 'อัปโหลดไฟล์เรียบร้อยแล้ว',
-            timer: 1300,
+            title: 'อัปโหลดไฟล์ PDF เรียบร้อยแล้ว',
+            timer: 900,
             showConfirmButton: false
           });
         } else {
