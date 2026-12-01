@@ -4,91 +4,131 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</title>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
-    :root {
-      --sky-primary: #0284c7;
-      --sky-dark: #0c4a6e;
-      --sky-light: #e0f2fe;
-      --sky-soft: #f0f9ff;
-      --sky-border: #bae6fd;
+    @font-face {
+      font-family: 'THSarabunPSK';
+      src: local('TH SarabunPSK'),
+           local('THSarabunPSK'),
+           local('TH Sarabun New'),
+           local('THSarabunNew'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
     }
 
-    * {
+    @font-face {
+      font-family: 'THSarabunPSK';
+      src: local('TH SarabunPSK Bold'),
+           local('THSarabunPSK Bold'),
+           local('TH Sarabun New Bold'),
+           local('THSarabunNew-Bold'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew-Bold.woff2') format('woff2'),
+           url('https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/THSarabunNew/THSarabunNew-Bold.ttf') format('truetype');
+      font-weight: bold;
+      font-style: normal;
+    }
+
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, div, span, label, small, a,
+    button, input, select, textarea,
+    table, thead, tbody, tr, th, td,
+    .modal, .modal-content, .modal-header, .modal-body, .modal-footer,
+    .dropdown-menu, .list-group-item, .badge, .btn, .form-control, .form-select,
+    .fc, .fc *, .swal2-popup, .swal2-popup * {
+      font-family: 'TH SarabunPSK', 'THSarabunPSK', 'Sarabun', 'TH Sarabun New', sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       box-sizing: border-box;
     }
 
-    body {
-      font-family: 'THSarabunPSK', 'Sarabun', sans-serif;
-      font-size: 18px;
-      background-color: var(--sky-soft);
-      color: #0f172a;
-      margin: 0;
-      padding: 0;
+    .fa, .fas, .far, .fal, .fad, .fab, [class^="fa-"], [class*=" fa-"] {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+    }
+
+    :root {
+      --sky-primary: #0284c7;
+      --sky-primary-dark: #0369a1;
+      --sky-deep: #0c4a6e;
+      --sky-soft: #e0f2fe;
+      --sky-border: #bae6fd;
+    }
+
+    html, body {
+      max-width: 100%;
       overflow-x: hidden;
     }
 
-    /* ================= LOGIN SCREEN ================= */
+    body {
+      font-size: 22px;
+      line-height: 1.38;
+      background: linear-gradient(180deg, #dff1ff 0%, #f0f9ff 38%, #eaf4ff 100%);
+      min-height: 100vh;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    /* ================= หน้าจอ LOGIN ================= */
     #loginScreen {
-      min-height: 100dvh;
-      width: 100%;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 48%, #f0f9ff 100%);
+      padding: 24px 16px;
+      background: radial-gradient(circle at top left, #bae6fd 0%, #e0f2fe 45%, #f0f9ff 100%);
     }
 
     .login-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 500px;
       background: #ffffff;
-      border-radius: 22px;
-      border: 1px solid #bae6fd;
-      box-shadow: 0 18px 42px rgba(2, 132, 199, 0.16);
+      border-radius: 24px;
+      border: 1.5px solid #93c5fd;
+      box-shadow: 0 20px 45px rgba(2, 132, 199, 0.18);
       overflow: hidden;
     }
 
     .login-banner {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
-      padding: 26px 24px 22px;
+      padding: 30px 24px 24px;
       text-align: center;
     }
 
     .login-icon-badge {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 12px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      color: #ffffff;
+      font-size: 36px;
+      box-shadow: 0 8px 20px rgba(12, 74, 110, 0.25);
     }
 
     .login-title {
-      font-size: 26px;
+      font-size: 30px;
       font-weight: bold;
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       line-height: 1.2;
-      color: #ffffff;
     }
 
     .login-subtitle {
-      font-size: 17px;
+      font-size: 20px;
       margin: 0;
-      opacity: 0.95;
-      color: #ffffff;
+      opacity: 0.9;
     }
 
     .login-form-body {
@@ -96,73 +136,77 @@
     }
 
     .login-label {
-      font-size: 18px;
-      font-weight: bold;
-      color: #0c4a6e;
-      margin-bottom: 6px;
       display: block;
+      font-size: 22px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 6px;
     }
 
     .login-input-group {
       position: relative;
-      display: flex;
-      align-items: center;
     }
 
-    .login-input-group .input-icon {
+    .login-input-group i.input-icon {
       position: absolute;
-      left: 14px;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
       color: #0284c7;
-      font-size: 17px;
-      pointer-events: none;
+      font-size: 20px;
+      z-index: 4;
     }
 
     .login-input-group .form-control {
-      width: 100%;
-      padding-left: 42px;
-      padding-right: 42px;
-      height: 46px;
-      font-size: 18px;
-      border-radius: 11px;
-      border: 1.5px solid #bae6fd;
+      padding-left: 46px;
+      padding-right: 46px;
+      height: 54px;
+      font-size: 22px;
+      border-radius: 12px;
+      background-color: #f8fcff;
     }
 
     .btn-toggle-pass {
       position: absolute;
-      right: 10px;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
       background: transparent;
       border: none;
       color: #64748b;
-      padding: 4px 8px;
-      cursor: pointer;
+      font-size: 20px;
+      z-index: 4;
+      padding: 6px;
     }
 
     .btn-login-submit {
-      width: 100%;
-      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
+      font-size: 24px;
+      font-weight: bold;
       border: none;
       border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 20px;
-      font-weight: bold;
-      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      padding: 12px 20px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.32);
+      transition: all 0.2s ease;
     }
-
     .btn-login-submit:hover {
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
       transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.4);
+      color: #ffffff;
     }
 
-    /* ================= APP HEADER ================= */
+    /* ================= HEADER ================= */
     .app-header {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0369a1 100%);
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
       padding: 12px 0;
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.22);
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.24);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      width: 100%;
     }
 
     .app-header-inner {
@@ -177,75 +221,85 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex: 1 1 auto;
+      gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
     .app-title {
-      font-size: 25px;
+      font-size: 28px;
       font-weight: bold;
       margin: 0;
-      line-height: 1.15;
-      color: #ffffff;
+      white-space: nowrap;
+      text-shadow: 0 1px 2px rgba(12, 74, 110, 0.25);
     }
 
     .user-pill {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.36);
       color: #ffffff;
       border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 16px;
+      padding: 4px 14px;
+      font-size: 19px;
       font-weight: bold;
       white-space: nowrap;
       max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn-app-light {
       background-color: #ffffff;
       color: #0369a1;
-      border: none;
-      border-radius: 10px;
-      padding: 6px 13px;
-      font-size: 17px;
+      font-size: 20px;
       font-weight: bold;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 6px 15px;
+      box-shadow: 0 2px 6px rgba(12, 74, 110, 0.12);
+      transition: all 0.2s ease;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(12, 74, 110, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-
     .btn-app-light:hover {
-      background-color: #e0f2fe;
+      background-color: #f0f9ff;
       color: #0c4a6e;
+      transform: translateY(-1px);
     }
 
     .btn-logout {
-      background-color: rgba(15, 23, 42, 0.22);
+      background-color: rgba(255, 255, 255, 0.18);
       color: #ffffff;
+      font-size: 19px;
+      font-weight: bold;
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 17px;
-      font-weight: bold;
+      padding: 6px 14px;
+      transition: all 0.2s ease;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-
     .btn-logout:hover {
-      background-color: rgba(15, 23, 42, 0.36);
+      background-color: #ef4444;
+      border-color: #ef4444;
       color: #ffffff;
     }
 
     .btn-sky {
       background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
       color: #ffffff;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: bold;
       border-radius: 9px;
       border: none;
@@ -262,14 +316,14 @@
     .dashboard-panel {
       background: linear-gradient(180deg, #ffffff 0%, #f5fbff 100%);
       border: 1.5px solid #93c5fd;
-      border-radius: 20px;
-      padding: 18px 22px;
-      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.11);
+      border-radius: 22px;
+      padding: 20px 24px;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.12);
       width: 100%;
     }
 
     .dashboard-heading {
-      font-size: 24px;
+      font-size: 27px;
       font-weight: bold;
       color: #0c4a6e;
       white-space: nowrap;
@@ -279,16 +333,16 @@
       background-color: #dbeafe;
       color: #1e40af;
       border: 1px solid #93c5fd;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: bold;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .kpi-hero-card {
-      border-radius: 16px;
-      padding: 16px 18px;
+      border-radius: 18px;
+      padding: 20px 22px;
       color: #ffffff;
       position: relative;
       overflow: hidden;
@@ -298,7 +352,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .kpi-hero-card::after {
@@ -306,34 +360,34 @@
       position: absolute;
       right: -22px;
       bottom: -26px;
-      width: 105px;
-      height: 105px;
+      width: 115px;
+      height: 115px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.13);
       pointer-events: none;
     }
 
     .kpi-hero-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
     }
 
     .kpi-hero-card.card-total {
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 55%, #0c4a6e 100%);
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.28);
     }
 
     .kpi-hero-card.card-due {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
-      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.25);
+      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.28);
     }
 
     .kpi-hero-card.card-upcoming {
       background: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
-      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.25);
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
     }
 
     .kpi-hero-label {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: bold;
       color: #ffffff;
       line-height: 1.2;
@@ -341,30 +395,30 @@
     }
 
     .kpi-hero-value {
-      font-size: 38px;
+      font-size: 48px;
       font-weight: bold;
       line-height: 1.05;
       color: #ffffff;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
-      margin-top: 4px;
+      margin-top: 6px;
       white-space: nowrap;
     }
 
     .kpi-hero-unit {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: normal;
     }
 
     .kpi-hero-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
       background: rgba(255, 255, 255, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 27px;
       color: #ffffff;
       flex-shrink: 0;
       z-index: 1;
@@ -373,14 +427,14 @@
     .progress-hero-box {
       background: linear-gradient(135deg, #eff8ff 0%, #e0f2fe 100%);
       border: 1.5px solid #7dd3fc;
-      border-radius: 15px;
-      padding: 13px 18px;
-      margin-top: 14px;
+      border-radius: 16px;
+      padding: 15px 20px;
+      margin-top: 16px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     .progress-title-text {
-      font-size: 20px;
+      font-size: 23px;
       font-weight: bold;
       color: #0c4a6e;
       white-space: nowrap;
@@ -390,9 +444,9 @@
       background-color: #ffffff;
       border: 1px solid #93c5fd;
       color: #0369a1;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: bold;
-      padding: 2px 11px;
+      padding: 2px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -400,16 +454,16 @@
     .progress-pct-badge {
       background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
       color: #ffffff;
-      font-size: 20px;
+      font-size: 24px;
       font-weight: bold;
-      padding: 2px 15px;
+      padding: 2px 18px;
       border-radius: 999px;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
       white-space: nowrap;
     }
 
     .progress {
-      height: 14px;
+      height: 16px;
       border-radius: 999px;
       background-color: #cbd5e1;
       padding: 2px;
@@ -425,8 +479,8 @@
     /* ================= CALENDAR ================= */
     .calendar-shell {
       background: #ffffff;
-      border-radius: 18px;
-      padding: 18px 20px;
+      border-radius: 20px;
+      padding: 20px 24px;
       box-shadow: 0 8px 24px rgba(2, 132, 199, 0.09);
       border: 1px solid var(--sky-border);
       width: 100%;
@@ -434,19 +488,19 @@
     }
 
     .calendar-heading {
-      font-size: 24px;
+      font-size: 27px;
       font-weight: bold;
       color: #0c4a6e;
       white-space: nowrap;
     }
 
     .calendar-sub-note {
-      font-size: 17px;
+      font-size: 19px;
       color: #475569;
     }
 
     .fc {
-      font-size: 18px;
+      font-size: 21px;
       color: #0f172a;
       max-width: 100%;
     }
@@ -456,12 +510,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px !important;
+      gap: 10px;
+      margin-bottom: 16px !important;
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 9px 14px;
     }
 
     .fc .fc-toolbar-chunk {
@@ -479,7 +533,7 @@
     }
 
     .fc .fc-toolbar-title {
-      font-size: 22px !important;
+      font-size: 27px !important;
       font-weight: bold;
       color: #0c4a6e;
       margin: 0 !important;
@@ -490,10 +544,10 @@
       background-color: #ffffff !important;
       color: #0369a1 !important;
       border: 1px solid #bae6fd !important;
-      font-size: 17px !important;
+      font-size: 19px !important;
       font-weight: bold !important;
       border-radius: 8px !important;
-      padding: 4px 12px !important;
+      padding: 5px 14px !important;
       box-shadow: 0 1px 3px rgba(2, 132, 199, 0.08) !important;
       transition: all 0.15s ease !important;
       white-space: nowrap !important;
@@ -504,7 +558,7 @@
       border: none !important;
       box-shadow: none !important;
       color: #0c4a6e !important;
-      padding: 4px 12px !important;
+      padding: 5px 14px !important;
     }
 
     .fc .fc-button-primary:hover {
@@ -522,17 +576,17 @@
     .fc .fc-col-header-cell-cushion {
       color: #0369a1;
       font-weight: bold;
-      font-size: 17px;
-      padding: 6px 2px;
+      font-size: 20px;
+      padding: 7px 2px;
       text-decoration: none;
       white-space: nowrap;
     }
 
     .fc .fc-daygrid-day-number {
-      font-size: 17px;
+      font-size: 20px;
       font-weight: bold;
       color: #1e293b;
-      padding: 4px 6px;
+      padding: 5px 8px;
       text-decoration: none;
     }
 
@@ -551,8 +605,8 @@
       border: none !important;
       border-left: 4px solid #38bdf8 !important;
       border-radius: 6px !important;
-      padding: 2px 6px !important;
-      font-size: 16px !important;
+      padding: 3px 8px !important;
+      font-size: 19px !important;
       font-weight: bold !important;
       margin-bottom: 2px;
     }
@@ -560,7 +614,7 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
     }
 
-    /* ================= EXPANDED MODALS & VISIBLE CLOSE BUTTON ================= */
+    /* ================= EXPANDED MODALS ================= */
     .modal-expanded-screen .modal-dialog {
       max-width: 96vw;
       width: 96vw;
@@ -570,8 +624,6 @@
     .modal-expanded-screen .modal-content {
       height: 100%;
       border-radius: 18px;
-      display: flex;
-      flex-direction: column;
     }
     .modal-expanded-screen .modal-body {
       flex: 1 1 auto;
@@ -581,42 +633,7 @@
     .modal-header-sky {
       background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
       color: #ffffff;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: relative;
-      z-index: 3;
     }
-
-    .btn-modal-close-visible {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      border-radius: 10px;
-      background-color: #ffffff !important;
-      color: #0c4a6e !important;
-      border: 2px solid rgba(255, 255, 255, 0.95) !important;
-      display: inline-flex !important;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: bold;
-      line-height: 1;
-      padding: 0 !important;
-      margin: 0 !important;
-      opacity: 1 !important;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(12, 74, 110, 0.28);
-      cursor: pointer;
-    }
-
-    .btn-modal-close-visible:hover,
-    .btn-modal-close-visible:focus {
-      background-color: #fee2e2 !important;
-      color: #b91c1c !important;
-      border-color: #ffffff !important;
-    }
-
     #editTaskModal {
       z-index: 1075;
     }
@@ -667,12 +684,12 @@
       background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
       border: 1px solid #bae6fd;
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 14px 18px;
     }
 
     .detail-stat-box {
       border-radius: 14px;
-      padding: 10px 8px;
+      padding: 12px 10px;
       border: 1.5px solid transparent;
       background: #ffffff;
       box-shadow: 0 3px 10px rgba(2, 132, 199, 0.06);
@@ -716,15 +733,15 @@
       width: 100%;
       border: none !important;
       border-radius: 10px !important;
-      padding: 8px 12px;
-      font-size: 19px;
+      padding: 9px 14px;
+      font-size: 21px;
       font-weight: bold;
       color: #0c4a6e;
       background-color: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       transition: all 0.2s ease;
       white-space: nowrap;
     }
@@ -748,9 +765,9 @@
     .tab-count-pill {
       background-color: rgba(255, 255, 255, 0.85);
       color: #0f172a;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: bold;
-      padding: 1px 9px;
+      padding: 1px 10px;
       border-radius: 999px;
     }
 
@@ -762,14 +779,14 @@
     .table th {
       background-color: #e0f2fe;
       color: #0c4a6e;
-      font-size: 19px;
+      font-size: 21px;
       font-weight: bold;
       text-align: center !important;
       vertical-align: middle !important;
       white-space: nowrap;
     }
     .table td {
-      font-size: 18px;
+      font-size: 20px;
       color: #0f172a;
       text-align: center;
       vertical-align: middle;
@@ -777,7 +794,7 @@
     .table td.col-name {
       text-align: left !important;
       white-space: nowrap;
-      min-width: 220px;
+      min-width: 240px;
       padding-left: 14px !important;
       padding-right: 14px !important;
     }
@@ -785,7 +802,7 @@
       text-align: left !important;
     }
     .form-control, .form-select {
-      font-size: 18px;
+      font-size: 20px;
       border-radius: 8px;
       color: #0f172a;
       border-color: #bae6fd;
@@ -797,8 +814,8 @@
     .badge-ontime {
       background-color: #15803d;
       color: #ffffff;
-      font-size: 15px;
-      padding: 3px 9px;
+      font-size: 17px;
+      padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
       display: inline-block;
@@ -806,8 +823,8 @@
     .badge-late {
       background-color: #b91c1c;
       color: #ffffff;
-      font-size: 15px;
-      padding: 3px 9px;
+      font-size: 17px;
+      padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
       display: inline-block;
@@ -815,8 +832,8 @@
     .badge-pending-task {
       background-color: #64748b;
       color: #ffffff;
-      font-size: 15px;
-      padding: 3px 9px;
+      font-size: 17px;
+      padding: 3px 10px;
       border-radius: 6px;
       white-space: nowrap;
       display: inline-block;
@@ -831,23 +848,21 @@
     .mobile-item-card {
       background: #ffffff;
       border: 1px solid #bae6fd;
-      border-radius: 12px;
-      padding: 10px 12px;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.07);
-      margin-bottom: 8px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
+      margin-bottom: 10px;
     }
     .mobile-card-title {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: bold;
       color: #0c4a6e;
       line-height: 1.25;
-      word-break: break-word;
     }
     .mobile-card-sub {
-      font-size: 15px;
+      font-size: 17px;
       color: #475569;
       line-height: 1.25;
-      word-break: break-word;
     }
 
     .mobile-bottom-nav {
@@ -857,47 +872,53 @@
     /* ================= MOBILE APP STYLE (<= 767.98px) ================= */
     @media (max-width: 767.98px) {
       #loginScreen {
-        min-height: 100dvh;
-        padding: 12px;
+        padding: 14px 12px;
         align-items: center;
       }
       .login-card {
-        border-radius: 18px;
+        border-radius: 22px;
         max-width: 100%;
       }
       .login-banner {
-        padding: 18px 16px 14px;
+        padding: 24px 18px 20px;
       }
       .login-icon-badge {
-        width: 52px;
-        height: 52px;
-        font-size: 22px;
-        border-radius: 14px;
-        margin-bottom: 8px;
+        width: 70px;
+        height: 70px;
+        font-size: 32px;
+        border-radius: 20px;
       }
       .login-title {
-        font-size: 21px;
+        font-size: 27px;
       }
       .login-subtitle {
-        font-size: 15px;
+        font-size: 19px;
       }
       .login-form-body {
-        padding: 16px;
+        padding: 20px 18px 24px;
+      }
+      .login-label {
+        font-size: 21px;
       }
       .login-input-group .form-control {
-        height: 42px;
+        height: 52px;
+        font-size: 21px;
+      }
+      .btn-login-submit {
+        font-size: 23px;
+        padding: 11px 16px;
       }
 
       body {
-        padding-bottom: 62px;
+        font-size: 17px;
+        padding-bottom: 76px;
         background: linear-gradient(180deg, #e0f2fe 0%, #f4faff 45%, #eaf4ff 100%);
       }
       .app-header {
-        padding: 6px 0;
-        border-bottom-left-radius: 14px;
-        border-bottom-right-radius: 14px;
-        box-shadow: 0 5px 14px rgba(2, 132, 199, 0.22);
-        margin-bottom: 8px !important;
+        padding: 8px 0;
+        border-bottom-left-radius: 16px;
+        border-bottom-right-radius: 16px;
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
       }
       .app-header-inner {
         flex-direction: row;
@@ -933,24 +954,20 @@
         border: 1px solid rgba(255, 255, 255, 0.45);
       }
 
-      #homeWorkspace {
-        padding-bottom: 8px !important;
-      }
-
       .mobile-bottom-nav {
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
-        height: 54px;
-        background: rgba(255, 255, 255, 0.97);
+        height: 62px;
+        background: rgba(255, 255, 255, 0.96);
         backdrop-filter: blur(10px);
         border-top: 1px solid #bae6fd;
-        box-shadow: 0 -4px 16px rgba(2, 132, 199, 0.14);
+        box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.14);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         z-index: 1040;
-        padding: 2px 4px env(safe-area-inset-bottom, 2px);
+        padding: 4px 6px env(safe-area-inset-bottom, 4px);
       }
       .mobile-nav-btn {
         border: none;
@@ -961,15 +978,15 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
-        border-radius: 8px;
-        padding: 2px;
-        font-size: 13px;
+        border-radius: 12px;
+        padding: 4px 2px;
+        font-size: 14px;
         font-weight: bold;
-        line-height: 1.05;
+        line-height: 1.1;
         transition: all 0.15s ease;
       }
       .mobile-nav-btn i {
-        font-size: 14px;
+        font-size: 17px;
       }
       .mobile-nav-btn.active {
         color: #0284c7;
@@ -978,77 +995,35 @@
       .mobile-nav-btn.nav-add-highlight {
         color: #ffffff;
         background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-        box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
+        box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
       }
 
-      .modal-dialog,
       .modal-expanded-screen .modal-dialog {
-        max-width: 100vw !important;
-        width: 100vw !important;
-        margin: 0 !important;
-        height: 100dvh !important;
+        max-width: 100vw;
+        width: 100vw;
+        margin: 0;
+        height: 100vh;
       }
-      .modal-content,
       .modal-expanded-screen .modal-content {
-        height: 100% !important;
-        border-radius: 0 !important;
-        border: none !important;
-        display: flex;
-        flex-direction: column;
-      }
-      .modal-header {
-        padding: 8px 12px !important;
-        align-items: center !important;
-      }
-      .modal-header .modal-title {
-        font-size: 19px !important;
-        line-height: 1.2 !important;
-        word-break: break-word;
-      }
-      .btn-modal-close-visible {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-        font-size: 17px;
-        border-radius: 9px;
-      }
-      .modal-body {
-        padding: 10px 12px !important;
-        flex: 1 1 auto;
-        overflow-y: auto;
-      }
-      .detail-meta-card {
-        padding: 8px 10px !important;
-      }
-      #detailTaskTitle {
-        font-size: 19px !important;
-        white-space: normal !important;
-      }
-      #detailDueDateBadge,
-      #detailTargetBadge {
-        font-size: 13px !important;
-        white-space: normal !important;
-        text-align: left;
+        border-radius: 0;
       }
 
       .dept-checklist-grid {
         grid-template-columns: 1fr;
-        max-height: 150px;
       }
 
       .dashboard-panel {
-        padding: 7px 8px;
-        border-radius: 12px;
-        margin-bottom: 8px !important;
+        padding: 11px;
+        border-radius: 16px;
       }
       .dashboard-header-row {
         flex-wrap: nowrap !important;
         justify-content: space-between !important;
-        gap: 4px !important;
-        margin-bottom: 5px !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
       }
       .dashboard-heading {
-        font-size: 17px;
+        font-size: 18px;
       }
       .dashboard-hint-badge {
         font-size: 12px;
@@ -1056,114 +1031,106 @@
       }
 
       .kpi-hero-card {
-        padding: 6px 8px;
-        border-radius: 10px;
+        padding: 10px 11px;
+        border-radius: 14px;
         gap: 4px;
       }
       .kpi-hero-label {
-        font-size: 14px;
+        font-size: 16px;
       }
       .kpi-hero-value {
-        font-size: 22px;
+        font-size: 26px;
         margin-top: 1px;
       }
       .kpi-hero-unit {
-        font-size: 13px;
+        font-size: 15px;
       }
       .kpi-hero-icon {
-        width: 28px;
-        height: 28px;
-        font-size: 12px;
-        border-radius: 8px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+        border-radius: 10px;
       }
 
       .progress-hero-box {
-        padding: 6px 9px;
-        border-radius: 10px;
-        margin-top: 6px;
+        padding: 9px 11px;
+        border-radius: 14px;
+        margin-top: 9px;
       }
       .progress-title-text {
-        font-size: 14px;
+        font-size: 16px;
       }
       .progress-count-pill {
-        font-size: 13px;
+        font-size: 14px;
         padding: 1px 7px;
       }
       .progress-pct-badge {
-        font-size: 14px;
-        padding: 1px 8px;
+        font-size: 15px;
+        padding: 1px 9px;
       }
       .progress {
-        height: 9px;
+        height: 11px;
       }
 
       .calendar-shell {
-        padding: 7px 6px;
-        border-radius: 12px;
-      }
-      .calendar-shell .border-bottom {
-        margin-bottom: 5px !important;
-        padding-bottom: 4px !important;
+        padding: 10px 8px;
+        border-radius: 16px;
       }
       .calendar-heading {
-        font-size: 17px;
+        font-size: 18px;
       }
       .calendar-sub-note {
-        font-size: 13px;
+        font-size: 14px;
         white-space: normal;
       }
       .fc .fc-header-toolbar {
-        padding: 4px 6px;
-        gap: 4px;
-        border-radius: 9px;
-        margin-bottom: 6px !important;
+        padding: 5px;
+        gap: 5px;
+        border-radius: 10px;
       }
       .fc .fc-toolbar-chunk {
         width: 100%;
         justify-content: space-between;
       }
       .fc .fc-toolbar-title {
-        font-size: 16px !important;
+        font-size: 18px !important;
       }
       .fc .fc-button-primary {
-        font-size: 13px !important;
-        padding: 2px 6px !important;
+        font-size: 14px !important;
+        padding: 3px 7px !important;
       }
       .fc .fc-button-group .fc-button-primary {
         flex: 1;
-        font-size: 13px !important;
-        padding: 2px 5px !important;
+        font-size: 14px !important;
+        padding: 3px 5px !important;
       }
       .fc .fc-col-header-cell-cushion {
         font-size: 13px;
-        padding: 2px 0;
-        letter-spacing: -0.3px;
+        padding: 3px 0;
+        letter-spacing: -0.4px;
       }
       .fc .fc-daygrid-day-number {
-        font-size: 13px;
-        padding: 2px;
-      }
-      .fc .fc-daygrid-day-frame {
-        min-height: 36px !important;
+        font-size: 14px;
+        padding: 2px 3px;
       }
       .fc-event {
-        font-size: 12px !important;
+        font-size: 13px !important;
         padding: 1px 3px !important;
-        border-left-width: 2px !important;
+        border-left-width: 3px !important;
       }
 
       .segmented-tabs {
-        gap: 5px;
-        padding: 4px;
-        border-radius: 10px;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 12px;
       }
       .segmented-tabs .nav-link {
-        font-size: 15px;
-        padding: 5px 5px;
+        font-size: 16px;
+        padding: 6px 5px;
         gap: 4px;
       }
       .tab-count-pill {
-        font-size: 13px;
+        font-size: 14px;
         padding: 1px 6px;
       }
 
@@ -1172,13 +1139,13 @@
         overflow-x: auto;
       }
       .nav-tabs:not(.segmented-tabs) .nav-link {
-        font-size: 14px;
-        padding: 5px 7px;
+        font-size: 16px;
+        padding: 6px 9px;
       }
     }
   </style>
 </head>
-<body data-build-version="v2026.12.01-checked-mobile-part1">
+<body>
 
   <!-- ================= หน้าต่างเข้าสู่ระบบ (LOGIN SCREEN) ================= -->
   <section id="loginScreen">
@@ -1351,10 +1318,8 @@
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4 mb-0"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
-          <button type="button" class="btn-modal-close-visible" data-bs-dismiss="modal" aria-label="ปิด">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-calendar-plus me-2"></i>กำหนดวันส่งงานใหม่</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-4">
           <form id="formAddTask">
@@ -1378,6 +1343,7 @@
               </div>
             </div>
 
+            <!-- ติ๊กเลือกกลุ่มสาระฯ ตอนเพิ่มงาน -->
             <div class="target-selector-box mb-3 d-none" id="addTargetDepartmentBox">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <label class="form-label fw-bold mb-0" style="color: #0c4a6e;">
@@ -1429,7 +1395,7 @@
               <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
               <textarea class="form-control" id="taskDesc" rows="2" placeholder="ระบุรูปแบบการส่ง เช่น แนบไฟล์ PDF"></textarea>
             </div>
-            <div class="text-end mt-3 d-flex justify-content-end gap-2">
+            <div class="text-end mt-4">
               <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
               <button type="submit" class="btn btn-sky">บันทึกกำหนดส่งงาน</button>
             </div>
@@ -1439,17 +1405,15 @@
     </div>
   </div>
 
-  <!-- Modal 1.5: แก้ไขกำหนดส่งงาน (ขยายเต็มหน้าจอเหมือนหน้าดูรายละเอียดงาน) -->
-  <div class="modal fade modal-expanded-screen" id="editTaskModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-scrollable">
+  <!-- Modal 1.5: แก้ไขกำหนดส่งงาน -->
+  <div class="modal fade" id="editTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4 mb-0"><i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขกำหนดส่งงาน</h5>
-          <button type="button" class="btn-modal-close-visible" data-bs-dismiss="modal" aria-label="ปิด">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขกำหนดส่งงาน</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body p-3 p-md-4">
+        <div class="modal-body p-4">
           <form id="formEditTask">
             <div class="mb-3">
               <label class="form-label fw-bold">ชื่องาน / เรื่องที่กำหนดส่ง *</label>
@@ -1471,6 +1435,7 @@
               </div>
             </div>
 
+            <!-- ติ๊กเลือกกลุ่มสาระฯ ตอนแก้ไขงาน -->
             <div class="target-selector-box mb-3 d-none" id="editTargetDepartmentBox">
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                 <label class="form-label fw-bold mb-0" style="color: #0c4a6e;">
@@ -1522,7 +1487,7 @@
               <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
               <textarea class="form-control" id="editTaskDesc" rows="2"></textarea>
             </div>
-            <div class="text-end mt-3 d-flex justify-content-end gap-2">
+            <div class="text-end mt-4">
               <button type="button" class="btn btn-secondary fs-5" data-bs-dismiss="modal">ยกเลิก</button>
               <button type="submit" class="btn btn-sky">บันทึกการแก้ไข</button>
             </div>
@@ -1537,10 +1502,8 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4 mb-0" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
-          <button type="button" class="btn-modal-close-visible" data-bs-dismiss="modal" aria-label="ปิด">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <h5 class="modal-title fw-bold fs-4" id="dayModalTitle">รายการกำหนดส่งงาน</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4" id="dayModalBody"></div>
       </div>
@@ -1552,16 +1515,14 @@
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <div class="min-w-0 flex-grow-1">
-            <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+          <div class="min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
               <span class="badge bg-light text-dark fs-6" id="detailDueDateBadge">กำหนดส่ง: -</span>
               <span class="badge bg-info text-dark fs-6" id="detailTargetBadge">กลุ่มผู้ส่ง: ครูทั้งหมด</span>
             </div>
-            <h4 class="modal-title fw-bold fs-3 mb-0" id="detailTaskTitle">-</h4>
+            <h4 class="modal-title fw-bold fs-3 mb-0 text-truncate" id="detailTaskTitle">-</h4>
           </div>
-          <button type="button" class="btn-modal-close-visible" data-bs-dismiss="modal" aria-label="ปิด">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="detail-meta-card d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -1674,10 +1635,8 @@
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4 mb-0"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงาน</h5>
-          <button type="button" class="btn-modal-close-visible" data-bs-dismiss="modal" aria-label="ปิด">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-check-double me-2"></i>เช็กการส่งงาน</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="row g-2 mb-3">
@@ -1720,10 +1679,8 @@
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
-          <h5 class="modal-title fw-bold fs-4 mb-0"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
-          <button type="button" class="btn-modal-close-visible" data-bs-dismiss="modal" aria-label="ปิด">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+          <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-user-check me-2"></i>ตรวจสอบการส่งงานรายบุคคล</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
         <div class="modal-body p-3 p-md-4">
           <div class="row g-2 g-md-3 mb-3">
@@ -1826,7 +1783,7 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
+  <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbxGeryxMhGYgfwRuNQNxZsPYLVw6aQlvM2DOv1QFbugVOdlQZuEQsZA2UwijGZkH3pn/exec';
     const AUTH_STORAGE_KEY = 'ps_teacher_task_auth_user';
     const INACTIVITY_TIMEOUT_MS = 15 * 60 * 1000;
