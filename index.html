@@ -182,6 +182,23 @@
       width: 100%;
     }
 
+    .app-header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
     .app-title {
       font-size: 28px;
       font-weight: bold;
@@ -204,6 +221,13 @@
       text-overflow: ellipsis;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .btn-app-light {
       background-color: #ffffff;
       color: #0369a1;
@@ -215,6 +239,9 @@
       box-shadow: 0 2px 6px rgba(12, 74, 110, 0.12);
       transition: all 0.2s ease;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .btn-app-light:hover {
       background-color: #f0f9ff;
@@ -232,6 +259,9 @@
       padding: 6px 14px;
       transition: all 0.2s ease;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .btn-logout:hover {
       background-color: #ef4444;
@@ -557,7 +587,7 @@
       background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
     }
 
-    /* ================= EXPANDED MODALS (ขยายตามหน้าจอ) ================= */
+    /* ================= EXPANDED MODALS ================= */
     .modal-expanded-screen .modal-dialog {
       max-width: 96vw;
       width: 96vw;
@@ -702,7 +732,6 @@
       color: #ffffff;
     }
 
-    /* ตาราง: ขยายคอลัมน์ชื่อ-สกุลให้กว้างและไม่ตัดคำ */
     .table th {
       background-color: #e0f2fe;
       color: #0c4a6e;
@@ -772,13 +801,12 @@
       padding: 12px 16px;
     }
 
-    /* การ์ดสำหรับมุมมองมือถือ */
     .mobile-item-card {
       background: #ffffff;
       border: 1px solid #bae6fd;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.06);
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.08);
       margin-bottom: 10px;
     }
     .mobile-card-title {
@@ -793,55 +821,101 @@
       line-height: 1.25;
     }
 
-    /* ================= MOBILE RESPONSIVE (ปุ่มครบทุกปุ่ม ไม่หลุดจอ) ================= */
+    /* แถบนำทางด้านล่างสไตล์แอปมือถือ */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* ================= MOBILE APP STYLE (<= 767.98px) ================= */
     @media (max-width: 767.98px) {
       body {
-        font-size: 17px;
+        font-size: 18px;
+        padding-bottom: 78px;
+        background: linear-gradient(180deg, #e0f2fe 0%, #f4faff 45%, #eaf4ff 100%);
       }
       .app-header {
-        padding: 8px 0;
+        padding: 9px 0;
+        border-bottom-left-radius: 18px;
+        border-bottom-right-radius: 18px;
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
       }
-      .app-header-top {
-        display: flex;
+      .app-header-inner {
+        flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: 6px;
-        width: 100%;
+        gap: 8px;
+      }
+      .app-header-top {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
       }
       .app-title {
         font-size: 18px;
       }
       .user-pill {
-        font-size: 14px;
-        padding: 2px 8px;
-        max-width: 105px;
+        display: none !important;
       }
       .header-actions {
         display: flex !important;
-        flex-wrap: nowrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 4px !important;
-        width: 100%;
-        margin-top: 6px;
-        overflow-x: auto;
-        scrollbar-width: none;
+        gap: 6px !important;
       }
-      .header-actions::-webkit-scrollbar {
-        display: none;
+      .header-actions .btn-app-light {
+        display: none !important;
       }
-      .btn-app-light, .btn-logout {
-        flex: 1 1 0;
-        min-width: 0;
-        font-size: 13px;
-        padding: 5px 4px;
-        border-radius: 8px;
-        text-align: center;
+      .btn-logout {
+        font-size: 15px;
+        font-weight: bold;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.22);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+      }
+
+      /* Bottom Tab Bar สไตล์แอป */
+      .mobile-bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid #bae6fd;
+        box-shadow: 0 -6px 20px rgba(2, 132, 199, 0.14);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        z-index: 1040;
+        padding: 4px 6px env(safe-area-inset-bottom, 4px);
+      }
+      .mobile-nav-btn {
+        border: none;
+        background: transparent;
+        color: #475569;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
-        white-space: nowrap;
+        gap: 2px;
+        border-radius: 12px;
+        padding: 4px 2px;
+        font-size: 15px;
+        font-weight: bold;
+        line-height: 1.1;
+        transition: all 0.15s ease;
       }
-      .btn-app-light i, .btn-logout i {
-        display: none;
+      .mobile-nav-btn i {
+        font-size: 18px;
+      }
+      .mobile-nav-btn.active {
+        color: #0284c7;
+        background-color: #e0f2fe;
+      }
+      .mobile-nav-btn.nav-add-highlight {
+        color: #ffffff;
+        background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+        box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
       }
 
       .modal-expanded-screen .modal-dialog {
@@ -855,16 +929,17 @@
       }
 
       .dashboard-panel {
-        padding: 12px;
-        border-radius: 16px;
+        padding: 13px;
+        border-radius: 18px;
       }
       .dashboard-header-row {
         flex-wrap: nowrap !important;
+        justify-content: space-between !important;
         gap: 6px !important;
         margin-bottom: 10px !important;
       }
       .dashboard-heading {
-        font-size: 18px;
+        font-size: 19px;
       }
       .dashboard-hint-badge {
         font-size: 13px;
@@ -872,91 +947,90 @@
       }
 
       .kpi-hero-card {
-        padding: 11px 12px;
-        border-radius: 14px;
+        padding: 12px 13px;
+        border-radius: 16px;
         gap: 6px;
       }
       .kpi-hero-label {
-        font-size: 16px;
+        font-size: 17px;
       }
       .kpi-hero-value {
-        font-size: 27px;
+        font-size: 29px;
         margin-top: 2px;
       }
       .kpi-hero-unit {
-        font-size: 15px;
+        font-size: 16px;
       }
       .kpi-hero-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 15px;
-        border-radius: 10px;
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+        border-radius: 12px;
       }
 
       .progress-hero-box {
-        padding: 10px 12px;
-        border-radius: 14px;
+        padding: 10px 13px;
+        border-radius: 16px;
         margin-top: 10px;
       }
       .progress-title-text {
-        font-size: 16px;
+        font-size: 17px;
       }
       .progress-count-pill {
-        font-size: 14px;
+        font-size: 15px;
         padding: 1px 8px;
       }
       .progress-pct-badge {
-        font-size: 15px;
-        padding: 1px 9px;
+        font-size: 16px;
+        padding: 1px 10px;
       }
       .progress {
         height: 12px;
       }
 
       .calendar-shell {
-        padding: 10px;
-        border-radius: 14px;
+        padding: 12px;
+        border-radius: 18px;
       }
       .calendar-heading {
-        font-size: 18px;
+        font-size: 19px;
       }
       .calendar-sub-note {
-        font-size: 14px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-size: 15px;
+        white-space: normal;
       }
       .fc .fc-header-toolbar {
         padding: 6px;
         gap: 6px;
+        border-radius: 12px;
       }
       .fc .fc-toolbar-chunk {
         width: 100%;
         justify-content: space-between;
       }
       .fc .fc-toolbar-title {
-        font-size: 19px !important;
+        font-size: 20px !important;
       }
       .fc .fc-button-primary {
-        font-size: 14px !important;
-        padding: 4px 8px !important;
+        font-size: 15px !important;
+        padding: 4px 9px !important;
       }
       .fc .fc-button-group .fc-button-primary {
         flex: 1;
-        font-size: 14px !important;
+        font-size: 15px !important;
         padding: 4px 6px !important;
       }
       .fc .fc-col-header-cell-cushion {
-        font-size: 13px;
+        font-size: 14px;
         padding: 4px 0;
         letter-spacing: -0.3px;
       }
       .fc .fc-daygrid-day-number {
-        font-size: 14px;
+        font-size: 15px;
         padding: 3px 4px;
       }
       .fc-event {
-        font-size: 13px !important;
+        font-size: 14px !important;
         padding: 2px 4px !important;
       }
 
@@ -966,7 +1040,7 @@
         border-radius: 12px;
       }
       .segmented-tabs .nav-link {
-        font-size: 16px;
+        font-size: 17px;
         padding: 7px 6px;
         gap: 4px;
       }
@@ -980,7 +1054,7 @@
         overflow-x: auto;
       }
       .nav-tabs:not(.segmented-tabs) .nav-link {
-        font-size: 16px;
+        font-size: 17px;
         padding: 6px 10px;
       }
     }
@@ -1029,8 +1103,8 @@
   <div id="mainAppContainer" class="d-none">
     <!-- Header -->
     <header class="app-header mb-3 mb-md-4">
-      <div class="container-fluid px-3 px-lg-5 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-md-2">
-        <div class="app-header-top d-flex align-items-center justify-content-between gap-2 min-w-0">
+      <div class="container-fluid px-3 px-lg-5 app-header-inner">
+        <div class="app-header-top">
           <div class="d-flex align-items-center gap-2 min-w-0">
             <i class="fa-solid fa-calendar-check fs-4 flex-shrink-0"></i>
             <h1 class="app-title text-truncate">ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</h1>
@@ -1040,17 +1114,17 @@
           </span>
         </div>
 
-        <div class="d-flex align-items-center gap-2 flex-shrink-0 header-actions">
-          <button class="btn btn-app-light d-inline-flex align-items-center" onclick="openIndividualModal()">
+        <div class="header-actions">
+          <button type="button" class="btn btn-app-light" onclick="openIndividualModal()">
             <i class="fa-solid fa-user-check me-1"></i><span>รายบุคคล</span>
           </button>
-          <button class="btn btn-app-light d-inline-flex align-items-center" onclick="fetchData()">
+          <button type="button" class="btn btn-app-light" onclick="fetchData()">
             <i class="fa-solid fa-rotate me-1"></i><span>รีเฟรช</span>
           </button>
-          <button class="btn btn-app-light d-inline-flex align-items-center" onclick="openAddTaskModal()">
+          <button type="button" class="btn btn-app-light" onclick="openAddTaskModal()">
             <i class="fa-solid fa-plus-circle me-1"></i><span>กำหนดวันส่ง</span>
           </button>
-          <button class="btn btn-logout d-inline-flex align-items-center" onclick="logoutUser()">
+          <button type="button" class="btn btn-logout" onclick="logoutUser()">
             <i class="fa-solid fa-right-from-bracket me-1"></i><span>ออกระบบ</span>
           </button>
         </div>
@@ -1058,9 +1132,9 @@
     </header>
 
     <!-- Main Workspace -->
-    <main class="container-fluid px-3 px-lg-5 pb-5">
+    <main class="container-fluid px-3 px-lg-5 pb-4" id="homeWorkspace">
       <!-- แดชบอร์ดโดดเด่น -->
-      <section class="dashboard-panel mb-3 mb-md-4">
+      <section class="dashboard-panel mb-3 mb-md-4" id="dashboardSection">
         <div class="d-flex justify-content-between align-items-center gap-2 mb-3 dashboard-header-row">
           <div class="dashboard-heading">
             <i class="fa-solid fa-chart-pie me-2 text-primary"></i>แดชบอร์ดกำหนดส่งงาน
@@ -1120,7 +1194,7 @@
       </section>
 
       <!-- ปฏิทินเต็มหน้า -->
-      <div class="calendar-shell">
+      <div class="calendar-shell" id="calendarSection">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-2">
           <div class="calendar-heading">
             <i class="fa-regular fa-calendar-days me-2 text-info"></i>ปฏิทินกำหนดส่งงาน
@@ -1132,9 +1206,29 @@
         <div id="calendar"></div>
       </div>
     </main>
+
+    <!-- แถบนำทางด้านล่างสไตล์แอปมือถือ -->
+    <nav class="mobile-bottom-nav" aria-label="แถบนำทางแอปมือถือ">
+      <button type="button" class="mobile-nav-btn active" id="mobNavHome" onclick="mobileScrollTo('home')">
+        <i class="fa-solid fa-house"></i>
+        <span>หน้าหลัก</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" id="mobNavIndividual" onclick="openIndividualModal()">
+        <i class="fa-solid fa-user-check"></i>
+        <span>รายบุคคล</span>
+      </button>
+      <button type="button" class="mobile-nav-btn nav-add-highlight" id="mobNavAdd" onclick="openAddTaskModal()">
+        <i class="fa-solid fa-plus"></i>
+        <span>กำหนดส่ง</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" id="mobNavRefresh" onclick="fetchData()">
+        <i class="fa-solid fa-rotate"></i>
+        <span>รีเฟรช</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- Modal 1: กำหนดวันส่งงานใหม่ (เพิ่มเงื่อนไขกลุ่มสาระ / บุคคล) -->
+  <!-- Modal 1: กำหนดวันส่งงานใหม่ -->
   <div class="modal fade" id="addTaskModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
@@ -1156,7 +1250,7 @@
               </div>
               <div class="col-12 col-md-7">
                 <label class="form-label fw-bold">ผู้รับผิดชอบส่งงาน *</label>
-                <select class="form-select" id="taskTargetType" onchange="onTaskTargetTypeChange()">
+                <select class="form-select" id="taskTargetType" onchange="onTargetTypeChange('add')">
                   <option value="ALL">ครูทั้งหมดในโรงเรียน</option>
                   <option value="DEPARTMENT">เฉพาะกลุ่มสาระการเรียนรู้</option>
                   <option value="INDIVIDUAL">เฉพาะบุคคล (เลือกรายชื่อครู)</option>
@@ -1164,44 +1258,42 @@
               </div>
             </div>
 
-            <!-- โหมดเลือกเฉพาะกลุ่มสาระการเรียนรู้ -->
-            <div class="target-selector-box mb-3 d-none" id="targetDepartmentBox">
+            <div class="target-selector-box mb-3 d-none" id="addTargetDepartmentBox">
               <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">
                 <i class="fa-solid fa-users-rectangle me-1 text-primary"></i>เลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน *
               </label>
-              <select class="form-select" id="taskTargetDept">
+              <select class="form-select" id="addTaskTargetDept">
                 <option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>
               </select>
             </div>
 
-            <!-- โหมดเลือกเฉพาะบุคคล -->
-            <div class="target-selector-box mb-3 d-none" id="targetIndividualBox">
+            <div class="target-selector-box mb-3 d-none" id="addTargetIndividualBox">
               <div class="row g-2 mb-2 align-items-end">
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">กรองตามกลุ่มสาระฯ</label>
-                  <select class="form-select" id="taskTargetPersonDeptFilter" onchange="renderTaskTargetPersonPicker()">
+                  <select class="form-select" id="addTaskTargetPersonDeptFilter" onchange="renderTargetPersonPicker('add')">
                     <option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>
                   </select>
                 </div>
                 <div class="col-12 col-md-6">
                   <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">ค้นหาชื่อครู</label>
-                  <input type="text" class="form-control" id="taskTargetPersonSearch" placeholder="พิมพ์ชื่อครู..." onkeyup="renderTaskTargetPersonPicker()">
+                  <input type="text" class="form-control" id="addTaskTargetPersonSearch" placeholder="พิมพ์ชื่อครู..." onkeyup="renderTargetPersonPicker('add')">
                 </div>
               </div>
 
               <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                <span class="fw-bold fs-6 text-primary" id="selectedPersonsCountText">เลือกแล้ว 0 คน</span>
+                <span class="fw-bold fs-6 text-primary" id="addSelectedPersonsCountText">เลือกแล้ว 0 คน</span>
                 <div class="d-flex gap-2">
-                  <button type="button" class="btn btn-sm btn-outline-primary fs-6 fw-bold" onclick="toggleAllFilteredTargetPersons(true)">
+                  <button type="button" class="btn btn-sm btn-outline-primary fs-6 fw-bold" onclick="toggleAllFilteredTargetPersons('add', true)">
                     เลือกที่แสดงทั้งหมด
                   </button>
-                  <button type="button" class="btn btn-sm btn-outline-secondary fs-6 fw-bold" onclick="clearAllSelectedTargetPersons()">
+                  <button type="button" class="btn btn-sm btn-outline-secondary fs-6 fw-bold" onclick="clearAllSelectedTargetPersons('add')">
                     ล้างที่เลือก
                   </button>
                 </div>
               </div>
 
-              <div class="person-picker-list" id="taskTargetPersonList"></div>
+              <div class="person-picker-list" id="addTaskTargetPersonList"></div>
             </div>
 
             <div class="mb-3">
@@ -1218,9 +1310,9 @@
     </div>
   </div>
 
-  <!-- Modal 1.5: แก้ไขกำหนดส่งงาน -->
+  <!-- Modal 1.5: แก้ไขกำหนดส่งงาน (สอดคล้องกับตอนเพิ่มงาน) -->
   <div class="modal fade" id="editTaskModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
         <div class="modal-header modal-header-sky">
           <h5 class="modal-title fw-bold fs-4"><i class="fa-solid fa-pen-to-square me-2"></i>แก้ไขกำหนดส่งงาน</h5>
@@ -1232,10 +1324,60 @@
               <label class="form-label fw-bold">ชื่องาน / เรื่องที่กำหนดส่ง *</label>
               <input type="text" class="form-control" id="editTaskTitle" required>
             </div>
-            <div class="mb-3">
-              <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
-              <input type="date" class="form-control" id="editTaskDueDate" required>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-5">
+                <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
+                <input type="date" class="form-control" id="editTaskDueDate" required>
+              </div>
+              <div class="col-12 col-md-7">
+                <label class="form-label fw-bold">ผู้รับผิดชอบส่งงาน *</label>
+                <select class="form-select" id="editTaskTargetType" onchange="onTargetTypeChange('edit')">
+                  <option value="ALL">ครูทั้งหมดในโรงเรียน</option>
+                  <option value="DEPARTMENT">เฉพาะกลุ่มสาระการเรียนรู้</option>
+                  <option value="INDIVIDUAL">เฉพาะบุคคล (เลือกรายชื่อครู)</option>
+                </select>
+              </div>
             </div>
+
+            <div class="target-selector-box mb-3 d-none" id="editTargetDepartmentBox">
+              <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">
+                <i class="fa-solid fa-users-rectangle me-1 text-primary"></i>เลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน *
+              </label>
+              <select class="form-select" id="editTaskTargetDept">
+                <option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>
+              </select>
+            </div>
+
+            <div class="target-selector-box mb-3 d-none" id="editTargetIndividualBox">
+              <div class="row g-2 mb-2 align-items-end">
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">กรองตามกลุ่มสาระฯ</label>
+                  <select class="form-select" id="editTaskTargetPersonDeptFilter" onchange="renderTargetPersonPicker('edit')">
+                    <option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label fw-bold mb-1" style="color: #0c4a6e;">ค้นหาชื่อครู</label>
+                  <input type="text" class="form-control" id="editTaskTargetPersonSearch" placeholder="พิมพ์ชื่อครู..." onkeyup="renderTargetPersonPicker('edit')">
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <span class="fw-bold fs-6 text-primary" id="editSelectedPersonsCountText">เลือกแล้ว 0 คน</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-sm btn-outline-primary fs-6 fw-bold" onclick="toggleAllFilteredTargetPersons('edit', true)">
+                    เลือกที่แสดงทั้งหมด
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary fs-6 fw-bold" onclick="clearAllSelectedTargetPersons('edit')">
+                    ล้างที่เลือก
+                  </button>
+                </div>
+              </div>
+
+              <div class="person-picker-list" id="editTaskTargetPersonList"></div>
+            </div>
+
             <div class="mb-3">
               <label class="form-label fw-bold">รายละเอียดเพิ่มเติม (ถ้ามี)</label>
               <textarea class="form-control" id="editTaskDesc" rows="2"></textarea>
@@ -1263,7 +1405,7 @@
     </div>
   </div>
 
-  <!-- Modal 3: รายละเอียดงาน (ขยายตามหน้าจอ) -->
+  <!-- Modal 3: รายละเอียดงาน -->
   <div class="modal fade modal-expanded-screen" id="taskDetailModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
@@ -1327,7 +1469,6 @@
             </div>
           </div>
 
-          <!-- แท็บแบบ Segmented Pill เด่นชัด -->
           <ul class="nav nav-tabs segmented-tabs mb-3" role="tablist">
             <li class="nav-item" role="presentation">
               <button class="nav-link tab-submitted active" data-bs-toggle="tab" data-bs-target="#submittedPane" type="button">
@@ -1384,7 +1525,7 @@
     </div>
   </div>
 
-  <!-- Modal 4: ฟอร์มติ๊กเช็กการส่งงาน (ขยายตามหน้าจอ) -->
+  <!-- Modal 4: ฟอร์มติ๊กเช็กการส่งงาน -->
   <div class="modal fade modal-expanded-screen" id="checkModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
       <div class="modal-content border-0 shadow">
@@ -1550,7 +1691,16 @@
     let selectedTaskId = null;
     let calendar = null;
     let reopenDetailAfterEditModal = false;
-    let selectedTargetTeacherIds = new Set();
+    let addSelectedTargetTeacherIds = new Set();
+    let editSelectedTargetTeacherIds = new Set();
+
+    function mobileScrollTo(section) {
+      const homeBtn = document.getElementById('mobNavHome');
+      if (homeBtn) homeBtn.classList.add('active');
+      if (section === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
 
     function normalizeDateKey(val) {
       if (!val) return '';
@@ -1907,37 +2057,54 @@
       const mainSelect = document.getElementById('deptFilter');
       const modalSelect = document.getElementById('deptFilterCheck');
       const indDeptSelect = document.getElementById('indDeptSelect');
-      const taskTargetDept = document.getElementById('taskTargetDept');
-      const taskTargetPersonDeptFilter = document.getElementById('taskTargetPersonDeptFilter');
+
+      const addTargetDept = document.getElementById('addTaskTargetDept');
+      const addPersonDept = document.getElementById('addTaskTargetPersonDeptFilter');
+      const editTargetDept = document.getElementById('editTaskTargetDept');
+      const editPersonDept = document.getElementById('editTaskTargetPersonDeptFilter');
 
       const prevMain = mainSelect.value;
       const prevModal = modalSelect.value;
       const prevIndDept = indDeptSelect.value;
-      const prevTargetDept = taskTargetDept.value;
-      const prevPersonDept = taskTargetPersonDeptFilter.value;
+      const prevAddDept = addTargetDept.value;
+      const prevAddPersonDept = addPersonDept.value;
+      const prevEditDept = editTargetDept.value;
+      const prevEditPersonDept = editPersonDept.value;
 
       mainSelect.innerHTML = '<option value="ALL">-- แสดงทุกกลุ่มสาระ --</option>';
       modalSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
       indDeptSelect.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
-      taskTargetDept.innerHTML = '<option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>';
-      taskTargetPersonDeptFilter.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
+
+      addTargetDept.innerHTML = '<option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>';
+      addPersonDept.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
+      editTargetDept.innerHTML = '<option value="">-- เลือกกลุ่มสาระการเรียนรู้ --</option>';
+      editPersonDept.innerHTML = '<option value="ALL">-- ทุกกลุ่มสาระการเรียนรู้ --</option>';
 
       depts.forEach(d => {
         const escaped = escapeHtml(d);
         mainSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
         modalSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
         indDeptSelect.innerHTML += `<option value="${escaped}">${escaped}</option>`;
-        taskTargetDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
-        taskTargetPersonDeptFilter.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        addTargetDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        addPersonDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        editTargetDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
+        editPersonDept.innerHTML += `<option value="${escaped}">${escaped}</option>`;
       });
 
       if (prevMain) mainSelect.value = prevMain;
       if (prevModal) modalSelect.value = prevModal;
       if (prevIndDept) indDeptSelect.value = prevIndDept;
-      if (prevTargetDept) taskTargetDept.value = prevTargetDept;
-      if (prevPersonDept) taskTargetPersonDeptFilter.value = prevPersonDept;
+      if (prevAddDept) addTargetDept.value = prevAddDept;
+      if (prevAddPersonDept) addPersonDept.value = prevAddPersonDept;
+      if (prevEditDept) editTargetDept.value = prevEditDept;
+      if (prevEditPersonDept) editPersonDept.value = prevEditPersonDept;
 
-      renderTaskTargetPersonPicker();
+      renderTargetPersonPicker('add');
+      renderTargetPersonPicker('edit');
+    }
+
+    function getTargetSetByMode(mode) {
+      return mode === 'edit' ? editSelectedTargetTeacherIds : addSelectedTargetTeacherIds;
     }
 
     function openAddTaskModal(presetDate = '') {
@@ -1946,28 +2113,32 @@
         document.getElementById('taskDueDate').value = normalizeDateKey(presetDate);
       }
       document.getElementById('taskTargetType').value = 'ALL';
-      selectedTargetTeacherIds.clear();
-      onTaskTargetTypeChange();
-      renderTaskTargetPersonPicker();
+      addSelectedTargetTeacherIds.clear();
+      onTargetTypeChange('add');
+      renderTargetPersonPicker('add');
       bootstrap.Modal.getOrCreateInstance(document.getElementById('addTaskModal')).show();
     }
 
-    function onTaskTargetTypeChange() {
-      const type = document.getElementById('taskTargetType').value;
-      const deptBox = document.getElementById('targetDepartmentBox');
-      const personBox = document.getElementById('targetIndividualBox');
+    function onTargetTypeChange(mode) {
+      const prefix = mode === 'edit' ? 'edit' : 'add';
+      const typeSelectId = mode === 'edit' ? 'editTaskTargetType' : 'taskTargetType';
+      const type = document.getElementById(typeSelectId).value;
+
+      const deptBox = document.getElementById(`${prefix}TargetDepartmentBox`);
+      const personBox = document.getElementById(`${prefix}TargetIndividualBox`);
 
       deptBox.classList.toggle('d-none', type !== 'DEPARTMENT');
       personBox.classList.toggle('d-none', type !== 'INDIVIDUAL');
 
       if (type === 'INDIVIDUAL') {
-        renderTaskTargetPersonPicker();
+        renderTargetPersonPicker(mode);
       }
     }
 
-    function getFilteredPickerTeachers() {
-      const dept = document.getElementById('taskTargetPersonDeptFilter').value;
-      const kw = (document.getElementById('taskTargetPersonSearch').value || '').toLowerCase().trim();
+    function getFilteredPickerTeachers(mode) {
+      const prefix = mode === 'edit' ? 'edit' : 'add';
+      const dept = document.getElementById(`${prefix}TaskTargetPersonDeptFilter`).value;
+      const kw = (document.getElementById(`${prefix}TaskTargetPersonSearch`).value || '').toLowerCase().trim();
       return allTeachers.filter(t => {
         const matchDept = dept === 'ALL' || t.Department === dept;
         const matchName = !kw || String(t.FullName || '').toLowerCase().includes(kw);
@@ -1975,13 +2146,15 @@
       });
     }
 
-    function renderTaskTargetPersonPicker() {
-      const container = document.getElementById('taskTargetPersonList');
-      const countEl = document.getElementById('selectedPersonsCountText');
+    function renderTargetPersonPicker(mode) {
+      const prefix = mode === 'edit' ? 'edit' : 'add';
+      const targetSet = getTargetSetByMode(mode);
+      const container = document.getElementById(`${prefix}TaskTargetPersonList`);
+      const countEl = document.getElementById(`${prefix}SelectedPersonsCountText`);
       if (!container) return;
 
-      countEl.innerText = `เลือกแล้ว ${selectedTargetTeacherIds.size} คน`;
-      const list = getFilteredPickerTeachers();
+      countEl.innerText = `เลือกแล้ว ${targetSet.size} คน`;
+      const list = getFilteredPickerTeachers(mode);
 
       if (list.length === 0) {
         container.innerHTML = '<div class="text-center text-secondary py-2 fs-6">ไม่พบรายชื่อครู</div>';
@@ -1990,13 +2163,13 @@
 
       container.innerHTML = list.map(t => {
         const idStr = String(t.TeacherID);
-        const checked = selectedTargetTeacherIds.has(idStr) ? 'checked' : '';
+        const checked = targetSet.has(idStr) ? 'checked' : '';
         return `
           <div class="person-picker-item d-flex align-items-center justify-content-between gap-2">
             <div class="form-check m-0">
-              <input class="form-check-input" type="checkbox" id="picker_${escapeHtml(idStr)}" ${checked}
-                onchange="toggleTargetTeacherSelection('${escapeHtml(idStr)}', this.checked)">
-              <label class="form-check-label fw-bold ms-1" for="picker_${escapeHtml(idStr)}">
+              <input class="form-check-input" type="checkbox" id="${prefix}_picker_${escapeHtml(idStr)}" ${checked}
+                onchange="toggleTargetTeacherSelection('${mode}', '${escapeHtml(idStr)}', this.checked)">
+              <label class="form-check-label fw-bold ms-1" for="${prefix}_picker_${escapeHtml(idStr)}">
                 ${escapeHtml(t.FullName)}
               </label>
             </div>
@@ -2005,32 +2178,36 @@
       }).join('');
     }
 
-    function toggleTargetTeacherSelection(teacherId, isChecked) {
+    function toggleTargetTeacherSelection(mode, teacherId, isChecked) {
+      const prefix = mode === 'edit' ? 'edit' : 'add';
+      const targetSet = getTargetSetByMode(mode);
       const idStr = String(teacherId);
       if (isChecked) {
-        selectedTargetTeacherIds.add(idStr);
+        targetSet.add(idStr);
       } else {
-        selectedTargetTeacherIds.delete(idStr);
+        targetSet.delete(idStr);
       }
-      document.getElementById('selectedPersonsCountText').innerText = `เลือกแล้ว ${selectedTargetTeacherIds.size} คน`;
+      document.getElementById(`${prefix}SelectedPersonsCountText`).innerText = `เลือกแล้ว ${targetSet.size} คน`;
     }
 
-    function toggleAllFilteredTargetPersons(checkState) {
-      const list = getFilteredPickerTeachers();
+    function toggleAllFilteredTargetPersons(mode, checkState) {
+      const targetSet = getTargetSetByMode(mode);
+      const list = getFilteredPickerTeachers(mode);
       list.forEach(t => {
         const idStr = String(t.TeacherID);
         if (checkState) {
-          selectedTargetTeacherIds.add(idStr);
+          targetSet.add(idStr);
         } else {
-          selectedTargetTeacherIds.delete(idStr);
+          targetSet.delete(idStr);
         }
       });
-      renderTaskTargetPersonPicker();
+      renderTargetPersonPicker(mode);
     }
 
-    function clearAllSelectedTargetPersons() {
-      selectedTargetTeacherIds.clear();
-      renderTaskTargetPersonPicker();
+    function clearAllSelectedTargetPersons(mode) {
+      const targetSet = getTargetSetByMode(mode);
+      targetSet.clear();
+      renderTargetPersonPicker(mode);
     }
 
     function openEditTaskModal() {
@@ -2041,6 +2218,21 @@
       document.getElementById('editTaskTitle').value = task.Title || '';
       document.getElementById('editTaskDueDate').value = normalizeDateKey(task.DueDate);
       document.getElementById('editTaskDesc').value = task.Description || '';
+
+      const targetType = String(task.TargetType || 'ALL').toUpperCase();
+      document.getElementById('editTaskTargetType').value = targetType;
+
+      const depts = parseTargetArray(task.TargetDepartments);
+      document.getElementById('editTaskTargetDept').value = depts.length > 0 ? depts[0] : '';
+
+      editSelectedTargetTeacherIds.clear();
+      const ids = parseTargetArray(task.TargetTeacherIds);
+      ids.forEach(id => editSelectedTargetTeacherIds.add(String(id)));
+
+      document.getElementById('editTaskTargetPersonDeptFilter').value = 'ALL';
+      document.getElementById('editTaskTargetPersonSearch').value = '';
+      onTargetTypeChange('edit');
+      renderTargetPersonPicker('edit');
 
       const detailModalEl = document.getElementById('taskDetailModal');
       const detailModal = bootstrap.Modal.getInstance(detailModalEl);
@@ -2073,13 +2265,31 @@
       e.preventDefault();
       if (!selectedTaskId) return;
 
+      const title = document.getElementById('editTaskTitle').value.trim();
       const cleanDue = normalizeDateKey(document.getElementById('editTaskDueDate').value);
+      const description = document.getElementById('editTaskDesc').value.trim();
+      const targetType = document.getElementById('editTaskTargetType').value;
+      const targetDept = document.getElementById('editTaskTargetDept').value;
+      const targetTeacherIds = Array.from(editSelectedTargetTeacherIds);
+
+      if (targetType === 'DEPARTMENT' && !targetDept) {
+        Swal.fire('กรุณาเลือกกลุ่มสาระฯ', 'กรุณาเลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน', 'warning');
+        return;
+      }
+      if (targetType === 'INDIVIDUAL' && targetTeacherIds.length === 0) {
+        Swal.fire('กรุณาเลือกรายชื่อครู', 'กรุณาเลือกครูผู้รับผิดชอบอย่างน้อย 1 คน', 'warning');
+        return;
+      }
+
       const payload = {
         action: 'updateTask',
         taskId: selectedTaskId,
-        title: document.getElementById('editTaskTitle').value,
+        title: title,
         dueDate: cleanDue,
-        description: document.getElementById('editTaskDesc').value
+        description: description,
+        targetType: targetType,
+        targetDepartments: targetType === 'DEPARTMENT' ? [targetDept] : [],
+        targetTeacherIds: targetType === 'INDIVIDUAL' ? targetTeacherIds : []
       };
 
       const editModalEl = document.getElementById('editTaskModal');
@@ -2496,8 +2706,8 @@
       const cleanDue = normalizeDateKey(document.getElementById('taskDueDate').value);
       const description = document.getElementById('taskDesc').value.trim();
       const targetType = document.getElementById('taskTargetType').value;
-      const targetDept = document.getElementById('taskTargetDept').value;
-      const targetTeacherIds = Array.from(selectedTargetTeacherIds);
+      const targetDept = document.getElementById('addTaskTargetDept').value;
+      const targetTeacherIds = Array.from(addSelectedTargetTeacherIds);
 
       if (targetType === 'DEPARTMENT' && !targetDept) {
         Swal.fire('กรุณาเลือกกลุ่มสาระฯ', 'กรุณาเลือกกลุ่มสาระการเรียนรู้ที่ต้องส่งงาน', 'warning');
@@ -2525,7 +2735,7 @@
         if (result.status === 'success') {
           bootstrap.Modal.getInstance(document.getElementById('addTaskModal')).hide();
           document.getElementById('formAddTask').reset();
-          selectedTargetTeacherIds.clear();
+          addSelectedTargetTeacherIds.clear();
           await fetchData(false);
           Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานลงในปฏิทินเรียบร้อยแล้ว', 'success');
         } else {
