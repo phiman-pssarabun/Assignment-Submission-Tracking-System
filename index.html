@@ -77,7 +77,7 @@
       margin: 0;
     }
 
-    /* ================= หน้าจอ LOGIN ================= */
+   /* ================= หน้าจอ LOGIN สมัยใหม่ ================= */
     #loginScreen {
       min-height: 100dvh;
       width: 100%;
@@ -85,64 +85,135 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
-      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%);
+      position: relative;
+      overflow: hidden;
+      background-color: #e0f2fe;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(2, 132, 199, 0.22) 0%, transparent 45%),
+        radial-gradient(rgba(2, 132, 199, 0.14) 1.25px, transparent 1.25px),
+        linear-gradient(155deg, #dbeafe 0%, #eff8ff 52%, #e0f2fe 100%);
+      background-size: auto, auto, 24px 24px, auto;
+    }
+
+    #loginScreen::before,
+    #loginScreen::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #loginScreen::before {
+      width: 420px;
+      height: 420px;
+      top: -140px;
+      right: -120px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(56, 189, 248, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    #loginScreen::after {
+      width: 340px;
+      height: 340px;
+      bottom: -120px;
+      left: -100px;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.16), rgba(186, 230, 253, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.6);
     }
 
     .login-card {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 500px;
-      background: #ffffff;
-      border-radius: 0;
-      border: 1.5px solid #0284c7;
-      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16);
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      border: 1.5px solid #bae6fd;
+      box-shadow: 0 20px 45px rgba(12, 74, 110, 0.16);
       overflow: hidden;
     }
 
     .login-banner {
-      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #0c4a6e 100%);
+      position: relative;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 55%, #0c4a6e 100%);
       color: #ffffff;
-      padding: 26px 20px 22px;
+      padding: 28px 22px 24px;
       text-align: center;
-      border-bottom: 3px solid #0369a1;
+      overflow: hidden;
     }
 
-    .login-icon-badge {
-      width: 66px;
-      height: 66px;
-      margin: 0 auto 12px;
-      border-radius: 0;
-      background: rgba(255, 255, 255, 0.2);
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
+    .login-banner-wave {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .login-logo-frame {
+      position: relative;
+      z-index: 1;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 10px 22px rgba(12, 74, 110, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+    }
+
+    .login-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .login-logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
     }
 
     .login-title {
-      font-size: 28px;
+      position: relative;
+      z-index: 1;
+      font-size: 27px;
       font-weight: bold;
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       line-height: 1.2;
-      white-space: nowrap;
     }
 
     .login-subtitle {
-      font-size: 19px;
+      position: relative;
+      z-index: 1;
+      font-size: 18px;
       margin: 0;
-      opacity: 0.95;
-      white-space: nowrap;
+      opacity: 0.94;
     }
 
     .login-form-body {
       padding: 24px;
-      border-radius: 0;
-      background: #ffffff;
+      background: transparent;
     }
 
     .login-label {
       display: block;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: bold;
       color: #0c4a6e;
       margin-bottom: 6px;
@@ -158,18 +229,25 @@
       top: 50%;
       transform: translateY(-50%);
       color: #0284c7;
-      font-size: 19px;
+      font-size: 18px;
       z-index: 4;
     }
 
     .login-input-group .form-control {
-      padding-left: 44px;
-      padding-right: 44px;
-      height: 50px;
-      font-size: 21px;
-      border-radius: 0;
-      border: 1px solid #7dd3fc;
+      padding-left: 42px;
+      padding-right: 42px;
+      height: 48px;
+      font-size: 20px;
+      border-radius: 12px;
+      border: 1.5px solid #bae6fd;
       background-color: #f8fcff;
+      transition: all 0.2s ease;
+    }
+
+    .login-input-group .form-control:focus {
+      background-color: #ffffff;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 0.22rem rgba(2, 132, 199, 0.16);
     }
 
     .btn-toggle-pass {
@@ -180,7 +258,7 @@
       background: transparent;
       border: none;
       color: #0369a1;
-      font-size: 19px;
+      font-size: 18px;
       z-index: 4;
       padding: 6px;
     }
@@ -190,15 +268,19 @@
       color: #ffffff;
       font-size: 22px;
       font-weight: bold;
-      border: 1px solid #0284c7;
-      border-radius: 0;
+      border: none;
+      border-radius: 12px;
       padding: 11px 20px;
       width: 100%;
-      transition: all 0.2s ease;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+
     .btn-login-submit:hover {
       background: linear-gradient(135deg, #0284c7 0%, #0c4a6e 100%);
       color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.34);
     }
 
     /* ================= HEADER ================= */
@@ -1620,16 +1702,35 @@
 </head>
 <body>
 
-  <!-- ================= หน้าต่างเข้าสู่ระบบ (LOGIN SCREEN) ================= -->
+ <!-- ================= หน้าต่างเข้าสู่ระบบ (LOGIN SCREEN) ================= -->
   <section id="loginScreen">
     <div class="login-card">
       <div class="login-banner">
-        <div class="login-icon-badge">
-          <i class="fa-solid fa-building-columns"></i>
+        <svg class="login-banner-wave" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+          <circle cx="80" cy="40" r="90" fill="#ffffff" />
+          <circle cx="540" cy="180" r="110" fill="#7dd3fc" />
+          <path d="M0,155 Q150,95 300,150 T600,135 L600,220 L0,220 Z" fill="#ffffff" />
+        </svg>
+
+        <div class="login-logo-frame">
+          <!-- ใส่ลิงก์รูปโลโก้ที่ src ด้านล่าง (เช่น https://.../logo.png) หากยังไม่ใส่จะแสดงไอคอนอัตโนมัติ -->
+          <img
+            id="loginLogoImg"
+            src=""
+            alt="โลโก้โรงเรียนพิมานพิทยาสรรค์"
+            class="login-logo-img d-none"
+            onload="if (this.getAttribute('src')) { this.classList.remove('d-none'); document.getElementById('loginLogoFallback').classList.add('d-none'); }"
+            onerror="this.classList.add('d-none'); document.getElementById('loginLogoFallback').classList.remove('d-none');"
+          >
+          <div class="login-logo-fallback" id="loginLogoFallback">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
         </div>
+
         <h2 class="login-title">ระบบติดตามงานโรงเรียนพิมานพิทยาสรรค์</h2>
-        <p class="login-subtitle">กรุณาเข้าสู่ระบบเพื่อจัดการและตรวจสอบกำหนดส่งงาน</p>
+        <p class="login-subtitle">เข้าสู่ระบบเพื่อจัดการและตรวจสอบกำหนดส่งงาน</p>
       </div>
+
       <div class="login-form-body">
         <form id="formLogin">
           <div class="mb-3">
