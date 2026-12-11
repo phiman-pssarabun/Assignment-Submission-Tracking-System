@@ -1926,8 +1926,9 @@
 
             <div class="row g-3 mb-3">
               <div class="col-12 col-md-5">
-                <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
-                <input type="date" class="form-control" id="taskDueDate" required>
+                <label class="form-label fw-bold">วันที่กำหนดส่ง (ไม่บังคับ)</label>
+                <input type="date" class="form-control" id="taskDueDate">
+                <small class="text-secondary fs-6 d-block mt-1">เว้นว่างได้หากยังไม่กำหนดวัน (ไม่ลงปฏิทิน แต่เก็บในงานทั้งหมด)</small>
               </div>
               <div class="col-12 col-md-7">
                 <label class="form-label fw-bold">ผู้รับผิดชอบส่งงาน *</label>
@@ -2019,8 +2020,9 @@
 
             <div class="row g-3 mb-3">
               <div class="col-12 col-md-5">
-                <label class="form-label fw-bold">วันที่กำหนดส่ง *</label>
-                <input type="date" class="form-control" id="editTaskDueDate" required>
+                <label class="form-label fw-bold">วันที่กำหนดส่ง (ไม่บังคับ)</label>
+                <input type="date" class="form-control" id="editTaskDueDate">
+                <small class="text-secondary fs-6 d-block mt-1">เว้นว่างได้หากยังไม่กำหนดวัน (ไม่ลงปฏิทิน แต่เก็บในงานทั้งหมด)</small>
               </div>
               <div class="col-12 col-md-7">
                 <label class="form-label fw-bold">ผู้รับผิดชอบส่งงาน *</label>
@@ -2443,7 +2445,7 @@
       const match = str.match(/^(\d{4}-\d{2}-\d{2})/);
       if (match) return match[1];
       const d = new Date(str);
-      if (isNaN(d.getTime())) return str.slice(0, 10);
+      if (isNaN(d.getTime())) return '';
       const yyyy = d.getFullYear();
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const dd = String(d.getDate()).padStart(2, '0');
@@ -2846,7 +2848,7 @@
               TargetDepartments: t.TargetDepartments || '',
               TargetTeacherIds: t.TargetTeacherIds || ''
             }))
-            .filter(t => Boolean(t.TaskID) && Boolean(t.DueDate));
+            .filter(t => Boolean(t.TaskID));
           allSubmissions = data.submissions || [];
           refreshTaskLastCheckedMap(data.lastCheckedByTask || null);
 
@@ -2936,6 +2938,7 @@
         let html = '<div class="list-group">';
         list.forEach(t => {
           const cleanDue = normalizeDateKey(t.DueDate);
+          const dueLabel = cleanDue ? `กำหนดส่ง: ${formatThaiDate(cleanDue)}` : 'ไม่ระบุวันกำหนดส่ง';
           const targetLabel = getTaskTargetLabel(t);
           const checkedLabel = getTaskLastCheckedText(t.TaskID);
           html += `
@@ -2944,7 +2947,7 @@
               <div class="min-w-0">
                 <div class="fw-bold fs-5" style="color: #0c4a6e;">${escapeHtml(t.Title)}</div>
                 <div class="task-last-checked-sub"><i class="fa-solid fa-clock-rotate-left me-1"></i>${escapeHtml(checkedLabel)}</div>
-                <div class="text-secondary fs-6 mt-1" style="word-break: break-word;">กำหนดส่ง: ${formatThaiDate(cleanDue)} • ${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
+                <div class="text-secondary fs-6 mt-1" style="word-break: break-word;">${dueLabel} • ${escapeHtml(targetLabel)} ${t.Description ? '• ' + escapeHtml(t.Description) : ''}</div>
               </div>
               <span class="badge fs-6 px-3 py-2 rounded-pill flex-shrink-0" style="background-color: #0284c7;">ดูรายละเอียด</span>
             </button>`;
@@ -3508,7 +3511,7 @@
       if (!calendar) return;
       calendar.removeAllEvents();
       const events = allTasks
-        .filter(t => t && t.DueDate)
+        .filter(t => t && normalizeDateKey(t.DueDate))
         .map(t => ({
           id: String(t.TaskID),
           title: String(t.Title || 'รายการกำหนดส่งงาน'),
@@ -3579,7 +3582,7 @@
       const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
       if (!task) return;
       const cleanDue = normalizeDateKey(task.DueDate);
-      document.getElementById('detailDueDateBadge').innerText = `กำหนดส่ง: ${formatThaiDate(cleanDue)}`;
+      document.getElementById('detailDueDateBadge').innerText = cleanDue ? `กำหนดส่ง: ${formatThaiDate(cleanDue)}` : 'ไม่ระบุวันกำหนดส่ง';
       document.getElementById('detailTargetBadge').innerText = getTaskTargetLabel(task);
       document.getElementById('detailTaskTitle').innerText = task.Title;
       const checkedEl = document.getElementById('detailLastCheckedText');
@@ -3741,7 +3744,7 @@
           addSelectedTargetDepartments.clear();
           addSelectedTargetTeacherIds.clear();
           await fetchData(false);
-          Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานลงในปฏิทินเรียบร้อยแล้ว', 'success');
+          Swal.fire('สำเร็จ', 'เพิ่มกำหนดส่งงานเรียบร้อยแล้ว', 'success');
         } else {
           Swal.fire('ข้อผิดพลาด', result.message || 'บันทึกไม่สำเร็จ', 'error');
         }
@@ -4043,14 +4046,14 @@
 
     function formatThaiDate(dateStr) {
       const clean = normalizeDateKey(dateStr);
-      if (!clean) return '-';
+      if (!clean) return 'ไม่ระบุวันกำหนดส่ง';
       const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
       const parts = clean.split('-');
-      if (parts.length !== 3) return clean;
+      if (parts.length !== 3) return 'ไม่ระบุวันกำหนดส่ง';
       const y = parseInt(parts[0], 10);
       const m = parseInt(parts[1], 10);
       const d = parseInt(parts[2], 10);
-      if (isNaN(y) || isNaN(m) || isNaN(d) || m < 1 || m > 12) return clean;
+      if (isNaN(y) || isNaN(m) || isNaN(d) || m < 1 || m > 12) return 'ไม่ระบุวันกำหนดส่ง';
       return `${d} ${months[m - 1]} ${y + 543}`;
     }
 
