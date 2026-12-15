@@ -807,6 +807,13 @@
       word-break: break-word;
     }
 
+    .teacher-comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 5px;
+    }
+
     .teacher-comment-note {
       background-color: #fffbeb;
       border-left: 3px solid #f59e0b;
@@ -815,9 +822,53 @@
       border-radius: 6px;
       font-size: 17px;
       font-weight: bold;
-      margin-top: 4px;
       word-break: break-word;
-      display: inline-block;
+      display: block;
+      text-align: left;
+    }
+
+    .teacher-comment-meta {
+      font-size: 15px;
+      font-weight: normal;
+      color: #b45309;
+      margin-left: 4px;
+    }
+
+    .check-comment-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: left;
+    }
+
+    .check-comment-chip {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 3px solid #f59e0b;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 16px;
+      color: #78350f;
+      word-break: break-word;
+    }
+
+    .btn-del-comment {
+      border: none;
+      background: transparent;
+      color: #dc2626;
+      padding: 0 2px;
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .btn-del-comment:hover {
+      color: #991b1b;
     }
 
     /* ================= EXPANDED MODALS ================= */
@@ -1021,7 +1072,7 @@
     }
     .table td.col-name {
       text-align: left !important;
-      min-width: 240px;
+      min-width: 220px;
       padding-left: 14px !important;
       padding-right: 14px !important;
     }
@@ -1309,6 +1360,13 @@
         font-size: 11px;
       }
       .teacher-comment-note {
+        font-size: 11px;
+        padding: 2px 6px;
+      }
+      .teacher-comment-meta {
+        font-size: 10px;
+      }
+      .check-comment-chip {
         font-size: 11px;
         padding: 2px 6px;
       }
@@ -1921,7 +1979,7 @@
           <form id="formAddTask">
             <div class="mb-3">
               <label class="form-label fw-bold">ชื่องาน / เรื่องที่กำหนดส่ง *</label>
-              <input type="text" class="form-control" id="taskTitle" required placeholder="เช่น ส่งแผนการจัดการเรียนรู้ ภาคเรียนที่ 2">
+              <input type="text" class="form-control" id="taskTitle" required placeholder="เช่น ส่งแผนการจัดการเรียนรู้ ภาคเรียนที่ 2 หรือ งานพฤติกรรม">
             </div>
 
             <div class="row g-3 mb-3">
@@ -2261,10 +2319,10 @@
             <table class="table table-bordered align-middle">
               <thead>
                 <tr>
-                  <th style="width: 9%;">ส่งงาน</th>
-                  <th style="width: 31%;">ชื่อ - สกุลครู</th>
-                  <th style="width: 20%;">กลุ่มสาระฯ</th>
-                  <th style="width: 22%;">คอมเมนต์รายบุคคล</th>
+                  <th style="width: 8%;">ส่งงาน</th>
+                  <th style="width: 25%;">ชื่อ - สกุลครู</th>
+                  <th style="width: 17%;">กลุ่มสาระฯ</th>
+                  <th style="width: 32%;">คอมเมนต์ / โน้ตหลายครั้ง</th>
                   <th style="width: 18%;">แนบไฟล์ PDF</th>
                 </tr>
               </thead>
@@ -2275,7 +2333,7 @@
           <div class="d-block d-md-none" id="cardsCheckList"></div>
         </div>
         <div class="modal-footer flex-wrap gap-2">
-          <small class="text-secondary me-auto fs-6">*ติ๊กส่งงาน แนบไฟล์ PDF และพิมพ์คอมเมนต์รายบุคคล (กด Enter หรือคลิกออกเพื่อบันทึกคอมเมนต์)</small>
+          <small class="text-secondary me-auto fs-6">*ติ๊กส่งงาน แนบไฟล์ PDF และพิมพ์คอมเมนต์/โน้ตแล้วกด "เพิ่ม" หรือ Enter เพื่อบันทึกแยกแต่ละครั้งได้เรื่อย ๆ</small>
           <button type="button" class="btn btn-sky" data-bs-dismiss="modal">เสร็จสิ้น</button>
         </div>
       </div>
@@ -2392,7 +2450,7 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbxGeryxMhGYgfwRuNQNxZsPYLVw6aQlvM2DOv1QFbugVOdlQZuEQsZA2UwijGZkH3pn/exec';
     const AUTH_STORAGE_KEY = 'ps_teacher_task_auth_user';
@@ -2476,6 +2534,96 @@
       return `${day} ${monthName} ${yearBE} เวลา ${hh}:${mm} น.`;
     }
 
+    function formatNowDbDateTime() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const min = String(d.getMinutes()).padStart(2, '0');
+      const ss = String(d.getSeconds()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd} ${hh}:${min}:${ss}`;
+    }
+
+    function normalizeSubmissionComments(sub) {
+      if (!sub) return [];
+      const fallbackTime = String(sub.UpdatedAt || sub.LastCheckedAt || sub.Timestamp || '').trim();
+      const fallbackBy = String(sub.CheckedBy || sub.UpdatedBy || '').trim();
+
+      if (Array.isArray(sub.Comments)) {
+        return sub.Comments
+          .map((item, idx) => parseSingleCommentItem(item, idx, fallbackTime, fallbackBy))
+          .filter(Boolean);
+      }
+
+      const rawVal = sub.Comment !== undefined ? sub.Comment : (sub.Note || '');
+      if (!rawVal) return [];
+      if (Array.isArray(rawVal)) {
+        return rawVal
+          .map((item, idx) => parseSingleCommentItem(item, idx, fallbackTime, fallbackBy))
+          .filter(Boolean);
+      }
+
+      const str = String(rawVal).trim();
+      if (!str) return [];
+      if (str.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(str);
+          if (Array.isArray(parsed)) {
+            return parsed
+              .map((item, idx) => parseSingleCommentItem(item, idx, fallbackTime, fallbackBy))
+              .filter(Boolean);
+          }
+        } catch (e) {}
+      }
+
+      return [{
+        id: 'CMT-LEGACY-1',
+        text: str,
+        createdAt: fallbackTime,
+        by: fallbackBy
+      }];
+    }
+
+    function parseSingleCommentItem(item, idx, fallbackTime, fallbackBy) {
+      if (typeof item === 'string') {
+        const t = item.trim();
+        return t ? {
+          id: `CMT-${idx}-${Date.now()}`,
+          text: t,
+          createdAt: fallbackTime,
+          by: fallbackBy
+        } : null;
+      }
+      if (item && typeof item === 'object') {
+        const t = String(item.text || item.comment || item.note || '').trim();
+        if (!t) return null;
+        return {
+          id: String(item.id || `CMT-${idx}-${Date.now()}`),
+          text: t,
+          createdAt: String(item.createdAt || item.timestamp || fallbackTime || ''),
+          by: String(item.by || item.checkedBy || fallbackBy || '')
+        };
+      }
+      return null;
+    }
+
+    function renderReadonlyCommentsHtml(commentsList) {
+      if (!Array.isArray(commentsList) || commentsList.length === 0) return '';
+      const rowsHtml = commentsList.map((c, idx) => {
+        const dtText = c.createdAt ? formatThaiDateTime(c.createdAt) : '';
+        const metaParts = [];
+        if (dtText) metaParts.push(dtText);
+        if (c.by) metaParts.push(c.by);
+        const metaStr = metaParts.length > 0 ? ` (${metaParts.join(' • ')})` : '';
+        return `
+          <div class="teacher-comment-note">
+            <i class="fa-regular fa-comment-dots me-1"></i>#${idx + 1}: ${escapeHtml(c.text)}${metaStr ? `<span class="teacher-comment-meta">${escapeHtml(metaStr)}</span>` : ''}
+          </div>`;
+      }).join('');
+      return `<div class="teacher-comment-list">${rowsHtml}</div>`;
+    }
+
     function getTaskLastCheckedText(taskId) {
       const info = lastCheckedByTask[String(taskId)];
       if (!info || !info.checkedAt) {
@@ -2539,11 +2687,6 @@
         calendar.render();
       }
       return { checkedAt, checkedBy: checkerName };
-    }
-
-    function getSubmissionComment(sub) {
-      if (!sub) return '';
-      return String(sub.Comment || sub.Note || '').trim();
     }
 
     function parseTargetArray(rawVal) {
@@ -3406,17 +3549,17 @@
           s => String(s.TaskID) === String(task.TaskID) &&
                String(s.TeacherID) === String(teacher.TeacherID)
         );
-        const commentStr = getSubmissionComment(sub);
+        const commentsList = normalizeSubmissionComments(sub);
         if (sub && sub.Status === 'ส่งแล้ว') {
           submittedTasks.push({
             ...task,
             fileUrl: sub.FileUrl || '',
-            comment: commentStr
+            comments: commentsList
           });
         } else {
           pendingTasks.push({
             ...task,
-            comment: commentStr
+            comments: commentsList
           });
         }
       });
@@ -3451,7 +3594,7 @@
             <td>${idx + 1}</td>
             <td class="col-left fw-bold">
               <div>${escapeHtml(item.Title)}</div>
-              ${item.comment ? `<div class="teacher-comment-note"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(item.comment)}</div>` : ''}
+              ${renderReadonlyCommentsHtml(item.comments)}
             </td>
             <td>${formatThaiDate(item.DueDate)}</td>
             <td>
@@ -3468,8 +3611,8 @@
               <span class="badge-ontime">ส่งแล้ว</span>
             </div>
             <div class="mobile-card-sub mb-1">กำหนดส่ง: ${formatThaiDate(item.DueDate)}</div>
-            ${item.comment ? `<div class="teacher-comment-note mb-2"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(item.comment)}</div>` : ''}
-            <div>
+            ${renderReadonlyCommentsHtml(item.comments)}
+            <div class="mt-2">
               ${item.fileUrl
                 ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6"><i class="fa-solid fa-file-pdf me-1 text-danger"></i>เปิด PDF</a>`
                 : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
@@ -3489,7 +3632,7 @@
             <td>${idx + 1}</td>
             <td class="col-left fw-bold">
               <div>${escapeHtml(item.Title)}</div>
-              ${item.comment ? `<div class="teacher-comment-note"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(item.comment)}</div>` : ''}
+              ${renderReadonlyCommentsHtml(item.comments)}
             </td>
             <td>${formatThaiDate(item.DueDate)}</td>
             <td><span class="badge-pending-task"><i class="fa-solid fa-circle-xmark me-1"></i>ยังไม่ส่ง</span></td>
@@ -3502,7 +3645,7 @@
               <span class="badge-pending-task">ยังไม่ส่ง</span>
             </div>
             <div class="mobile-card-sub">กำหนดส่ง: ${formatThaiDate(item.DueDate)}</div>
-            ${item.comment ? `<div class="teacher-comment-note mt-1"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(item.comment)}</div>` : ''}
+            ${renderReadonlyCommentsHtml(item.comments)}
           </div>`).join('');
       }
     }
@@ -3618,17 +3761,17 @@
 
       filteredTeachers.forEach(teacher => {
         const sub = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacher.TeacherID));
-        const commentStr = getSubmissionComment(sub);
+        const commentsList = normalizeSubmissionComments(sub);
         if (sub && sub.Status === 'ส่งแล้ว') {
           submittedList.push({
             ...teacher,
             fileUrl: sub.FileUrl || '',
-            comment: commentStr
+            comments: commentsList
           });
         } else {
           pendingList.push({
             ...teacher,
-            comment: commentStr
+            comments: commentsList
           });
         }
       });
@@ -3651,7 +3794,7 @@
             <td>${idx + 1}</td>
             <td class="col-name fw-bold">
               <div>${escapeHtml(t.FullName)}</div>
-              ${t.comment ? `<div class="teacher-comment-note"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(t.comment)}</div>` : ''}
+              ${renderReadonlyCommentsHtml(t.comments)}
             </td>
             <td>${escapeHtml(t.Department || '-')}</td>
             <td>
@@ -3668,8 +3811,8 @@
               <span class="badge-ontime">ส่งแล้ว</span>
             </div>
             <div class="mobile-card-sub mb-1">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
-            ${t.comment ? `<div class="teacher-comment-note mb-2"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(t.comment)}</div>` : ''}
-            <div>
+            ${renderReadonlyCommentsHtml(t.comments)}
+            <div class="mt-2">
               ${t.fileUrl
                 ? `<a href="${escapeHtml(t.fileUrl)}" target="_blank" class="btn btn-sm btn-outline-primary fs-6 fw-bold"><i class="fa-solid fa-file-pdf me-1 text-danger"></i>เปิด PDF</a>`
                 : `<span class="badge bg-secondary fw-normal fs-6">ไม่มีไฟล์แนบ</span>`}
@@ -3689,7 +3832,7 @@
             <td>${idx + 1}</td>
             <td class="col-name fw-bold">
               <div>${escapeHtml(t.FullName)}</div>
-              ${t.comment ? `<div class="teacher-comment-note"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(t.comment)}</div>` : ''}
+              ${renderReadonlyCommentsHtml(t.comments)}
             </td>
             <td>${escapeHtml(t.Department || '-')}</td>
           </tr>`).join('');
@@ -3701,7 +3844,7 @@
               <span class="badge-pending-task">ยังไม่ส่ง</span>
             </div>
             <div class="mobile-card-sub">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
-            ${t.comment ? `<div class="teacher-comment-note mt-1"><i class="fa-regular fa-comment-dots me-1"></i>${escapeHtml(t.comment)}</div>` : ''}
+            ${renderReadonlyCommentsHtml(t.comments)}
           </div>`).join('');
       }
     }
@@ -3761,6 +3904,35 @@
       new bootstrap.Modal(document.getElementById('checkModal')).show();
     }
 
+    function renderCheckCommentEditorHtml(teacherId, commentsList) {
+      const safeTid = escapeHtml(String(teacherId));
+      const itemsHtml = commentsList.map((c, idx) => {
+        const dtText = c.createdAt ? formatThaiDateTime(c.createdAt) : '';
+        const metaParts = [];
+        if (dtText) metaParts.push(dtText);
+        if (c.by) metaParts.push(c.by);
+        const metaStr = metaParts.length > 0 ? ` (${metaParts.join(' • ')})` : '';
+        return `
+          <div class="check-comment-chip">
+            <span>#${idx + 1}: <b>${escapeHtml(c.text)}</b>${metaStr ? `<span class="teacher-comment-meta">${escapeHtml(metaStr)}</span>` : ''}</span>
+            <button type="button" class="btn-del-comment" title="ลบคอมเมนต์นี้" onclick="deleteTeacherCommentItem('${safeTid}', '${escapeHtml(String(c.id))}')">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="check-comment-stack">${itemsHtml}</div>
+        <div class="input-group input-group-sm">
+          <input type="text" class="form-control form-control-sm" id="newCommentInput_${safeTid}"
+            placeholder="เพิ่มคอมเมนต์/โน้ตใหม่..."
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); addTeacherCommentItem('${safeTid}'); }">
+          <button type="button" class="btn btn-outline-primary fw-bold" onclick="addTeacherCommentItem('${safeTid}')">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>`;
+    }
+
     function renderCheckList() {
       const task = allTasks.find(t => String(t.TaskID) === String(selectedTaskId));
       const baseTeachers = getTaskTargetTeachers(task);
@@ -3786,7 +3958,7 @@
         const sub = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(t.TeacherID));
         const isChecked = sub && sub.Status === 'ส่งแล้ว';
         const hasFile = isChecked && sub && sub.FileUrl;
-        const commentVal = getSubmissionComment(sub);
+        const commentsList = normalizeSubmissionComments(sub);
 
         return `
           <tr>
@@ -3798,11 +3970,7 @@
             <td class="col-name fw-bold">${escapeHtml(t.FullName)}</td>
             <td>${escapeHtml(t.Department || '-')}</td>
             <td>
-              <input type="text" class="form-control form-control-sm"
-                placeholder="พิมพ์คอมเมนต์รายบุคคล..."
-                value="${escapeHtml(commentVal)}"
-                onblur="saveTeacherComment('${t.TeacherID}', this.value)"
-                onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); }">
+              ${renderCheckCommentEditorHtml(t.TeacherID, commentsList)}
             </td>
             <td>
               <input type="file" class="form-control form-control-sm" accept=".pdf,application/pdf"
@@ -3817,7 +3985,7 @@
         const sub = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(t.TeacherID));
         const isChecked = sub && sub.Status === 'ส่งแล้ว';
         const hasFile = isChecked && sub && sub.FileUrl;
-        const commentVal = getSubmissionComment(sub);
+        const commentsList = normalizeSubmissionComments(sub);
 
         return `
           <div class="mobile-item-card">
@@ -3832,11 +4000,7 @@
             </div>
             <div class="mobile-card-sub mb-2">กลุ่มสาระฯ: ${escapeHtml(t.Department || '-')}</div>
             <div class="mb-2">
-              <input type="text" class="form-control form-control-sm"
-                placeholder="พิมพ์คอมเมนต์รายบุคคล..."
-                value="${escapeHtml(commentVal)}"
-                onblur="saveTeacherComment('${t.TeacherID}', this.value)"
-                onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); }">
+              ${renderCheckCommentEditorHtml(t.TeacherID, commentsList)}
             </div>
             <div>
               <input type="file" class="form-control form-control-sm" accept=".pdf,application/pdf"
@@ -3868,24 +4032,23 @@
       return allSubmissions[idx];
     }
 
-    async function saveTeacherComment(teacherId, commentText) {
-      const cleanComment = String(commentText || '').trim();
+    async function syncTeacherCommentsList(teacherId, updatedCommentsList) {
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
-      const oldComment = getSubmissionComment(current);
-      if (cleanComment === oldComment) return;
-
       const status = current.Status === 'ส่งแล้ว' ? 'ส่งแล้ว' : 'ยังไม่ส่ง';
       const fileUrl = status === 'ส่งแล้ว' ? (current.FileUrl || '') : '';
       const checkMeta = recordTaskCheckedNow(selectedTaskId);
+      const serialized = updatedCommentsList.length > 0 ? JSON.stringify(updatedCommentsList) : '';
 
       upsertLocalSubmission(teacherId, {
         Status: status,
         FileUrl: fileUrl,
-        Comment: cleanComment,
+        Comment: serialized,
+        Comments: updatedCommentsList,
         UpdatedAt: checkMeta.checkedAt,
         CheckedBy: checkMeta.checkedBy
       });
 
+      renderCheckList();
       renderTaskTables();
       if (document.getElementById('indTeacherSelect') && document.getElementById('indTeacherSelect').value) {
         renderIndividualReport();
@@ -3897,26 +4060,70 @@
         teacherId: teacherId,
         status: status,
         existingFileUrl: fileUrl,
-        comment: cleanComment,
+        comments: updatedCommentsList,
         checkedBy: checkMeta.checkedBy
       });
 
-      if (res && res.status === 'success' && res.lastCheckedAt) {
-        recordTaskCheckedNow(selectedTaskId, res.lastCheckedAt, res.checkedBy || checkMeta.checkedBy);
+      if (res && res.status === 'success') {
+        if (res.lastCheckedAt) {
+          recordTaskCheckedNow(selectedTaskId, res.lastCheckedAt, res.checkedBy || checkMeta.checkedBy);
+        }
+        const finalComments = Array.isArray(res.comments) ? res.comments : updatedCommentsList;
+        upsertLocalSubmission(teacherId, {
+          Comment: res.comment !== undefined ? res.comment : serialized,
+          Comments: finalComments
+        });
+        renderCheckList();
+        renderTaskTables();
       }
+    }
+
+    async function addTeacherCommentItem(teacherId) {
+      const inputs = Array.from(document.querySelectorAll('input[id^="newCommentInput_"]')).filter(
+        el => el.id === `newCommentInput_${teacherId}`
+      );
+      let newText = '';
+      inputs.forEach(inp => {
+        const val = String(inp.value || '').trim();
+        if (val && !newText) newText = val;
+        inp.value = '';
+      });
+
+      if (!newText) return;
+
+      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
+      const list = normalizeSubmissionComments(current);
+      const checkerName = (currentUser && (currentUser.fullName || currentUser.username)) || '';
+
+      list.push({
+        id: `CMT-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        text: newText,
+        createdAt: formatNowDbDateTime(),
+        by: checkerName
+      });
+
+      await syncTeacherCommentsList(teacherId, list);
+    }
+
+    async function deleteTeacherCommentItem(teacherId, commentId) {
+      const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
+      const list = normalizeSubmissionComments(current).filter(c => String(c.id) !== String(commentId));
+      await syncTeacherCommentsList(teacherId, list);
     }
 
     async function onCheckChange(teacherId, isChecked) {
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
       const status = isChecked ? 'ส่งแล้ว' : 'ยังไม่ส่ง';
       const fileUrl = isChecked ? (current.FileUrl || '') : '';
-      const commentVal = getSubmissionComment(current);
+      const commentsList = normalizeSubmissionComments(current);
+      const serialized = commentsList.length > 0 ? JSON.stringify(commentsList) : '';
       const checkMeta = recordTaskCheckedNow(selectedTaskId);
 
       upsertLocalSubmission(teacherId, {
         Status: status,
         FileUrl: fileUrl,
-        Comment: commentVal,
+        Comment: serialized,
+        Comments: commentsList,
         UpdatedAt: checkMeta.checkedAt,
         CheckedBy: checkMeta.checkedBy
       });
@@ -3931,7 +4138,7 @@
         teacherId: teacherId,
         status: status,
         existingFileUrl: fileUrl,
-        comment: commentVal,
+        comments: commentsList,
         checkedBy: checkMeta.checkedBy
       });
 
@@ -3964,7 +4171,7 @@
       }
 
       const current = allSubmissions.find(s => String(s.TaskID) === String(selectedTaskId) && String(s.TeacherID) === String(teacherId)) || {};
-      const commentVal = getSubmissionComment(current);
+      const commentsList = normalizeSubmissionComments(current);
       const checkerName = (currentUser && (currentUser.fullName || currentUser.username)) || '';
 
       Swal.fire({
@@ -3985,7 +4192,7 @@
           fileBase64: base64Data,
           fileName: `${selectedTaskId}_${teacherId}_${cleanFileName}`,
           mimeType: 'application/pdf',
-          comment: commentVal,
+          comments: commentsList,
           checkedBy: checkerName
         });
 
@@ -3997,7 +4204,8 @@
           upsertLocalSubmission(teacherId, {
             Status: 'ส่งแล้ว',
             FileUrl: result.fileUrl || current.FileUrl || '',
-            Comment: commentVal,
+            Comment: result.comment !== undefined ? result.comment : (commentsList.length > 0 ? JSON.stringify(commentsList) : ''),
+            Comments: Array.isArray(result.comments) ? result.comments : commentsList,
             UpdatedAt: checkedAtVal,
             CheckedBy: result.checkedBy || checkerName
           });
